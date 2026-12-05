@@ -299,9 +299,8 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
     <label>Citizenship<select id="fCit"><option value="">All citizenships</option></select></label>
     <label>Position<select id="fPos"><option value="A">All positions</option><option value="G">Guards (1–2)</option><option value="F">Forwards (3–4)</option><option value="C">Centers (5)</option></select></label>
     <label>Age range<select id="fAge"><option value="0">All ages</option><option value="1">Under 20</option><option value="20">20–24</option><option value="25">25–29</option><option value="30">30–34</option><option value="35">35 and over</option></select></label>
-    <label>Players<select id="fGp"><option value="0">All listed players</option><option value="1">1+ NLB game</option><option value="3">3+ NLB games</option><option value="5">5+ NLB games</option></select></label>
     <button id="fClr" class="clr" type="button">Clear filters</button>
-</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#profCard">Age and height</a><a href="#tmCard">By team</a><a href="#plCard">Players</a></nav></div>
+</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a></nav></div>
 
 <main class="band"><div class="wrap" style="display:grid;gap:20px">
   <div class="card" id="raceCard">
@@ -316,17 +315,8 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
     <div class="key" id="rsK"></div>
     <div class="rsw"><table class="rs" id="rsT"></table></div>
   </div>
-  <div class="card" id="profCard">
-    <h2>Player profile: age and height</h2>
-    <p class="sub" id="agS"></p>
-    <div class="key" id="agKey"></div>
-    <div class="ph">Age (years)</div>
-    <div class="fig" id="age" style="min-height:230px"><svg role="img" aria-label="Column chart of players by age"></svg></div>
-    <div class="ph">Height (cm)</div>
-    <div class="fig" id="hgt" style="min-height:260px"><svg role="img" aria-label="Column chart of players by height"></svg></div>
-  </div>
   <div class="card" id="tmCard">
-    <h2>Age and height by team</h2>
+    <h2>Age and height</h2>
     <p class="sub" id="tmS"></p>
     <div class="tg2"><div><div class="ph">Age (years)</div><div class="fig" id="tAge"><svg role="img" aria-label="Ages of each team's players"></svg></div></div>
       <div><div class="ph">Height (cm)</div><div class="fig" id="tHgt"><svg role="img" aria-label="Heights of each team's players"></svg></div></div></div>
@@ -356,7 +346,7 @@ const onHover=(el,fn,key)=>{
 };
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('#scHit,.ab,.mh'))hideTip()},true);
 addEventListener('scroll',()=>{if(TIPKEY)hideTip()},{passive:true});
-const S={team:-1,vs:-1,gp:0,q:'',cit:'',pos:'A',age:0};
+const S={team:-1,vs:-1,q:'',cit:'',pos:'A',age:0};
 let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,ASOF='',D=[],CN={},FL={},YEAR=new Date().getFullYear(),PL={k:'ppg',dir:-1};
 // club colours, picked from the logos (second logo colour where the first would clash with another club)
 const TSEL={BCA:'#1A1A1A',BEL:'#A86A1E',BLO:'#F2C500',EFG:'#1B3266',BCF:'#8A8A8A',LPB:'#00C8D2',LDG:'#B5121B',MAR:'#D2461E',
@@ -538,62 +528,31 @@ const PG={G:['PG','SG'],F:['SF','PF'],C:['C']};
 const posOk=p=>S.pos==='A'||p.pos.some(x=>PG[S.pos].includes(x));
 const ageOk=p=>!S.age||(p.age!=null&&(S.age===1?p.age<20:S.age===35?p.age>=35:p.age>=S.age&&p.age<=S.age+4));
 const plOk=p=>(!S.cit||p.c.includes(S.cit))&&posOk(p)&&ageOk(p),plOn=()=>!!(S.cit||S.pos!=='A'||S.age);
-const inGp=p=>p.gp>=S.gp,inSel=p=>inGp(p)&&plOk(p)&&(S.team<0||p.t===S.team);
+const inGp=p=>true,inSel=p=>inGp(p)&&plOk(p)&&(S.team<0||p.t===S.team);
 const AGEL={1:'under 20',20:'aged 20–24',25:'aged 25–29',30:'aged 30–34',35:'aged 35 and over'};
 // "French guards aged 20–24 at Riva Basket"
 const flabel=()=>{const dem=S.cit?(CN[S.cit]||S.cit)+' ':'',noun={A:'players',G:'guards',F:'forwards',C:'centers'}[S.pos];
   return `${S.cit?`players with ${CN[S.cit]||S.cit} citizenship`.replace('players',noun):noun}${S.age?' '+AGEL[S.age]:''}${S.team>=0?' at '+TEAMS[S.team]:''}`};
 // one line per player in tooltips: name, flags, age, height, positions, team, points per game
 const pline=p=>`${esc(p.n)}${p.nr?' #'+esc(p.nr):''}${flags(p)} — ${[p.age!=null?p.age+' years':'',p.h?p.h+' cm':'',p.pos.join('/')].filter(Boolean).join(' · ')} — ${esc(p.t!=null?TCODE[p.t]:p.team)}${p.sg?` · ${f1(p.pts/p.sg)} pts/game`:''}`;
-const who=()=>S.gp?`players with ${S.gp}+ NLB game${S.gp>1?'s':''}`:'listed players';
+const who=()=>'listed players';
 const selOn=()=>S.team>=0||plOn();
-// column chart: grey = all players (with the games filter), team colour = selected team, its count on top
-function hist(id,bins,key,every,range){
-  const box=document.getElementById(id),svg=box.querySelector('svg');
-  const W=box.clientWidth,H=box.clientHeight,m={t:30,r:6,b:range?60:30,l:30};
-  const sel=selOn(),base=D.filter(inGp),tm=D.filter(inSel);
-  const B=bins.map(a=>({a,n:base.filter(p=>key(p)===a).length,k:tm.filter(p=>key(p)===a).length}));
-  const x=d3.scaleBand().domain(B.map(b=>b.a)).range([m.l,W-m.r]).paddingInner(.18);
-  const y=d3.scaleLinear().domain([0,d3.max(B,b=>b.n)||1]).nice().range([H-m.b,m.t]);
-  const bw=Math.min(24,x.bandwidth()),off=(x.bandwidth()-bw)/2,rad=Math.min(4,bw/2);
-  const col=(x0,top,bot,c,round)=>{const h=bot-top;if(h<=0)return'';const r=round?Math.min(rad,h):0;return`<path d="M${x0},${bot}V${top+r}Q${x0},${top} ${x0+r},${top}H${x0+bw-r}Q${x0+bw},${top} ${x0+bw},${top+r}V${bot}Z" fill="${c}"/>`};
-  let s=y.ticks(4).filter(Number.isInteger).map(t=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(t)}" dy=".32em" text-anchor="end" font-size="12" fill="var(--ink2)">${t}</text>`).join('');
-  s+=B.map((b,j)=>{if(!b.n)return'';const x0=x(b.a)+off,top=y(b.n),bs=y(0);let o='';
-    if(!sel)o=col(x0,top,bs,'var(--all)',1);
-    else{const tk=y(b.k);if(b.k<b.n)o+=col(x0,top,b.k?tk-2:bs,'var(--lo)',1);
-      if(b.k){o+=col(x0,tk,bs,'var(--hi)',b.k===b.n);o+=`<text x="${x0+bw/2}" y="${top-6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${b.k}</text>`}}
-    return o+`<rect class="ab" data-j="${j}" x="${x(b.a)}" y="${m.t}" width="${x.bandwidth()}" height="${y(0)-m.t}" fill="transparent"/>`}).join('');
-  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)"/>`;
-  const ev=every(W);
-  s+=B.filter((b,j)=>j%ev===0).map(b=>{const cx=x(b.a)+x.bandwidth()/2,y0=H-m.b+16;
-    return range?`<text x="${cx}" y="${y0}" text-anchor="middle" font-size="12" fill="var(--ink2)"><tspan x="${cx}">${b.a}</tspan><tspan x="${cx}" dy="13">–</tspan><tspan x="${cx}" dy="13">${b.a+range-1}</tspan></text>`:`<text x="${cx}" y="${y0}" text-anchor="middle" font-size="12" fill="var(--ink2)">${b.a}</text>`}).join('');
-  s+=`<text x="0" y="10" font-size="12" fill="var(--ink2)">Number of players</text>`;
-  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=s;
-  const fl=esc(flabel());
-  svg.querySelectorAll('.ab').forEach(r=>{const b=B[+r.dataset.j],n=b.n,k=b.k,lab=range?`${b.a}–${b.a+range-1} cm`:`aged ${b.a}`;
-    // with a team or a player filter on: the highlighted players of this bar (name, number, flags, age, height, positions, team), tallest first
-    const ws=sel&&k?tm.filter(p=>key(p)===b.a).sort((p,q)=>(q.h||0)-(p.h||0)):[];
-    onHover(r,e=>showTip(e,sel?(k?`<b>${k}</b> of ${n} player${n>1?'s':''} ${lab}: ${fl}<br>${ws.slice(0,14).map(pline).join('<br>')}${ws.length>14?`<br>+ ${ws.length-14} more`:''}`:`<b>0</b> of ${n} player${n>1?'s':''} ${lab}<br>${fl}`):`<b>${n}</b> player${n>1?'s':''} ${lab}`),id+r.dataset.j)});
-}
-function ages(){
-  const hs=D.map(p=>p.h).filter(h=>h>0),amax=d3.max(D,p=>p.age)||38;
-  hist('age',d3.range(14,Math.max(39,amax+1)),p=>p.age,W=>W<520?5:2);
-  const h0=Math.floor((d3.min(hs)||160)/5)*5,h1=Math.floor((d3.max(hs)||190)/5)*5;
-  hist('hgt',d3.range(h0,h1+1,5),p=>p.h>0?Math.floor(p.h/5)*5:null,W=>W<420?2:1,5);
-  const base=D.filter(inGp),tm=D.filter(inSel),yg=tm.filter(p=>p.age!=null&&p.age<20).length,wh=tm.filter(p=>p.h>0).length;
-  const sel=selOn(),fl=flabel();
-  document.getElementById('agKey').innerHTML=sel?`<span><i style="background:var(--hi)"></i>${S.team>=0?LOGO(S.team):''}${esc(fl.charAt(0).toUpperCase()+fl.slice(1))}</span><span><i style="background:var(--lo)"></i>Other players</span>`:'';
-  document.getElementById('agS').textContent=(sel?`Grey: all ${base.length} ${who()} of the league. In colour: the ${tm.length} ${fl}, with their count above; ${yg} of them ${yg===1?'is':'are'} under 20.`:
-    `All ${base.length} ${who()} of the league; ${yg} ${yg===1?'is':'are'} under 20.`)+` Age = ${YEAR} minus year of birth (only the year is published); heights where listed (${wh} of ${tm.length}).`;
-}
 // by team: one row per team, a dot per player, the team's average as a bar; teams in the order of their average
-function teamStrip(id,key,unit,dom){
+function teamStrip(id,key,unit,dom,bw){
   const box=document.getElementById(id),svg=box.querySelector('svg');
   const rows=TEAMS.map((n,i)=>{const ps=D.filter(p=>inGp(p)&&plOk(p)&&p.t===i&&key(p)!=null),v=ps.map(key);return{i,ps,v,avg:d3.mean(v)}}).filter(r=>r.v.length).sort((a,b)=>b.avg-a.avg);
-  const W=box.clientWidth,rh=26,m={t:8,r:62,b:26,l:76},H=m.t+rows.length*rh+m.b;
+  const DH=74,W=box.clientWidth,rh=26,m={t:8+DH+14,r:62,b:26,l:76},H=m.t+rows.length*rh+m.b;
   // same scale whatever the player filters
   const x=d3.scaleLinear().domain(dom(D.filter(inGp).map(key).filter(v=>v!=null))).nice().range([m.l,W-m.r]);
   let s=x.ticks(W<420?4:6).map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ink2)">${t}</text>`).join('');
+  // distribution: every listed player in grey, the selected team / filtered players in colour (no hover)
+  const sel=selOn(),all=D.filter(p=>key(p)!=null),grp=sel?all.filter(inSel):[],b0=Math.floor(x.domain()[0]/bw)*bw;
+  const bins=d3.range(b0,x.domain()[1]+bw,bw).map(a=>({a,n:all.filter(p=>key(p)>=a&&key(p)<a+bw).length,k:grp.filter(p=>key(p)>=a&&key(p)<a+bw).length})).filter(b=>b.n);
+  const yd=d3.scaleLinear().domain([0,d3.max(bins,b=>b.n)||1]).range([8+DH,8]),gap=Math.min(2,(x(bw)-x(0))*.15);
+  s+=bins.map(b=>{const x0=x(b.a)+gap/2,w=Math.max(1,x(b.a+bw)-x(b.a)-gap);
+    return`<rect x="${x0}" y="${yd(b.n)}" width="${w}" height="${yd(0)-yd(b.n)}" rx="1.5" fill="${sel?'var(--lo)':'var(--all)'}"/>`+(b.k?`<rect x="${x0}" y="${yd(b.k)}" width="${w}" height="${yd(0)-yd(b.k)}" rx="1.5" fill="var(--hi)"/>`:'')}).join('')+
+    `<line x1="${m.l}" x2="${W-m.r}" y1="${yd(0)}" y2="${yd(0)}" stroke="var(--axis)"/><text x="${m.l-8}" y="${yd(0)}" text-anchor="end" font-size="11.5" fill="var(--ink2)">All players</text>`+
+    (sel?`<text x="${m.l-8}" y="${yd(0)-15}" text-anchor="end" font-size="11.5" fill="var(--hi)" font-weight="600">${grp.length} selected</text>`:'');
   s+=rows.map((r,k)=>{const y=m.t+k*rh+rh/2,on=S.team<0||r.i===S.team,c=on?TCOL(TCODE[r.i]):'var(--lo)';
     return`<g class="tsr" data-i="${r.i}" style="cursor:pointer"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/>`+
       `<rect class="lgbg" x="${m.l-71}" y="${y-9}" width="18" height="18" rx="3"/><image href="logos/${TCODE[r.i]}.png" x="${m.l-70}" y="${y-8}" width="16" height="16"/><text x="${m.l-50}" y="${y}" dy=".32em" font-size="12.5" font-weight="${r.i===S.team?700:400}" fill="var(--ink)">${esc(TCODE[r.i])}</text>`+
@@ -609,9 +568,10 @@ function teamStrip(id,key,unit,dom){
   svg.querySelectorAll('.tsd').forEach(c=>c.setAttribute('r',4.2));
 }
 function byTeam(){
-  teamStrip('tAge',p=>p.age,' y',v=>[Math.min(15,d3.min(v)),d3.max(v)]);
-  teamStrip('tHgt',p=>p.h>0?p.h:null,' cm',v=>d3.extent(v));
-  document.getElementById('tmS').textContent=`Each dot is one of the ${plOn()?flabel().replace(/ at .*/,'')+' ('+who()+')':who()}; the dark mark is the team’s average, written on the right, and the faint line runs from the youngest to the oldest (shortest to tallest). Teams in order of their average. Players without a listed height are left out of the height chart. Click a team to select it.`;
+  teamStrip('tAge',p=>p.age,' y',v=>[Math.min(15,d3.min(v)),d3.max(v)],1);
+  teamStrip('tHgt',p=>p.h>0?p.h:null,' cm',v=>d3.extent(v),2);
+  const sel=selOn(),fl=flabel(),n=D.filter(inSel).length;
+  document.getElementById('tmS').textContent=`Top: how the league’s ${D.length} players spread by age (one-year bars) and height (2 cm bars)`+(sel?`, with the ${n} ${fl} in colour.`:'.')+` Below: one row per team, a dot per player`+(plOn()?` (${flabel().replace(/ at .*/,'')} only)`:'')+`; the dark mark is the team’s average, written on the right, and the faint line runs from the youngest to the oldest (shortest to tallest). Teams in order of their average. Hover a dot to see the player, click a row to select the team. Age = ${YEAR} minus year of birth (only the year is published).`;
 }
 const POSL={PG:'Point guard',SG:'Shooting guard',SF:'Small forward',PF:'Power forward',C:'Center'};
 // columns: key, title, numeric (sortable with a rank), higher first by default
@@ -642,19 +602,19 @@ function players(){
 }
 // ---- team selection (filter, race bars, grid headers) and the page address ----
 function pickTeam(i){S.team=S.team===i?-1:i;document.getElementById('fTeam').value=S.team;update()}
-function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const g=+q.get('games');if([1,3,5].includes(g))S.gp=g;const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a}
-function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(S.gp)q.set('games',S.gp);if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);
+function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a}
+function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);
   const u=location.pathname+(q.toString()?'?'+q.toString():'')+location.hash;if(u!==location.pathname+location.search+location.hash)try{history.replaceState(null,'',u)}catch(e){}}
 function update(){
   hideTip();teamColour();
   document.getElementById('fTeam').classList.toggle('act',S.team>=0);document.documentElement.classList.toggle('teamsel',S.team>=0);
-  const na=(S.team>=0)+(S.gp>0)+!!S.cit+(S.pos!=='A')+!!S.age;
-  for(const [id,on] of [['fGp',S.gp>0],['fCit',!!S.cit],['fPos',S.pos!=='A'],['fAge',!!S.age]])document.getElementById(id).classList.toggle('act',on);
+  const na=(S.team>=0)+!!S.cit+(S.pos!=='A')+!!S.age;
+  for(const [id,on] of [['fCit',!!S.cit],['fPos',S.pos!=='A'],['fAge',!!S.age]])document.getElementById(id).classList.toggle('act',on);
   document.getElementById('fClr').disabled=!na;document.getElementById('fTogL').textContent='Filters'+(na?` · ${na} active`:'');
   document.getElementById('title').textContent=plOn()?`See how ${flabel()} are doing in NLB Women 2026-27`:S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:`${TEAMS.length} teams, ${GAMES.length} of ${FIX.filter(f=>!f.po).length} games played: NLB Women 2026-27`;
   // team-level sections (standings race, results) are hidden while a player filter (citizenship, position, age) is on
   const tOff=plOn();document.getElementById('raceCard').hidden=document.getElementById('resCard').hidden=tOff;if(tOff)stopRace();
-  if(!tOff){race(0);results()}if(D.length){ages();byTeam();players()}document.getElementById('profCard').hidden=document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
+  if(!tOff){race(0);results()}if(D.length){byTeam();players()}document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
 }
 Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('flags.json').then(r=>r.json()).catch(()=>({}))]).then(([d,pj,fl])=>{FL=fl;
   TEAMS=d.teams;TCODE=d.tcode;FIX=d.fixtures||[];GAMES=d.games||[];RGAMES=GAMES.filter(g=>!/play-?off/i.test(g.phase||''));
@@ -662,7 +622,6 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   // players: team index from the basketplan team id (dash.json tid); age from the year of birth
   if(pj){CN=pj.cn||{};const tix=new Map((d.tid||[]).map((id,i)=>[id,i]));D=pj.players.map(p=>({...p,t:tix.has(p.tid)?tix.get(p.tid):null,age:p.by?YEAR-p.by:null}));}
   document.getElementById('agY').textContent=YEAR;
-  const gs=document.getElementById('fGp');gs.onchange=e=>{S.gp=+e.target.value;update()};
   // citizenship list: every citizenship of the listed players, most frequent first
   const cc=d3.rollups(D.flatMap(p=>p.c),v=>v.length,c=>c).sort((a,b)=>b[1]-a[1]||(CN[a[0]]||a[0]).localeCompare(CN[b[0]]||b[0]));
   const fc=document.getElementById('fCit');fc.innerHTML='<option value="">All citizenships</option>'+cc.map(([c,n])=>`<option value="${c}">${esc(CN[c]||c)} (${n})</option>`).join('');
@@ -672,10 +631,10 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   const pq=document.getElementById('plQ');pq.oninput=()=>{S.q=pq.value;players()};
   const sel=document.getElementById('fTeam');sel.innerHTML='<option value="-1">All teams</option>'+TEAMS.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
   sel.onchange=e=>{S.team=+e.target.value;update()};
-  document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,gp:0,cit:'',pos:'A',age:0});sel.value='-1';gs.value='0';fc.value='';fp.value='A';fa.value='0';update()};
+  document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,cit:'',pos:'A',age:0});sel.value='-1';fc.value='';fp.value='A';fa.value='0';update()};
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
-  fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;gs.value=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();
-  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results()}if(D.length){ages();byTeam()}howtoSync()}});
+  fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();
+  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results()}if(D.length)byTeam();howtoSync()}});
 });
 }
 </script>
