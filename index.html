@@ -302,7 +302,7 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
     <div class="key" id="rsK"></div>
     <div class="rsw"><table class="rs" id="rsT"></table></div>
   </div>
-  <footer><p class="credit">Designed and built by <a href="https://sboue-digital-science.com/" target="_top">S Boue Digital Science</a></p>Source: schedule, results and video links from the basketplan.ch schedule of the NLB Women (Swiss Basketball); club logos from basketplan.ch, as shown on swiss.basketball, read every Friday, Saturday and Sunday at 22:00 CET; data as of <span id="asof2"></span>. No box scores are published for this league yet, so there are no team or player statistics. Standings race: ranked by win percentage, then by the FIBA tie-breakers (head-to-head record, head-to-head points difference, head-to-head points scored, overall points difference, overall points scored); it is not the official table.</footer>
+  <footer><p class="credit">Designed and built by <a href="https://sboue-digital-science.com/" target="_top">S Boue Digital Science</a></p>Source: schedule, results and video links from the basketplan.ch schedule of the NLB Women (Swiss Basketball); club logos from basketplan.ch, as shown on swiss.basketball, read every Friday, Saturday and Sunday at 22:00 CET; data as of <span id="asof2"></span>. Team colours are taken from the club logos. No box scores are published for this league yet, so there are no team or player statistics. Standings race: ranked by win percentage, then by the FIBA tie-breakers (head-to-head record, head-to-head points difference, head-to-head points scored, overall points difference, overall points scored); it is not the official table.</footer>
 </div></main>
 <div class="tip" id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -323,7 +323,12 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.targe
 addEventListener('scroll',()=>{if(TIPKEY)hideTip()},{passive:true});
 const S={team:-1,vs:-1};
 let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,ASOF='';
-const TSEL={};   // no club colours for this league: winners are shown as home or away wins
+// club colours, picked from the logos (second logo colour where the first would clash with another club)
+const TSEL={ARL:'#1A1A1A',BEL:'#A86A1E',BLO:'#F2C500',EFG:'#1B3266',FEM:'#8A8A8A',LAU:'#00C8D2',LIO:'#B5121B',MAR:'#D2461E',
+  MUR:'#7D0A0A',NYO:'#00ACEE',RIV:'#0A3296',SIO:'#4D4D4D',USY:'#5A3412',VIL:'#F07A00',WIN:'#E00000',ZUR:'#3D6FC4'};
+// chart colour: as TSEL, except the black and charcoal turn light in dark mode so the bars stay visible (results grid keeps TSEL)
+const TCOL=code=>code==='ARL'?'light-dark(#1A1A1A,#FFFFFF)':code==='SIO'?'light-dark(#4D4D4D,#B3B3B3)':TSEL[code]||'var(--hi)';
+function teamColour(){const r=document.documentElement.style;if(S.team>=0)r.setProperty('--hi',TCOL(TCODE[S.team]));else r.removeProperty('--hi')}
 // club logos (logos/<code>.png, 64 px, from basketplan as linked on swiss.basketball): on a white tile in dark mode
 const LOGO=t=>TCODE[t]?`<img class="lg" src="logos/${TCODE[t]}.png" alt="" title="${esc(TEAMS[t])}" loading="lazy">`:'';
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -394,7 +399,7 @@ function race(anim){
   const H=m.t+TEAMS.length*rh+24;svg.attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
   const x=d3.scaleLinear().domain([0,1]).range([0,Math.max(40,W-m.l-nw-m.r)]),x0=m.l+nw;
   const dur=anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches?650:0,sel=S.team;
-  const vs=S.vs,col=t=>sel<0||t.i===sel?'var(--hi)':t.i===vs?'var(--vs)':'var(--lo)';
+  const vs=S.vs,col=t=>sel<0||t.i===sel?TCOL(TCODE[t.i]):'var(--lo)';   // each team in its club colour; with a team selected, the others grey
   // grid: one line per win
   const gt=narrow?[0,.5,1]:[0,.25,.5,.75,1];
   svg.selectAll('g.gx').data([0]).join('g').attr('class','gx').html(gt.map(t=>`<line x1="${x0+x(t)}" x2="${x0+x(t)}" y1="${m.t}" y2="${H-22}" stroke="var(--grid)"/><text x="${x0+x(t)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--ink2)">${Math.round(t*100)}%</text>`).join('')+(W<560?'':`<text x="${W}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--ink2)">Win % →</text>`));
@@ -469,7 +474,7 @@ function results(){
   const np=FP.filter(f=>f.hs!=null).length,sw=c=>`<i style="background:color-mix(in srgb,var(--${c}) ${c==='hi'?28:70}%,transparent)"></i>`;
   const fut=`<span><i style="background:light-dark(#d4d6db,#b9bcc3);box-shadow:inset 0 0 0 1px #9a9ca3"></i>Dates: games still to play</span><span>–: no game (each pair meets once)</span>`;
   if(sel>=0)document.getElementById('rsK').innerHTML=`<span><i style="background:var(--hi)"></i>${esc(TEAMS[sel])} won</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1px #9a9ca3"></i>${esc(TEAMS[sel])} lost</span>${fut}`;
-  else document.getElementById('rsK').innerHTML=`<span><i style="background:light-dark(#f3f4f6,#ffffff);box-shadow:inset 0 0 0 1px #c9cbd0"></i>Home team won</span><span><i style="background:light-dark(#111214,#34363c);box-shadow:0 0 0 1px #fff,0 0 0 2px light-dark(#111214,transparent)"></i>Away team won</span>${fut}`;
+  else document.getElementById('rsK').innerHTML=`<span>Scores in the winning club’s colour</span>${fut}`;
   const rounds=Math.round(d3.max(d3.rollups(FP,v=>v.length,f=>[f.h,f.a].sort((a,b)=>a-b).join('-')),r=>r[1])||0),RW={1:'one',2:'two',3:'three',4:'four'},twice=[...g.values()].some(v=>v.length>1);
   document.getElementById('rsS').textContent=(HASPO?`The ${FP.length} games of the preliminary phase`:`All ${FP.length} games of the season`)+(HASPO&&RW[rounds]?` (${RW[rounds]} round${rounds>1?'s':''})`:'')+`, ${np} played: home team down the side, away team across the top`+(twice?'; where a team hosted the same opponent twice, both games are shown, oldest first':'')+'.'+(HASPO?' Play-off games are in the bracket below.':'')+(sel>=0?` ${TEAMS[sel]}’s games are highlighted.`:' Click a team to select it.');
 }
@@ -497,7 +502,7 @@ function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');
 function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));
   const u=location.pathname+(q.toString()?'?'+q.toString():'')+location.hash;if(u!==location.pathname+location.search+location.hash)try{history.replaceState(null,'',u)}catch(e){}}
 function update(){
-  hideTip();
+  hideTip();teamColour();
   document.getElementById('fTeam').classList.toggle('act',S.team>=0);document.documentElement.classList.toggle('teamsel',S.team>=0);
   document.getElementById('fClr').disabled=S.team<0;document.getElementById('fTogL').textContent='Filters'+(S.team>=0?' · 1 active':'');
   document.getElementById('title').textContent=S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:`${TEAMS.length} teams, ${GAMES.length} of ${FIX.filter(f=>!f.po).length} games played: NLB Women 2026-27`;
