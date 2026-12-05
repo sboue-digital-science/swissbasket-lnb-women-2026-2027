@@ -10,6 +10,7 @@ https://sboue-digital-science.github.io/swissbasket-lnb-women-2026-2027/
 - **Team statistics**: teams ranked on points, points conceded, point difference, win %, 3-pointers, quarters won, 4th quarters, half-time leads and comebacks, close games, last 5 games, opponents' strength (played and to come), 3-point share and top scorer's share.
 - **Scoring by quarter**, **Form, home and away, and game situations**, **Roster profile** (by position, trained in Switzerland, under 20, other competitions).
 - **Results and calendar**: every game, home team down the side and away team across the top; played games show the score, the others their date. Video links when basketplan lists them.
+- **Comparison**: once a team is selected, *Compare with* picks a second team: a head-to-head record (scores, quarters, video) and both teams highlighted in the standings race, team statistics, tables, age and height charts and player table. The first team keeps its club colour; the second keeps its own unless the two are too close to tell apart.
 
 ## Data
 
