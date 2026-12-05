@@ -279,6 +279,8 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 #plQ{font:inherit;font-size:14px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:220px;max-width:100%}#plQ:focus{outline:2px solid var(--hi);outline-offset:1px}
 .tg2 .fig{min-height:0}.tg2 svg{display:block}
 .rkn{font-weight:700;min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
+/* sorted column (the one the Rank is for): shaded, same shade whatever the team colour */
+#plT th.srt{background:light-dark(#d9e3f5,#3a4256);color:var(--ink);box-shadow:inset 0 -2px 0 light-dark(#3d5a99,#9fb4e0)}#plT td.srt{background:light-dark(#eef2fa,#262b37);font-weight:700}#plT tbody tr:hover td.srt{background:light-dark(#e2e9f7,#303747)}
 </style>
 </head>
 <body>
@@ -541,6 +543,8 @@ const AGEL={1:'under 20',20:'aged 20–24',25:'aged 25–29',30:'aged 30–34',3
 // "French guards aged 20–24 at Riva Basket"
 const flabel=()=>{const dem=S.cit?(CN[S.cit]||S.cit)+' ':'',noun={A:'players',G:'guards',F:'forwards',C:'centers'}[S.pos];
   return `${S.cit?`players with ${CN[S.cit]||S.cit} citizenship`.replace('players',noun):noun}${S.age?' '+AGEL[S.age]:''}${S.team>=0?' at '+TEAMS[S.team]:''}`};
+// one line per player in tooltips: name, flags, age, height, positions, team, points per game
+const pline=p=>`${esc(p.n)}${p.nr?' #'+esc(p.nr):''}${flags(p)} — ${[p.age!=null?p.age+' years':'',p.h?p.h+' cm':'',p.pos.join('/')].filter(Boolean).join(' · ')} — ${esc(p.t!=null?TCODE[p.t]:p.team)}${p.sg?` · ${f1(p.pts/p.sg)} pts/game`:''}`;
 const who=()=>S.gp?`players with ${S.gp}+ NLB game${S.gp>1?'s':''}`:'listed players';
 const selOn=()=>S.team>=0||plOn();
 // column chart: grey = all players (with the games filter), team colour = selected team, its count on top
@@ -565,8 +569,11 @@ function hist(id,bins,key,every,range){
     return range?`<text x="${cx}" y="${y0}" text-anchor="middle" font-size="12" fill="var(--ink2)"><tspan x="${cx}">${b.a}</tspan><tspan x="${cx}" dy="13">–</tspan><tspan x="${cx}" dy="13">${b.a+range-1}</tspan></text>`:`<text x="${cx}" y="${y0}" text-anchor="middle" font-size="12" fill="var(--ink2)">${b.a}</text>`}).join('');
   s+=`<text x="0" y="10" font-size="12" fill="var(--ink2)">Number of players</text>`;
   svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=s;
-  svg.querySelectorAll('.ab').forEach(r=>{const b=B[+r.dataset.j],lab=range?`${b.a}–${b.a+range-1} cm`:`aged ${b.a}`;
-    onHover(r,e=>showTip(e,`<b>${b.n} player${b.n===1?'':'s'} ${lab}</b>`+(sel?`<br>${esc(flabel())}: ${b.k}`:'')),id+r.dataset.j)});
+  const fl=esc(flabel());
+  svg.querySelectorAll('.ab').forEach(r=>{const b=B[+r.dataset.j],n=b.n,k=b.k,lab=range?`${b.a}–${b.a+range-1} cm`:`aged ${b.a}`;
+    // with a team or a player filter on: the highlighted players of this bar (name, number, flags, age, height, positions, team), tallest first
+    const ws=sel&&k?tm.filter(p=>key(p)===b.a).sort((p,q)=>(q.h||0)-(p.h||0)):[];
+    onHover(r,e=>showTip(e,sel?(k?`<b>${k}</b> of ${n} player${n>1?'s':''} ${lab}: ${fl}<br>${ws.slice(0,14).map(pline).join('<br>')}${ws.length>14?`<br>+ ${ws.length-14} more`:''}`:`<b>0</b> of ${n} player${n>1?'s':''} ${lab}<br>${fl}`):`<b>${n}</b> player${n>1?'s':''} ${lab}`),id+r.dataset.j)});
 }
 function ages(){
   const hs=D.map(p=>p.h).filter(h=>h>0),amax=d3.max(D,p=>p.age)||38;
@@ -582,20 +589,24 @@ function ages(){
 // by team: one row per team, a dot per player, the team's average as a bar; teams in the order of their average
 function teamStrip(id,key,unit,dom){
   const box=document.getElementById(id),svg=box.querySelector('svg');
-  const rows=TEAMS.map((n,i)=>{const v=D.filter(p=>inGp(p)&&plOk(p)&&p.t===i&&key(p)!=null).map(key);return{i,v,avg:d3.mean(v)}}).filter(r=>r.v.length).sort((a,b)=>b.avg-a.avg);
+  const rows=TEAMS.map((n,i)=>{const ps=D.filter(p=>inGp(p)&&plOk(p)&&p.t===i&&key(p)!=null),v=ps.map(key);return{i,ps,v,avg:d3.mean(v)}}).filter(r=>r.v.length).sort((a,b)=>b.avg-a.avg);
   const W=box.clientWidth,rh=26,m={t:8,r:62,b:26,l:76},H=m.t+rows.length*rh+m.b;
-  const x=d3.scaleLinear().domain(dom(D.filter(inGp).map(key).filter(v=>v!=null))).nice()   // same scale whatever the player filters.range([m.l,W-m.r]);
+  // same scale whatever the player filters
+  const x=d3.scaleLinear().domain(dom(D.filter(inGp).map(key).filter(v=>v!=null))).nice().range([m.l,W-m.r]);
   let s=x.ticks(W<420?4:6).map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ink2)">${t}</text>`).join('');
   s+=rows.map((r,k)=>{const y=m.t+k*rh+rh/2,on=S.team<0||r.i===S.team,c=on?TCOL(TCODE[r.i]):'var(--lo)';
     return`<g class="tsr" data-i="${r.i}" style="cursor:pointer"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/>`+
       `<rect class="lgbg" x="${m.l-71}" y="${y-9}" width="18" height="18" rx="3"/><image href="logos/${TCODE[r.i]}.png" x="${m.l-70}" y="${y-8}" width="16" height="16"/><text x="${m.l-50}" y="${y}" dy=".32em" font-size="12.5" font-weight="${r.i===S.team?700:400}" fill="var(--ink)">${esc(TCODE[r.i])}</text>`+
       `<line x1="${x(d3.min(r.v))}" x2="${x(d3.max(r.v))}" y1="${y}" y2="${y}" stroke="${c}" stroke-opacity=".35" stroke-width="2"/>`+
-      r.v.map(v=>`<circle cx="${x(v)}" cy="${y}" r="3.6" fill="${c}" fill-opacity="${on?.55:.35}"/>`).join('')+
+      r.ps.map((p,j)=>`<circle class="tsd" data-j="${j}" cx="${x(key(p))}" cy="${y}" r="3.6" fill="${c}" fill-opacity="${on?.55:.35}"/>`).join('')+
       `<rect x="${x(r.avg)-1.5}" y="${y-9}" width="3" height="18" rx="1.5" fill="${on?'var(--ink)':'var(--lo)'}"/>`+
       `<text x="${W-m.r+8}" y="${y}" dy=".32em" font-size="12.5" fill="var(--ink)" style="font-variant-numeric:tabular-nums">${f1(r.avg)}${unit}</text></g>`}).join('');
   box.style.height=H+'px';svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=s;
   svg.querySelectorAll('.tsr').forEach(g=>{const r=rows.find(r=>r.i===+g.dataset.i);g.onclick=()=>pickTeam(r.i);
-    onHover(g,e=>showTip(e,`<b>${esc(TEAMS[r.i])}</b><br>Average ${f1(r.avg)}${unit} (${r.v.length} player${r.v.length===1?'':'s'})<br>Range ${d3.min(r.v)}–${d3.max(r.v)}${unit}`),id+r.i)});
+    const team=`<b>${esc(TEAMS[r.i])}</b><br>Average ${f1(r.avg)}${unit} (${r.v.length} player${r.v.length===1?'':'s'})<br>Range ${d3.min(r.v)}–${d3.max(r.v)}${unit}`;
+    onHover(g,e=>{const d=e.target.closest('.tsd');if(d){const p=r.ps[+d.dataset.j],same=r.ps.filter(q=>key(q)===key(p));
+      showTip(e,same.map(pline).join('<br>'))}else showTip(e,team)},id+r.i)});
+  svg.querySelectorAll('.tsd').forEach(c=>c.setAttribute('r',4.2));
 }
 function byTeam(){
   teamStrip('tAge',p=>p.age,' y',v=>[Math.min(15,d3.min(v)),d3.max(v)]);
@@ -621,8 +632,8 @@ function players(){
     k==='age'?(p.age??'–'):k==='h'?(p.h||'–'):k==='gp'?p.gp:k==='pos'?`<span title="${p.pos.map(x=>POSL[x]||x).join(', ')}">${p.pos.join('/')||'–'}</span>`:k==='c'?flags(p):
     k==='ch'?(p.ch==null?'–':p.ch?'Yes':'No'):k==='pts'?p.pts:k==='ppg'?f1n(pv(p,'ppg')):k==='p3'?p.p3:k==='p3g'?f1n(pv(p,'p3g')):k==='ns'?p.seasons:k==='orig'?`<small>${esc(p.orig||'–')}</small>`:`<small>${esc(p.other.join('; '))}</small>`;
   const T=document.getElementById('plT');
-  T.innerHTML=`<thead><tr>${PLC.map(([k,l])=>`<th scope="col" data-k="${k}"${PL.k===k?` aria-sort="${PL.dir<0?'descending':'ascending'}"`:''}${k==='rk'?' title="Rank among all the league’s players for the column the table is sorted by"':''}>${l}</th>`).join('')}</tr></thead><tbody>`+
-    (ps.length?ps.map(p=>`<tr>${PLC.map(([k])=>`<td class="c-${k}">${cell(p,k)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${PLC.length}" class="empty">No players match.</td></tr>`)+'</tbody>';
+  T.innerHTML=`<thead><tr>${PLC.map(([k,l])=>`<th scope="col" data-k="${k}"${PL.k===k?` class="srt" aria-sort="${PL.dir<0?'descending':'ascending'}"`:''}${k==='rk'?' title="Rank among all the league’s players for the column the table is sorted by"':''}>${l}</th>`).join('')}</tr></thead><tbody>`+
+    (ps.length?ps.map(p=>`<tr>${PLC.map(([k])=>`<td class="c-${k}${k===PL.k?' srt':''}">${cell(p,k)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${PLC.length}" class="empty">No players match.</td></tr>`)+'</tbody>';
   T.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='rk')return;PL.dir=PL.k===k?-PL.dir:(NUMK.has(k)?-1:1);PL.k=k;players()});
   const sl=PLC.find(c=>c[0]===PL.k)[1].replace('<br>',' ');
   document.getElementById('plS').textContent=`${ps.length} ${plOn()?flabel().replace(/ at .*/,'')+' ('+who()+')':who()}${S.team>=0?' at '+TEAMS[S.team]:''}${q?`, matching “${S.q.trim()}”`:''}. `+
