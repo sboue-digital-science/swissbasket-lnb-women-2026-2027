@@ -1,0 +1,74 @@
+// NLB Women 2026-27 players: the season's player list and each player's profile from swiss.basketball
+// (as shown on https://swiss.basketball/national-competitions/nlb/women/players). Node 18+, no dependencies.
+// Writes players.json (for the dashboard) and players.csv.
+// Env: LNB_LEAGUE (default 7 = NLB Women), LNB_SEASON (default 31 = 2026/2027).
+import { writeFileSync } from 'node:fs';
+
+const BASE = 'https://swiss.basketball/basketplan/';
+const LEAGUE = process.env.LNB_LEAGUE || '7', SEASON = process.env.LNB_SEASON || '31', SEASON_NAME = `${1995 + +SEASON}/${1996 + +SEASON}`;
+const LEAGUE_NAME = 'NLB Women';
+const UA = { 'user-agent': 'Mozilla/5.0 (player list refresh; sboue-digital-science)' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function get(url) {
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); }
+    catch (e) { if (i === 2) throw e; await sleep(2000 * (i + 1)); }
+  }
+}
+const ent = s => (s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const attrs = tag => Object.fromEntries([...tag.matchAll(/(\w+)="([^"]*)"/g)].map(m => [m[1], ent(m[2])]));
+const POS = { 1: 'PG', 2: 'SG', 3: 'SF', 4: 'PF', 5: 'C' };
+const CODE_FIX = { MOT: 'MNE' }, fixc = c => CODE_FIX[c] || c || '';
+const CN = { SUI: 'Switzerland', USA: 'United States', FRA: 'France', CAN: 'Canada', ESP: 'Spain', POL: 'Poland', CRO: 'Croatia', GER: 'Germany', IRL: 'Ireland',
+  GRE: 'Greece', ITA: 'Italy', SWE: 'Sweden', SLO: 'Slovenia', CUB: 'Cuba', HUN: 'Hungary', RUS: 'Russia', POR: 'Portugal', GBR: 'Great Britain', NED: 'Netherlands',
+  ANG: 'Angola', UKR: 'Ukraine', BEL: 'Belgium', TAN: 'Tanzania', SRB: 'Serbia', MNE: 'Montenegro', BIH: 'Bosnia and Herzegovina', AUT: 'Austria', CZE: 'Czechia',
+  ENG: 'England', ISR: 'Israel', LAT: 'Latvia', LTU: 'Lithuania', NGR: 'Nigeria', SEN: 'Senegal', MLI: 'Mali', CMR: 'Cameroon', BRA: 'Brazil', ARG: 'Argentina',
+  AUS: 'Australia', NZL: 'New Zealand', DEN: 'Denmark', FIN: 'Finland', NOR: 'Norway', LUX: 'Luxembourg', TUR: 'Türkiye', ROU: 'Romania', BUL: 'Bulgaria',
+  SVK: 'Slovakia', MKD: 'North Macedonia', ALB: 'Albania', KOS: 'Kosovo', MAR: 'Morocco', COD: 'DR Congo', CGO: 'Congo', CIV: "Côte d'Ivoire", JPN: 'Japan', MEX: 'Mexico', DOM: 'Dominican Republic' };
+
+const list = await get(`${BASE}showPersonsPlayingInLeagueXML.do?lang=fr&xmlView=rss&leagueId=${LEAGUE}&seasonId=${SEASON}`);
+const roster = [...list.matchAll(/<PlayerTeam ([^>]*)>([\s\S]*?)<\/PlayerTeam>/g)].map(m => {
+  const a = attrs(m[1]), id = (m[2].match(/<playerId id="(\d+)"/) || [])[1];
+  const teams = [...m[2].matchAll(/<TeamAndClub ([^>]*)>[\s\S]*?<teamId id="(\d+)"/g)].map(t => ({ ...attrs(t[1]), teamId: +t[2] }));
+  return { id, ...a, teams };
+}).filter(p => p.id);
+if (!roster.length) throw new Error('Player list is empty — the feed may have changed.');
+console.log(`Player list: ${roster.length} players`);
+
+const out = [], failed = [];
+for (const p of roster) {
+  try {
+    const x = await get(`${BASE}showPersonStatisticOverView.do?lang=fr&xmlView=rss&personId=${p.id}&personStatisticOverViewMode=seasonLeagueLeagueHolding`);
+    const o = attrs((x.match(/<PersonOverView ([^>]*)>/) || ['', ''])[1]);
+    // games this season, by competition and team
+    let nlb = 0; const other = new Map(); let seasons = new Set();
+    for (const s of x.matchAll(/<PersonOverViewSeason ([^>]*)>([\s\S]*?)<\/PersonOverViewSeason>/g)) {
+      const season = attrs(s[1]).seasonName;
+      for (const h of s[2].matchAll(/<PersonOverViewLeagueHolding ([^>]*)>/g)) {
+        const a = attrs(h[1]);
+        if (a.leagueName === LEAGUE_NAME && season <= SEASON_NAME) seasons.add(season);
+        if (season !== SEASON_NAME) continue;
+        if (a.leagueName === LEAGUE_NAME) nlb += +a.gameCount || 0;
+        else { const k = `${a.leagueName} – ${a.teamName}`; other.set(k, (other.get(k) || 0) + (+a.gameCount || 0)); }
+      }
+    }
+    const pos = (o.positionsStr || '').split(',').map(s => s.trim()).filter(Boolean);
+    for (const t of p.teams.length ? p.teams : [{}]) out.push({
+      id: +p.id, n: p.pseudonym || p.name, fam: o.playerFamilyName || p.familyName || '', first: o.playerFirstName || p.firstName || '',
+      tid: t.teamId || null, team: t.teamName || '', by: +o.birthYear || null, h: +o.size || null,
+      pos: pos.map(n => POS[n] || n), c: [fixc(o.nationality_1), fixc(o.nationality_2)].filter(Boolean),
+      gp: nlb, seasons: seasons.size, other: [...other].map(([k, g]) => `${k} (${g})`),
+      url: `https://swiss.basketball/national-competitions/nlb/women/players?pid=${p.id}`,
+    });
+    await sleep(250);
+  } catch (e) { failed.push(p.id); console.log(`  ! ${p.id} ${p.name}: ${e.message}`); }
+}
+out.sort((a, b) => a.team.localeCompare(b.team) || a.n.localeCompare(b.n));
+const cn = {}; for (const p of out) for (const c of p.c) cn[c] = CN[c] || c;
+writeFileSync('players.json', JSON.stringify({ asof: new Date().toISOString().slice(0, 10), season: SEASON_NAME, players: out, cn }));
+const q = v => v == null ? '' : /[",\n;]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+const rows = out.map(p => ({ player_id: p.id, name: p.n, team: p.team, birth_year: p.by, height_cm: p.h, positions: p.pos.join('/'),
+  nationality_1: p.c[0] || '', nationality_2: p.c[1] || '', nlb_games_season: p.gp, nlb_seasons: p.seasons, other_competitions_season: p.other.join('; '), profile_url: p.url }));
+writeFileSync('players.csv', '﻿' + [Object.keys(rows[0]).join(','), ...rows.map(r => Object.values(r).map(q).join(','))].join('\n') + '\n');
+console.log(`players.json: ${out.length} player-team rows (${roster.length} players)${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}.`);
+if (failed.length > roster.length / 10) process.exitCode = 1;
