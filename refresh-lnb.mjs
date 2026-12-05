@@ -42,7 +42,7 @@ function parseSchedule(html) {
     const ls = r.match(/geniussports\.com\/u\/[A-Z]+\/(\d+)/);
     const yt = r.match(/youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/);
     games.push({
-      no: no[2], date: dt ? `20${dt[3]}-${dt[2]}-${dt[1]}` : '', time: dt && dt[4] ? dt[4] : '',
+      no: no[2], bp: +no[1], date: dt ? `20${dt[3]}-${dt[2]}-${dt[1]}` : '', time: dt && dt[4] ? dt[4] : '',
       day: day ? txt(day[2]) : '', phase: day ? (phases[day[1]] || '') : '',
       home: teams[0], away: teams[1], hs: sc ? +sc[1] : null, as: sc ? +sc[2] : null,
       ls: ls ? +ls[1] : null, yt: yt ? yt[1] : null,
@@ -65,6 +65,20 @@ else {
 }
 if (!sched.length) throw new Error('No games found on the schedule page(s).');
 
+// quarter scores: the swiss.basketball feed of each phase (basketplan game id -> [home Q1–Q4], [away Q1–Q4])
+const QS = new Map();
+for (const h of holdings) {
+  try {
+    const x = await get(`https://swiss.basketball/basketplan/showLeagueSchedule.do?lang=fr&xmlView=rss&leagueId=7&seasonId=31&daysBack=500&daysFuture=500&totalGames=2000&resultType=big&leagueHoldingId=${h.id}`);
+    for (const m of x.matchAll(/<GameRSS [^>]*\bid="(\d+)"[^>]*>([\s\S]*?)<\/GameRSS>/g)) {
+      const q = side => { const t = (m[2].match(new RegExp(`<${side}Team [^>]*>`)) || [''])[0]; return [1, 2, 3, 4].map(i => +((t.match(new RegExp(`resultQ${i}="(\\d+)"`)) || [])[1] ?? NaN)); };
+      const hq = q('home'), aq = q('guest');
+      if (hq.every(Number.isFinite) && aq.every(Number.isFinite)) QS.set(+m[1], [hq, aq]);
+    }
+  } catch (e) { console.log(`  ! quarter scores for phase ${h.id}: ${e.message}`); }
+}
+console.log(`Quarter scores: ${QS.size} games`);
+
 // ---- teams: by basketplan team id (a club can appear under two names, e.g. "Lausanne Prilly Basket" and
 // "Lausanne-Ville/Prilly Basket"); the name used most often wins ----
 const names = new Map();
@@ -81,7 +95,7 @@ const ti = new Map(ids.map((t, i) => [t.id, i]));
 const isPO = g => /play-?off/i.test(g.phase);
 
 const fixtures = sched.map(g => ({ date: g.date, time: g.time, day: g.day, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as,
-  ls: g.ls, yt: g.yt, ...(isPO(g) ? { po: 1 } : {}) }));
+  ls: g.ls, yt: g.yt, ...(QS.has(g.bp) && g.hs != null ? { q: QS.get(g.bp) } : {}), ...(isPO(g) ? { po: 1 } : {}) }));
 const games = sched.filter(g => g.hs != null).map(g => ({ date: g.date, day: g.day, phase: g.phase, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as }))
   .sort((a, b) => a.date.localeCompare(b.date));
 
