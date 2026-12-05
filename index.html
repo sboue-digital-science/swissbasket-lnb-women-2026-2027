@@ -748,15 +748,15 @@ function quarters(){
   const val=(t,k)=>QV==='dif'?t.qs[k].pf-t.qs[k].pa:t.qs[k][QV],tot=t=>d3.sum([0,1,2,3],k=>val(t,k));
   T.sort((a,b)=>QV==='pa'?tot(a)-tot(b):tot(b)-tot(a));
   const all=T.flatMap(t=>[0,1,2,3].map(k=>val(t,k))),lg=[0,1,2,3].map(k=>d3.mean(T,t=>val(t,k)));
-  // colour: difference on a red–green scale around 0; scored (more = greener) and conceded (fewer = greener) around the league mean
+  // colour: difference on a blue–red scale around 0 (blue = better, red = worse, readable with colour blindness); scored and conceded around the league mean
   const mx=QV==='dif'?d3.max(all,Math.abs)||1:d3.max(all,v=>Math.abs(v-d3.mean(all)))||1,mean=d3.mean(all);
-  const col=v=>{let z=QV==='dif'?v/mx:(v-mean)/mx;if(QV==='pa')z=-z;z=Math.max(-1,Math.min(1,z));const a=Math.round(Math.abs(z)*55);return z>=0?`color-mix(in srgb,#2E9E5B ${a}%,transparent)`:`color-mix(in srgb,#D0453B ${a}%,transparent)`};
+  const col=v=>{let z=QV==='dif'?v/mx:(v-mean)/mx;if(QV==='pa')z=-z;z=Math.max(-1,Math.min(1,z));const a=Math.round(Math.abs(z)*55);return z>=0?`color-mix(in srgb,light-dark(#2B6CB0,#5B9BE6) ${a}%,transparent)`:`color-mix(in srgb,light-dark(#D0453B,#E5675D) ${a}%,transparent)`};
   const fmt=v=>QV==='dif'?(v>0?'+':'')+f1(v).replace('-','−'):f1(v);
   document.getElementById('qTab').innerHTML=`<thead><tr><th>Team</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Game</th></tr></thead><tbody>`+
     T.map(t=>`<tr class="${rowc(t.i)}"><td><span class="nwr">${LOGO(t.i)}<span class="tfn">${esc(TEAMS[t.i])}</span><span class="tcd">${esc(TCODE[t.i])}</span></span></td>${[0,1,2,3].map(k=>`<td class="hc" style="background:${col(val(t,k))}" title="Q${k+1}: ${f1(t.qs[k].pf)} scored, ${f1(t.qs[k].pa)} conceded">${fmt(val(t,k))}</td>`).join('')}<td><b>${fmt(tot(t))}</b></td></tr>`).join('')+
     `<tr><td><small>League average</small></td>${lg.map(v=>`<td><small>${fmt(v)}</small></td>`).join('')}<td><small>${fmt(d3.sum(lg))}</small></td></tr></tbody>`;
   document.querySelectorAll('#qTab tbody tr').forEach((tr,j)=>{if(T[j]){tr.style.cursor='pointer';tr.onclick=()=>pickTeam(T[j].i)}});
-  document.getElementById('qS').textContent=`Average ${V[QV].toLowerCase()} per game in each quarter, from the quarter scores of the ${d3.sum(T,t=>t.gp)/2|0} games played. `+(QV==='dif'?'Green: the team wins that quarter on average; red: it loses it. ':QV==='pf'?'Greener: more points than the league average. ':'Greener: fewer points conceded than the league average. ')+(()=>{const ot=FIX.filter(f=>f.q&&f.hs!=null&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as)).length;return ot?`${ot} game${ot>1?'s':''} went to overtime; overtime points are not included. `:''})()+'Hover a cell for points scored and conceded; click a team to select it.';
+  document.getElementById('qS').textContent=`Average ${V[QV].toLowerCase()} per game in each quarter, from the quarter scores of the ${d3.sum(T,t=>t.gp)/2|0} games played. `+(QV==='dif'?'Blue: the team wins that quarter on average; red: it loses it. ':QV==='pf'?'Bluer: more points than the league average; redder: fewer. ':'Bluer: fewer points conceded than the league average; redder: more. ')+(()=>{const ot=FIX.filter(f=>f.q&&f.hs!=null&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as)).length;return ot?`${ot} game${ot>1?'s':''} went to overtime; overtime points are not included. `:''})()+'Hover a cell for points scored and conceded; click a team to select it.';
 }
 // ---- form, home and away, situations: one sortable row per team ----
 let FM={k:'wp',dir:-1};
