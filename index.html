@@ -302,7 +302,7 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
     <div class="key" id="rsK"></div>
     <div class="rsw"><table class="rs" id="rsT"></table></div>
   </div>
-  <footer><p class="credit">Designed and built by <a href="https://sboue-digital-science.com/" target="_top">S Boue Digital Science</a></p>Source: schedule, results and video links from the basketplan.ch schedule of the NLB Women (Swiss Basketball), read every Friday, Saturday and Sunday at 22:00 CET; data as of <span id="asof2"></span>. No box scores are published for this league yet, so there are no team or player statistics. Standings race: ranked by win percentage, then by the FIBA tie-breakers (head-to-head record, head-to-head points difference, head-to-head points scored, overall points difference, overall points scored); it is not the official table.</footer>
+  <footer><p class="credit">Designed and built by <a href="https://sboue-digital-science.com/" target="_top">S Boue Digital Science</a></p>Source: schedule, results and video links from the basketplan.ch schedule of the NLB Women (Swiss Basketball); club logos from basketplan.ch, as shown on swiss.basketball, read every Friday, Saturday and Sunday at 22:00 CET; data as of <span id="asof2"></span>. No box scores are published for this league yet, so there are no team or player statistics. Standings race: ranked by win percentage, then by the FIBA tie-breakers (head-to-head record, head-to-head points difference, head-to-head points scored, overall points difference, overall points scored); it is not the official table.</footer>
 </div></main>
 <div class="tip" id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -324,7 +324,8 @@ addEventListener('scroll',()=>{if(TIPKEY)hideTip()},{passive:true});
 const S={team:-1,vs:-1};
 let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,ASOF='';
 const TSEL={};   // no club colours for this league: winners are shown as home or away wins
-const LOGO=t=>'';
+// club logos (logos/<code>.png, 64 px, from basketplan as linked on swiss.basketball): on a white tile in dark mode
+const LOGO=t=>TCODE[t]?`<img class="lg" src="logos/${TCODE[t]}.png" alt="" title="${esc(TEAMS[t])}" loading="lazy">`:'';
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // LiveStats box-score and video icons for a game (open in a new tab); results grid and head-to-head
 const GICO=(href,title,body)=>`<a class="rgl" href="${href}" target="_blank" rel="noopener" title="${title}" aria-label="${title}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x=".6" y=".6" width="14.8" height="14.8" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/>${body}</svg></a>`;
@@ -401,6 +402,8 @@ function race(anim){
       e.append('rect').attr('class','rbg').attr('x',0).attr('width',W).attr('height',rh-2).attr('rx',6).attr('fill','transparent');
       e.append('text').attr('class','rk').attr('font-size',13).attr('fill','var(--ink2)').attr('text-anchor','end');
       e.append('text').attr('class','nm').attr('font-size',narrow?13:14);
+      e.append('rect').attr('class','lgbg').attr('width',20).attr('height',20).attr('rx',4);
+      e.append('image').attr('class','rlg').attr('width',18).attr('height',18).attr('href',d=>`logos/${TCODE[d.i]}.png`);
       e.append('rect').attr('class','rb').attr('rx',4);
       e.append('text').attr('class','vl').attr('font-size',13).style('font-variant-numeric','tabular-nums');
       return e});
@@ -408,6 +411,7 @@ function race(anim){
   g.select('.rk').attr('x',m.l-8).attr('y',ty).attr('dy','.32em').text(d=>d.rk+1);
     g.select('.nm').attr('x',m.l).attr('y',ty).attr('dy','.32em').attr('font-weight',d=>d.i===sel||d.i===S.vs?700:400).attr('fill','var(--ink)')
     .text(d=>`${d.n} (${TCODE[d.i]})`).each(function(){let t=this.textContent;while(this.getComputedTextLength&&this.getComputedTextLength()>(narrow?W-m.l-4:nw-36)&&t.length>4){t=t.slice(0,-2);this.textContent=t+'…'}});
+  g.select('.lgbg').attr('x',x0-24).attr('y',by+bh/2-10);g.select('.rlg').attr('x',x0-23).attr('y',by+bh/2-9);
   g.select('.rb').attr('x',x0).attr('y',by).attr('height',bh).attr('fill',col)
   g.select('.vl').attr('y',vy).attr('dy','.32em').attr('fill','var(--ink)').attr('font-size',W<560?11.5:13);
   const tr=g.transition().duration(dur).ease(d3.easeCubicInOut);
