@@ -49,7 +49,7 @@ for (const p of roster) {
         if (a.leagueName === LEAGUE_NAME && season <= SEASON_NAME) seasons.add(season);
         if (season !== SEASON_NAME) continue;
         if (a.leagueName === LEAGUE_NAME) nlb += +a.gameCount || 0;
-        else { const k = `${a.leagueName} – ${a.teamName}`; other.set(k, (other.get(k) || 0) + (+a.gameCount || 0)); }
+        else if (!/friendly/i.test(a.leagueName)) { const k = `${a.leagueName} – ${a.teamName}`; other.set(k, (other.get(k) || 0) + (+a.gameCount || 0)); }
       }
     }
     const pos = (o.positionsStr || '').split(',').map(s => s.trim()).filter(Boolean);
