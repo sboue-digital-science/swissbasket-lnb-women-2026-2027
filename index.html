@@ -401,8 +401,10 @@ let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,ASOF='',D=[],CN={},F
 // club colours, picked from the logos (second logo colour where the first would clash with another club)
 const TSEL={BCA:'#1A1A1A',BEL:'#A86A1E',BLO:'#F2C500',ELF:'#1B3266',BCF:'#8A8A8A',LPB:'#00C8D2',LDG:'#B5121B',MAR:'#D2461E',
   MUR:'#7D0A0A',NBF:'#00ACEE',RIV:'#0A3296',SIO:'#4D4D4D',USY:'#5A3412',VIL:'#F07A00',BCW:'#E00000',BCZ:'#3D6FC4'};
-// chart colour: as TSEL, except the black and charcoal turn light in dark mode so the bars stay visible (results grid keeps TSEL)
-const TCOL=code=>code==='BCA'?'light-dark(#1A1A1A,#FFFFFF)':code==='SIO'?'light-dark(#4D4D4D,#B3B3B3)':TSEL[code]||'var(--hi)';
+// chart colour: as TSEL, except the dark colours turn lighter in dark mode so bars, dots and labels stay visible (results grid keeps TSEL):
+// black and charcoal turn white and light grey, navy, maroon, red and brown take a lighter shade of the same hue (at least 3.5:1 on the dark background)
+const TDARK={BCA:'#FFFFFF',SIO:'#B3B3B3',RIV:'#3A6BF0',ELF:'#7E92C4',MUR:'#C25A5A',LDG:'#D51520',USY:'#A3825F'};
+const TCOL=code=>TDARK[code]?`light-dark(${TSEL[code]},${TDARK[code]})`:TSEL[code]||'var(--hi)';
 const rgbOf=c=>{const pr=document.createElement('i');pr.style.color=c;document.body.appendChild(pr);const m=getComputedStyle(pr).color.match(/[\d.]+/g).map(Number);pr.remove();return m.slice(0,3)};
 const cdist=(a,b)=>{const x=rgbOf(a),y=rgbOf(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
 // the first team always keeps its own colour; the comparison team keeps its own too, unless the two are too close to tell apart:
