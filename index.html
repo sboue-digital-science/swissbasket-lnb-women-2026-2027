@@ -352,10 +352,10 @@ addEventListener('scroll',()=>{if(TIPKEY)hideTip()},{passive:true});
 const S={team:-1,vs:-1,gp:0,q:''};
 let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,ASOF='',D=[],CN={},FL={},YEAR=new Date().getFullYear(),PL={k:'t',dir:1};
 // club colours, picked from the logos (second logo colour where the first would clash with another club)
-const TSEL={ARL:'#1A1A1A',BEL:'#A86A1E',BLO:'#F2C500',EFG:'#1B3266',FEM:'#8A8A8A',LAU:'#00C8D2',LIO:'#B5121B',MAR:'#D2461E',
-  MUR:'#7D0A0A',NYO:'#00ACEE',RIV:'#0A3296',SIO:'#4D4D4D',USY:'#5A3412',VIL:'#F07A00',WIN:'#E00000',ZUR:'#3D6FC4'};
+const TSEL={BCA:'#1A1A1A',BEL:'#A86A1E',BLO:'#F2C500',EFG:'#1B3266',BCF:'#8A8A8A',LPB:'#00C8D2',LDG:'#B5121B',MAR:'#D2461E',
+  MUR:'#7D0A0A',NBF:'#00ACEE',RIV:'#0A3296',SIO:'#4D4D4D',USY:'#5A3412',VIL:'#F07A00',BCW:'#E00000',BCZ:'#3D6FC4'};
 // chart colour: as TSEL, except the black and charcoal turn light in dark mode so the bars stay visible (results grid keeps TSEL)
-const TCOL=code=>code==='ARL'?'light-dark(#1A1A1A,#FFFFFF)':code==='SIO'?'light-dark(#4D4D4D,#B3B3B3)':TSEL[code]||'var(--hi)';
+const TCOL=code=>code==='BCA'?'light-dark(#1A1A1A,#FFFFFF)':code==='SIO'?'light-dark(#4D4D4D,#B3B3B3)':TSEL[code]||'var(--hi)';
 function teamColour(){const r=document.documentElement.style;if(S.team>=0)r.setProperty('--hi',TCOL(TCODE[S.team]));else r.removeProperty('--hi')}
 // club logos (logos/<code>.png, 64 px, from basketplan as linked on swiss.basketball): on a white tile in dark mode
 const LOGO=t=>TCODE[t]?`<img class="lg" src="logos/${TCODE[t]}.png" alt="" title="${esc(TEAMS[t])}" loading="lazy">`:'';

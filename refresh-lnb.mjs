@@ -70,8 +70,8 @@ for (const g of sched) for (const t of [g.home, g.away]) {
 }
 const ids = [...names.keys()].map(id => ({ id, name: [...names.get(id)].sort((a, b) => b[1] - a[1])[0][0] })).sort((a, b) => a.name.localeCompare(b.name));
 // 3-letter codes for the results grid (no FIBA codes for this league); unknown teams: first three letters
-const CODE = { 1269: 'EFG', 398: 'RIV', 406: 'MUR', 407: 'LAU', 4110: 'MAR', 4112: 'WIN', 4658: 'FEM', 515: 'ARL', 5527: 'VIL',
-  5645: 'LIO', 5646: 'NYO', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'ZUR', 787: 'BEL' };
+const CODE = { 1269: 'EFG', 398: 'RIV', 406: 'MUR', 407: 'LPB', 4110: 'MAR', 4112: 'BCW', 4658: 'BCF', 515: 'BCA', 5527: 'VIL',
+  5645: 'LDG', 5646: 'NBF', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'BCZ', 787: 'BEL' };
 const used3 = new Set(Object.values(CODE));
 const code = t => CODE[t.id] || (() => { let c = t.name.replace(/^(BC|BBC|USY)\s+/i, '').normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); while (used3.has(c)) c = c.slice(0, 2) + String.fromCharCode(c.charCodeAt(2) + 1); used3.add(c); return c; })();
 const ti = new Map(ids.map((t, i) => [t.id, i]));
