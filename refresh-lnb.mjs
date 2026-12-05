@@ -52,13 +52,16 @@ function parseSchedule(html) {
 }
 
 // ---- schedule: every phase of the season ----
-const sched = [], used = [];
+const sched = [], used = [], holdings = [];
 if (process.env.LNB_SCHEDULE) for (const u of process.env.LNB_SCHEDULE.split(',')) { sched.push(...parseSchedule(await get(u))); used.push(u); }
 else {
   const first = await get(SCHED_URL(0)); used.push(SCHED_URL(0));
   sched.push(...parseSchedule(first));
   const menu = ((first.match(/<select[^>]*name="leagueHoldingId"[\s\S]*?<\/select>/) || [''])[0]).matchAll(/<option value="(\d+)"(\s+selected)?[^>]*>([^<]*)</g);
-  for (const [, id, sel, name] of menu) if (!sel) { console.log(`Phase: ${txt(name)} (${id})`); sched.push(...parseSchedule(await get(SCHED_URL(id)))); used.push(SCHED_URL(id)); }
+  for (const [, id, sel, name] of menu) {
+    holdings.push({ id: +id, phase: txt(name) });
+    if (!sel) { console.log(`Phase: ${txt(name)} (${id})`); sched.push(...parseSchedule(await get(SCHED_URL(id)))); used.push(SCHED_URL(id)); }
+  }
 }
 if (!sched.length) throw new Error('No games found on the schedule page(s).');
 
@@ -83,7 +86,7 @@ const games = sched.filter(g => g.hs != null).map(g => ({ date: g.date, day: g.d
   .sort((a, b) => a.date.localeCompare(b.date));
 
 writeFileSync('dash.json', JSON.stringify({
-  asof: new Date().toISOString().slice(0, 10), schedule: used,
+  asof: new Date().toISOString().slice(0, 10), schedule: used, holdings,
   teams: ids.map(t => t.name), tcode: ids.map(code), tid: ids.map(t => t.id),
   total: fixtures.filter(f => !f.po).length, games, fixtures,
 }));

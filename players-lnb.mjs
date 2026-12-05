@@ -54,6 +54,22 @@ for (const tid of TIDS) {
   await sleep(200);
 }
 console.log(`Team rosters: ${ROSTER.size} players in ${TIDS.length} teams`);
+
+// player statistics: the "Statistiques" tab of each team page (games, points, 3-pointers made), summed over the season's phases
+const HOLD = (DASH.holdings || []).map(h => h.id), STAT = new Map();   // "personId|teamId" -> { g, pts, p3 }
+for (const tid of TIDS) for (const hid of HOLD) {
+  const x = await get(`${BASE}showTeamOverview.do?lang=fr&xmlView=rss&seasonId=${SEASON}&teamId=${tid}&leagueHoldingId=${hid}`);
+  for (const m of x.matchAll(/<PersonAverages ([^>]*)>([\s\S]*?)<\/PersonAverages>/g)) {
+    const pid = (m[2].match(/<playerId id="(\d+)"/) || [])[1];
+    if (!pid) continue;
+    const sum = f => +((m[2].match(new RegExp(`<${f} [^>]*sum="([\\d.]+)"`)) || [])[1] || 0);
+    const k = `${pid}|${tid}`, o = STAT.get(k) || { g: 0, pts: 0, p3: 0 };
+    o.g += +attrs(m[1]).gameCount || 0; o.pts += sum('pointsAv'); o.p3 += sum('threePointsSuccessAv');
+    STAT.set(k, o);
+  }
+  await sleep(200);
+}
+console.log(`Team statistics: ${STAT.size} player rows`);
 // players on a roster but not (yet) on the league's player list
 for (const r of ROSTER.values()) {
   const p = roster.find(q => q.id === r.id);
@@ -87,6 +103,7 @@ for (const p of roster) {
       tid: t.teamId || null, team: t.teamName || TNAME.get(t.teamId) || '', by: r?.by || +o.birthYear || null, h: r?.h || +o.size || null,
       pos: (r && r.pos.length ? r.pos : pos).map(n => POS[n] || n), c: r && r.c.length ? r.c : [fixc(o.nationality_1), fixc(o.nationality_2)].filter(Boolean),
       nr: r ? r.nr : '', ch: r ? r.ch : null, orig: r ? r.orig : '', roster: !!r,
+      sg: STAT.get(`${p.id}|${t.teamId}`)?.g || 0, pts: STAT.get(`${p.id}|${t.teamId}`)?.pts || 0, p3: STAT.get(`${p.id}|${t.teamId}`)?.p3 || 0,
       gp: nlb, seasons: seasons.size, other: [...other].map(([k, g]) => `${k} (${g})`),
       url: `https://swiss.basketball/national-competitions/nlb/women/players?pid=${p.id}`,
     }); }
@@ -98,7 +115,7 @@ const cn = {}; for (const p of out) for (const c of p.c) cn[c] = CN[c] || c;
 writeFileSync('players.json', JSON.stringify({ asof: new Date().toISOString().slice(0, 10), season: SEASON_NAME, players: out, cn }));
 const q = v => v == null ? '' : /[",\n;]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
 const rows = out.map(p => ({ player_id: p.id, name: p.n, team: p.team, shirt_number: p.nr, on_team_roster: p.roster, trained_in_switzerland: p.ch, previous_team: p.orig, birth_year: p.by, height_cm: p.h, positions: p.pos.join('/'),
-  nationality_1: p.c[0] || '', nationality_2: p.c[1] || '', nlb_games_season: p.gp, nlb_seasons: p.seasons, other_competitions_season: p.other.join('; '), profile_url: p.url }));
+  nationality_1: p.c[0] || '', nationality_2: p.c[1] || '', nlb_games_season: p.gp, stat_games: p.sg, points: p.pts, three_pointers_made: p.p3, nlb_seasons: p.seasons, other_competitions_season: p.other.join('; '), profile_url: p.url }));
 writeFileSync('players.csv', '﻿' + [Object.keys(rows[0]).join(','), ...rows.map(r => Object.values(r).map(q).join(','))].join('\n') + '\n');
 console.log(`players.json: ${out.length} player-team rows (${roster.length} players)${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}.`);
 if (failed.length > roster.length / 10) process.exitCode = 1;
