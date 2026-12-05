@@ -1,0 +1,93 @@
+// NLB Women 2026-27: schedule and results from basketplan.ch (Node 18+, no dependencies).
+// basketplan has no box scores for this league (no FIBA LiveStats links yet), so the dashboard shows
+// the standings race and the results grid only.
+//
+// 1. Reads the season schedule: the default page shows the first phase; every other phase listed in its
+//    competition menu (e.g. play-offs, once basketplan adds them) is fetched too.
+// 2. Writes dash.json (teams, every fixture with date, score and video link, the played games) and games.csv.
+//
+// Env: LNB_SCHEDULE=url1,url2 to read given schedule pages instead.
+import { writeFileSync } from 'node:fs';
+
+const SCHED_URL = h => `https://basketplan.ch/showLeagueSchedule.do?federationId=12&seasonId=31&cateCode=L9&sex=F&leagueHoldingId=${h}&runde=&matchDays=`;
+const UA = { 'User-Agent': 'Mozilla/5.0 (sboue-digital-science NLB Women stats)' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+
+async function get(url) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(url, { headers: UA, cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.text();
+    } catch (e) { if (i === 2) throw e; await sleep(2000 * (i + 1)); }
+  }
+}
+
+// one row per game: number, date, round ("Day 1"), phase, home and away team (basketplan team id and name), score, links
+function parseSchedule(html) {
+  const phases = {};
+  for (const m of html.matchAll(/class="titleBar"[\s\S]*?<td[^>]*>([\s\S]*?)<\/td>[\s\S]*?leagueHoldingId=(\d+)/g))
+    phases[m[2]] = txt(m[1]).replace(/^Aper\S* du match\s*/i, '').replace(/^Spiel\S*bersicht\s*/i, '').replace(/\s*\([^)]*\)\s*$/, '');
+  const rows = html.split(/<tr onmouseover="highlightThisRowColor/).slice(1).map(r => r.slice(0, r.indexOf('</tr>')));
+  const games = [];
+  for (const r of rows) {
+    const no = r.match(/showGameOverview\.do\?gameId=(\d+)"[^>]*>\s*([\w-]+)\s*</) || [];
+    if (!no[2]) continue;
+    const day = r.match(/findMatchdaysById\.do\?leagueHoldingId=(\d+)[^>]*>([\s\S]*?)<\/a>/);
+    const teams = [...r.matchAll(/findTeamById\.do\?teamId=(\d+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => ({ id: +m[1], name: txt(m[2]) }));
+    if (teams.length < 2) continue;
+    const sc = r.match(/>\s*(\d+)\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>\s*(\d+)\s*</);
+    const dt = txt(r).match(/(\d\d)\.(\d\d)\.(\d\d)(?:\s+(\d\d:\d\d))?/);
+    const ls = r.match(/geniussports\.com\/u\/[A-Z]+\/(\d+)/);
+    const yt = r.match(/youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/);
+    games.push({
+      no: no[2], date: dt ? `20${dt[3]}-${dt[2]}-${dt[1]}` : '', time: dt && dt[4] ? dt[4] : '',
+      day: day ? txt(day[2]) : '', phase: day ? (phases[day[1]] || '') : '',
+      home: teams[0], away: teams[1], hs: sc ? +sc[1] : null, as: sc ? +sc[2] : null,
+      ls: ls ? +ls[1] : null, yt: yt ? yt[1] : null,
+    });
+  }
+  return games;
+}
+
+// ---- schedule: every phase of the season ----
+const sched = [], used = [];
+if (process.env.LNB_SCHEDULE) for (const u of process.env.LNB_SCHEDULE.split(',')) { sched.push(...parseSchedule(await get(u))); used.push(u); }
+else {
+  const first = await get(SCHED_URL(0)); used.push(SCHED_URL(0));
+  sched.push(...parseSchedule(first));
+  const menu = ((first.match(/<select[^>]*name="leagueHoldingId"[\s\S]*?<\/select>/) || [''])[0]).matchAll(/<option value="(\d+)"(\s+selected)?[^>]*>([^<]*)</g);
+  for (const [, id, sel, name] of menu) if (!sel) { console.log(`Phase: ${txt(name)} (${id})`); sched.push(...parseSchedule(await get(SCHED_URL(id)))); used.push(SCHED_URL(id)); }
+}
+if (!sched.length) throw new Error('No games found on the schedule page(s).');
+
+// ---- teams: by basketplan team id (a club can appear under two names, e.g. "Lausanne Prilly Basket" and
+// "Lausanne-Ville/Prilly Basket"); the name used most often wins ----
+const names = new Map();
+for (const g of sched) for (const t of [g.home, g.away]) {
+  const m = names.get(t.id) || new Map(); m.set(t.name, (m.get(t.name) || 0) + 1); names.set(t.id, m);
+}
+const ids = [...names.keys()].map(id => ({ id, name: [...names.get(id)].sort((a, b) => b[1] - a[1])[0][0] })).sort((a, b) => a.name.localeCompare(b.name));
+// 3-letter codes for the results grid (no FIBA codes for this league); unknown teams: first three letters
+const CODE = { 1269: 'EFG', 398: 'RIV', 406: 'MUR', 407: 'LAU', 4110: 'MAR', 4112: 'WIN', 4658: 'FEM', 515: 'ARL', 5527: 'VIL',
+  5645: 'LIO', 5646: 'NYO', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'ZUR', 787: 'BEL' };
+const used3 = new Set(Object.values(CODE));
+const code = t => CODE[t.id] || (() => { let c = t.name.replace(/^(BC|BBC|USY)\s+/i, '').normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); while (used3.has(c)) c = c.slice(0, 2) + String.fromCharCode(c.charCodeAt(2) + 1); used3.add(c); return c; })();
+const ti = new Map(ids.map((t, i) => [t.id, i]));
+const isPO = g => /play-?off/i.test(g.phase);
+
+const fixtures = sched.map(g => ({ date: g.date, time: g.time, day: g.day, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as,
+  ls: g.ls, yt: g.yt, ...(isPO(g) ? { po: 1 } : {}) }));
+const games = sched.filter(g => g.hs != null).map(g => ({ date: g.date, day: g.day, phase: g.phase, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+writeFileSync('dash.json', JSON.stringify({
+  asof: new Date().toISOString().slice(0, 10), schedule: used,
+  teams: ids.map(t => t.name), tcode: ids.map(code), tid: ids.map(t => t.id),
+  total: fixtures.filter(f => !f.po).length, games, fixtures,
+}));
+const csv = rows => [Object.keys(rows[0]).join(','), ...rows.map(r => Object.values(r).map(v => v == null ? '' : /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v).join(','))].join('\n') + '\n';
+writeFileSync('games.csv', csv(sched.map(g => ({ game: g.no, date: g.date, time: g.time, phase: g.phase, round: g.day,
+  home: ids[ti.get(g.home.id)].name, away: ids[ti.get(g.away.id)].name, home_score: g.hs, away_score: g.as, video: g.yt ? `https://www.youtube.com/watch?v=${g.yt}` : '' }))));
+console.log(`Schedule: ${sched.length} games, ${games.length} played, ${ids.length} teams, ${sched.filter(g => g.yt).length} with a video link.`);
