@@ -298,7 +298,8 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 /* comparison team: its own colour (--vs) wherever the selected team uses --hi */
 .qt tr.vsel td:first-child,.fmt tr.vsel td:first-child{box-shadow:inset 3px 0 0 var(--vs)}.qt tr.vsel td,.fmt tr.vsel td{font-weight:700}
 /* selected and comparison teams: a light wash of the team's colour behind the whole row, as well as bold */
-.fmt tr.sel td{background:color-mix(in srgb,var(--hi) 16%,transparent)}.fmt tr.vsel td{background:color-mix(in srgb,var(--vs) 16%,transparent)}
+/* the tint is laid over the page colour so it stays opaque: the Team column is sticky, and nothing may show through it when the table scrolls sideways */
+.fmt tr.sel td{background:linear-gradient(color-mix(in srgb,var(--hi) 16%,transparent),color-mix(in srgb,var(--hi) 16%,transparent)) var(--bg)}.fmt tr.vsel td{background:linear-gradient(color-mix(in srgb,var(--vs) 16%,transparent),color-mix(in srgb,var(--vs) 16%,transparent)) var(--bg)}
 #plT tr.hir td.c-n{box-shadow:inset 3px 0 0 var(--hi),1px 0 0 var(--line)}#plT tr.vsr td.c-n{box-shadow:inset 3px 0 0 var(--vs),1px 0 0 var(--line)}
 html.teamsel #fVsF.act{border-color:color-mix(in srgb,var(--vs) 65%,#fff);background:color-mix(in srgb,var(--vs) 28%,#1f2025);box-shadow:0 0 0 .5px #fff}
 .h2h .qs{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.h2h .qs b{color:var(--ink);font-weight:600}
