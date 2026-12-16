@@ -14,10 +14,10 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (sboue-digital-science NLB Women stats)'
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 
-async function get(url) {
+async function get(url, headers = UA) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { headers: UA, cache: 'no-store' });
+      const r = await fetch(url, { headers, cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return await r.text();
     } catch (e) { if (i === 2) throw e; await sleep(2000 * (i + 1)); }
@@ -91,7 +91,7 @@ const CODE = { 1269: 'ELF', 398: 'RIV', 406: 'MUR', 407: 'LPB', 4110: 'MAR', 411
   5645: 'LDG', 5646: 'NBF', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'BCZ', 787: 'BEL' };
 const used3 = new Set(Object.values(CODE));
 const code = t => CODE[t.id] || (() => { let c = t.name.replace(/^(BC|BBC|USY)\s+/i, '').normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); while (used3.has(c)) c = c.slice(0, 2) + String.fromCharCode(c.charCodeAt(2) + 1); used3.add(c); return c; })();
-// Game videos that basketplan does not link, from the clubs' own YouTube channels (live streams of their home games):
+// Game videos that basketplan does not link, found by hand on the clubs' own YouTube channels (live streams of their home games):
 // Pallacanestro Bellinzona (youtube.com/@pallacanestrobellinzona) and SP Muraltese (youtube.com/@SPMuraltese).
 // Keyed by 'date HOME-AWAY' (3-letter codes); a link on basketplan wins. Where a club split a stream into parts, the first part is linked.
 const CLUB_VIDEOS = {
@@ -110,6 +110,55 @@ const CLUB_VIDEOS = {
   '2026-11-28 MUR-VIL': '0wwbQZLaoG0',
 };
 for (const g of sched) if (!g.yt) { const k = `${g.date} ${CODE[g.home.id]}-${CODE[g.away.id]}`; if (CLUB_VIDEOS[k]) g.yt = CLUB_VIDEOS[k]; }
+// Game videos the clubs stream on their own YouTube channels (Live tab), found automatically: for each channel, the recent
+// streams are read one by one (title, start time, length) and a stream is taken for one of the club's home games without a video
+// when it starts on the game's day between 45 minutes before and 2 hours after tip-off (or, for an upcoming stream, when it is
+// scheduled then); a date written in the title must be the game's. Where a club split a game into parts, the earliest part wins.
+// Videos under 2 minutes are skipped. Any failure here only means no new videos: the rest of the refresh goes on.
+const YT_CHANNELS = [
+  { team: 'BEL', url: 'https://www.youtube.com/@pallacanestrobellinzona/streams', keep: /LNBF|NLB/i },
+  { team: 'MUR', url: 'https://www.youtube.com/@SPMuraltese/streams', keep: /muraltese/i },
+];
+const YT_HDR = { ...UA, 'Accept-Language': 'en-GB,en;q=0.8', Cookie: 'SOCS=CAI; CONSENT=YES+' };   // past YouTube's cookie page
+const ytIds = html => [...new Set([...html.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g)].map(m => m[1]))];
+const ytDec = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\\u0026/g, '&');
+function ytInfo(html) {
+  const s = k => (html.match(new RegExp(`"${k}":"([^"]*)"`)) || [])[1];
+  const title = ytDec((html.match(/<meta name="title" content="([^"]*)"/) || [])[1] || s('title') || '');
+  const sched = s('scheduledStartTime'), start = s('startTimestamp') || (sched ? new Date(+sched * 1000).toISOString() : null);
+  return { title, start, len: +(s('lengthSeconds') || 0), upcoming: /"isUpcoming":true/.test(html) };
+}
+const zurich = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+function ytMatch(v, g) {   // v: ytInfo of a stream; g: a game (date YYYY-MM-DD, time HH:MM)
+  if (!v.start || !g.date || (!v.upcoming && v.len < 120)) return null;
+  const [d, t] = zurich.format(new Date(v.start)).split(' ');
+  if (d !== g.date) return null;
+  const td = v.title.match(/(\d\d)\.(\d\d)\.(\d{4})/);
+  if (td && `${td[3]}-${td[2]}-${td[1]}` !== g.date) return null;
+  const min = s => +s.slice(0, 2) * 60 + +s.slice(3, 5), off = min(t) - min(g.time || '00:00');
+  return g.time && (off < -45 || off > 120) ? null : min(t);
+}
+async function clubVideos() {
+  const known = new Set([...sched.map(g => g.yt), ...Object.values(CLUB_VIDEOS)].filter(Boolean));
+  for (const ch of YT_CHANNELS) {
+    try {
+      const need = sched.filter(g => !g.yt && CODE[g.home.id] === ch.team);
+      if (!need.length) continue;
+      const ids = ytIds(await get(ch.url, YT_HDR)).filter(id => !known.has(id)).slice(0, 25);
+      const vids = [];
+      for (const id of ids) {
+        try { const v = ytInfo(await get(`https://www.youtube.com/watch?v=${id}`, YT_HDR)); if (ch.keep.test(v.title) && !/cup|coppa|\bU\d\d/i.test(v.title)) vids.push({ id, ...v }); } catch (e) { }
+        await sleep(300);
+      }
+      for (const g of need) {
+        const hit = vids.map(v => ({ v, t: ytMatch(v, g) })).filter(x => x.t != null).sort((a, b) => a.t - b.t)[0];
+        if (hit) { g.yt = hit.v.id; known.add(hit.v.id); console.log(`Video from the ${ch.team} channel: ${g.date} ${ch.team}-${CODE[g.away.id]} → ${hit.v.id} (${hit.v.title})`); }
+      }
+      console.log(`${ch.team} channel: ${ids.length} new streams read, ${vids.length} league games among them.`);
+    } catch (e) { console.log(`${ch.team} channel not read (${e.message}); no new videos from it.`); }
+  }
+}
+await clubVideos();
 // Home towns (name, latitude, longitude, population in thousands: only used to name a dot that groups several nearby towns on the map),
 // from each team's home hall; keyed by basketplan team id. A new team gets no dot until it is added here.
 const CITY = {
