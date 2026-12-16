@@ -91,6 +91,25 @@ const CODE = { 1269: 'ELF', 398: 'RIV', 406: 'MUR', 407: 'LPB', 4110: 'MAR', 411
   5645: 'LDG', 5646: 'NBF', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'BCZ', 787: 'BEL' };
 const used3 = new Set(Object.values(CODE));
 const code = t => CODE[t.id] || (() => { let c = t.name.replace(/^(BC|BBC|USY)\s+/i, '').normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); while (used3.has(c)) c = c.slice(0, 2) + String.fromCharCode(c.charCodeAt(2) + 1); used3.add(c); return c; })();
+// Game videos that basketplan does not link, from the clubs' own YouTube channels (live streams of their home games):
+// Pallacanestro Bellinzona (youtube.com/@pallacanestrobellinzona) and SP Muraltese (youtube.com/@SPMuraltese).
+// Keyed by 'date HOME-AWAY' (3-letter codes); a link on basketplan wins. Where a club split a stream into parts, the first part is linked.
+const CLUB_VIDEOS = {
+  '2026-09-26 BEL-ELF': 'QacBMcAXNNc',
+  '2026-10-10 BEL-BCA': 'Pn33N1YtagA',
+  '2026-10-25 BEL-LPB': 'u9A0lMjtT5Y',
+  '2026-11-14 BEL-NBF': '1beflZ_ylyA',
+  '2026-11-29 BEL-BCW': 'EKIDgAC2JrI',
+  '2026-12-12 BEL-SIO': 'Em3oifP5nLk',
+  '2027-01-09 BEL-MUR': 'Gp61VbCED6Y',
+  '2027-01-30 BEL-VIL': 'ZAMYInvBtXU',
+  '2026-10-03 MUR-RIV': 'ESW46aWzetw',
+  '2026-10-17 MUR-ELF': 'cWMaI2h5rdM',
+  '2026-10-24 MUR-NBF': '66Z7IOefons',
+  '2026-11-07 MUR-MAR': '-Hq0oznjx14',
+  '2026-11-28 MUR-VIL': '0wwbQZLaoG0',
+};
+for (const g of sched) if (!g.yt) { const k = `${g.date} ${CODE[g.home.id]}-${CODE[g.away.id]}`; if (CLUB_VIDEOS[k]) g.yt = CLUB_VIDEOS[k]; }
 // Home towns (name, latitude, longitude, population in thousands: only used to name a dot that groups several nearby towns on the map),
 // from each team's home hall; keyed by basketplan team id. A new team gets no dot until it is added here.
 const CITY = {
