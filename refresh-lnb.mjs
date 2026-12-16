@@ -91,6 +91,26 @@ const CODE = { 1269: 'ELF', 398: 'RIV', 406: 'MUR', 407: 'LPB', 4110: 'MAR', 411
   5645: 'LDG', 5646: 'NBF', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'BCZ', 787: 'BEL' };
 const used3 = new Set(Object.values(CODE));
 const code = t => CODE[t.id] || (() => { let c = t.name.replace(/^(BC|BBC|USY)\s+/i, '').normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); while (used3.has(c)) c = c.slice(0, 2) + String.fromCharCode(c.charCodeAt(2) + 1); used3.add(c); return c; })();
+// Home towns (name, latitude, longitude, population in thousands: only used to name a dot that groups several nearby towns on the map),
+// from each team's home hall; keyed by basketplan team id. A new team gets no dot until it is added here.
+const CITY = {
+  1269: ['Fribourg', 46.806, 7.162, 38],
+  398: ['Riva San Vitale', 45.906, 8.971, 3],
+  406: ['Muralto', 46.173, 8.802, 3],
+  407: ['Prilly', 46.536, 6.604, 12],
+  4110: ['Martigny', 46.102, 7.072, 21],
+  4112: ['Winterthur', 47.500, 8.724, 120],
+  4658: ['Bern', 46.948, 7.447, 134],
+  515: ['Arlesheim', 47.494, 7.620, 9],
+  5527: ['Villars-sur-Glâne', 46.790, 7.117, 12],
+  5645: ['Grand-Saconnex', 46.232, 6.121, 12],
+  5646: ['Nyon', 46.383, 6.239, 23],
+  6524: ['Yverdon-les-Bains', 46.778, 6.641, 30],
+  681: ['Sion', 46.233, 7.360, 35],
+  692: ['Blonay', 46.466, 6.896, 13],
+  7485: ['Zürich', 47.377, 8.540, 427],
+  787: ['Bellinzona', 46.192, 9.017, 44],
+};
 const ti = new Map(ids.map((t, i) => [t.id, i]));
 const isPO = g => /play-?off/i.test(g.phase);
 
@@ -101,7 +121,7 @@ const games = sched.filter(g => g.hs != null).map(g => ({ date: g.date, day: g.d
 
 writeFileSync('dash.json', JSON.stringify({
   asof: new Date().toISOString().slice(0, 10), schedule: used, holdings,
-  teams: ids.map(t => t.name), tcode: ids.map(code), tid: ids.map(t => t.id),
+  teams: ids.map(t => t.name), tcode: ids.map(code), tid: ids.map(t => t.id), city: ids.map(t => CITY[t.id] || null),
   total: fixtures.filter(f => !f.po).length, games, fixtures,
 }));
 const csv = rows => [Object.keys(rows[0]).join(','), ...rows.map(r => Object.values(r).map(v => v == null ? '' : /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v).join(','))].join('\n') + '\n';

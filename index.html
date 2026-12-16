@@ -102,6 +102,8 @@ main.band{padding-top:20px}
 .hint-in{color:#d9a95b}.hint-in svg{vertical-align:-2px;margin-right:4px}
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #sc{min-height:460px}#map{min-height:440px}
+.mapbtn{position:absolute;top:10px;right:10px;z-index:2;font:inherit;font-size:14px;font-weight:600;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.mapbtn:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tabs button{font:inherit;font-size:14px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -360,7 +362,7 @@ html.teamsel #fVsF.act{border-color:color-mix(in srgb,var(--vs) 65%,#fff);backgr
     <label class="gpl"><span>Minimum NLB games: <b id="fGpV">0</b></span><input type="range" id="fGp" min="0" max="10" step="1" value="0" aria-label="Minimum number of NLB games played"></label>
     <label>Age range<select id="fAge"><option value="0">All ages</option><option value="1">Under 20</option><option value="20">20–24</option><option value="25">25–29</option><option value="30">30–34</option><option value="35">35 and over</option></select></label>
     <button id="fClr" class="clr" type="button">Clear filters</button>
-</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#shCard">Shares</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a></nav></div>
+</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#shCard">Shares</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a><a href="#mapCard">Map</a></nav></div>
 
 <main class="band"><div class="wrap" style="display:grid;gap:20px">
   <div class="card" id="cmpCard" hidden>
@@ -420,6 +422,12 @@ html.teamsel #fVsF.act{border-color:color-mix(in srgb,var(--vs) 65%,#fff);backgr
     <p class="sub" id="plS"></p>
     <div class="stbar"><input type="search" id="plQ" placeholder="Find a player" aria-label="Find a player by name" autocomplete="off"></div>
     <div class="stw"><table class="st" id="plT"></table></div>
+  </div>
+  <div class="card" id="mapCard" hidden>
+    <h2>Where the teams play</h2>
+    <p class="sub" id="mpS"></p>
+    <div class="key" id="mpKey"></div>
+    <div class="fig" id="map"><svg role="img" aria-label="Map of the teams' home towns"></svg><button id="mapBtn" class="mapbtn" type="button" hidden></button></div>
   </div>
   <footer><p class="credit">Designed and built by <a href="https://sboue-digital-science.com/" target="_top">S Boue Digital Science</a> · © 2026 S Boue Digital Science. All rights reserved: no licence is granted to copy, reuse or republish this dashboard’s code or design; the data belong to the sources listed below.</p>Source: schedule, results and video links from the basketplan.ch schedule of the NLB Women (Swiss Basketball); club logos from basketplan.ch, as shown on swiss.basketball, read every Friday, Saturday and Sunday at 22:00 CET; data as of <span id="asof2"></span>. Team colours are taken from the club logos. Team statistics: points, points conceded and quarter scores from the results (quarter scores from the swiss.basketball game feed), 3-pointers from the teams’ “Statistiques” tab. Players: the season’s player list, each player’s profile and each team’s page (roster, with shirt number, positions, trained in Switzerland and previous team, and the “Statistiques” tab: points and 3-pointers made) from swiss.basketball; age = <span id="agY"></span> minus year of birth (only the year is published). No box scores are published for this league yet, so there are no game statistics for teams or players. Standings race: ranked by win percentage, then by the FIBA tie-breakers (head-to-head record, head-to-head points difference, head-to-head points scored, overall points difference, overall points scored); it is not the official table.</footer>
 </div></main>
@@ -767,6 +775,98 @@ const PLC=[['rk','Rank'],['nr','#'],['n','Player'],['t','Team'],['age','Age',1],
 const NUMK=new Set(PLC.filter(c=>c[2]).map(c=>c[0]));
 const TPTS=new Map();
 const pv=(p,k)=>k==='shr'?(p.t!=null&&TPTS.get(p.t)?p.pts/TPTS.get(p.t)*100:null):k==='p3s'?(p.pts?p.p3*3/p.pts*100:null):k==='ppg'?(p.sg?p.pts/p.sg:null):k==='p3g'?(p.sg?p.p3/p.sg:null):k==='ns'?p.seasons:k==='h'?(p.h||null):k==='age'?p.age:p[k];
+// ---- map: where the teams play ----
+// Dots closer together than about a dot's width are merged into one bigger dot, named after the largest of its towns, with the number of
+// teams in it; clicking that dot (or its name) zooms in until its teams are apart. Clicking a single dot or a town's name selects the team.
+let MPSIDE=60,MZ={s:1,tx:0,ty:0},MZsize='',MZraf=0,MZT=null;   // MZ: current zoom (scale + translate); MZT: the teams of the group zoomed to (null: whole map)
+const MTW=(()=>{let c=null;return(t,fs,b)=>{if(!c)c=document.createElement('canvas').getContext('2d');c.font=`${b?700:400} ${fs}px "Open Sans",system-ui,sans-serif`;return c.measureText(t).width}})();
+function mapDraw(o){   // o: {cls(m) → fill colour, bold(m) → true for the selected/compared teams, tip(m,name) → popup html, pick(team), side(name,W) → preferred label side or ''}
+  const box=document.getElementById('map'),svg=box.querySelector('svg');
+  let W=box.clientWidth,H=box.clientHeight,pad=W<520?18:34;
+  const ix=TEAMS.map((t,i)=>i).filter(i=>CITY[i]),ll=i=>[CITY[i][2],CITY[i][1]];
+  const pts={type:'MultiPoint',coordinates:ix.map(ll)};
+  let pr=d3.geoConicConformal().parallels([45.8,47.8]).rotate([-8.2,0]).fitExtent([[pad,pad],[W-pad,H-pad]],{type:'MultiPoint',coordinates:[[5.95,45.82],[10.49,47.81],[5.95,47.81],[10.49,45.82]]});
+  // phones: zoomed to the teams' towns (with room at the sides for the names: wide when there are few towns, narrower when there are
+  // many, so they stay apart), and the map only as tall as that area needs
+  if(EVPH()&&pts.coordinates.length>1){pr=d3.geoConicConformal().parallels([45.8,47.8]).rotate([-8.2,0]).fitWidth(W-(pts.coordinates.length>12?(W<340?30:MPSIDE):130),pts);
+    const P2=pts.coordinates.map(c=>pr(c)),x0=d3.min(P2,q=>q[0]),x1=d3.max(P2,q=>q[0]),y0=d3.min(P2,q=>q[1]),y1=d3.max(P2,q=>q[1]),t=pr.translate();
+    pr.translate([t[0]+(W-x0-x1)/2,t[1]+36-y0]);H=Math.round(y1-y0+72);box.style.minHeight=H+'px';box.style.height=H+'px'}
+  else if(box.style.height){box.style.height='';box.style.minHeight='';H=box.clientHeight}
+  const path=d3.geoPath(pr),B=new Map(ix.map(i=>[i,pr(ll(i))])),base=W<520?4:5,thr=2*base+4,fs=W<520?11.5:13;
+  // zoom: the whole map, or (after a click on a group) close enough that the group's teams are at least ~2.5 dot widths apart
+  let Z={s:1,tx:0,ty:0};
+  if(MZT){const g=MZT.filter(i=>B.has(i)).map(i=>B.get(i));
+    if(g.length>1){let dmin=Infinity;g.forEach((p,a)=>g.forEach((q,b)=>{if(b>a){const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d>.5)dmin=Math.min(dmin,d)}}));
+      const ext=Math.max(d3.max(g,p=>p[0])-d3.min(g,p=>p[0]),d3.max(g,p=>p[1])-d3.min(g,p=>p[1]),1),cx=d3.mean(g,p=>p[0]),cy=d3.mean(g,p=>p[1]);
+      const k=Math.max(1.5,Math.min(60,dmin<Infinity?thr*2.6/dmin:1,(Math.min(W,H)-2*pad-80)/ext));Z={s:k,tx:W/2-k*cx,ty:H/2-k*cy}}
+    else MZT=null}
+  const at=(p,z)=>[z.s*p[0]+z.tx,z.s*p[1]+z.ty];
+  // groups at this zoom: towns closer than thr pixels join (single linkage)
+  const par=new Map(ix.map(i=>[i,i])),find=i=>par.get(i)===i?i:find(par.get(i));
+  ix.forEach((a,u)=>ix.forEach((b,v)=>{if(v>u){const p=at(B.get(a),Z),q=at(B.get(b),Z);if(Math.hypot(p[0]-q[0],p[1]-q[1])<thr)par.set(find(a),find(b))}}));
+  const cl=[...d3.group(ix,find).values()].map(m=>{const top=m.reduce((a,b)=>(CITY[b][3]||0)>(CITY[a][3]||0)?b:a),same=new Set(m.map(i=>CITY[i][0])).size===1;
+    return{m,n:m.length,grp:!same,name:CITY[top][0],x:d3.mean(m,i=>B.get(i)[0]),y:d3.mean(m,i=>B.get(i)[1])}});
+  cl.forEach(d=>{d.r=d.grp?base*1.9+(d.n>2?2:0):base*Math.sqrt(d.n);d.fill=o.cls(d.m);d.b=o.bold(d.m)});
+  cl.sort((a,b)=>b.r-a.r);
+  // labels: each name goes where it overlaps least with the names already placed and with the dots (the preferred side first if given,
+  // then right, left, above, below, then the four corners); names stay inside the map
+  const placed=[],S0=cl.map(d=>at([d.x,d.y],Z)),ov=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+  const cost=(r,k)=>(r[0]<2||r[1]<1||r[0]+r[2]>W-2||r[1]+r[3]>H-1?1e6:0)+placed.reduce((t,q)=>t+ov(r,q),0)+
+    cl.reduce((t,e,j)=>{const [X,Y]=S0[j],rr=e.r+1.5;return t+3*ov(r,[X-rr,Y-rr,2*rr,2*rr])},0);
+  cl.forEach((d,k)=>{const [X,Y]=S0[k],w=MTW(d.name+(d.grp?` (${d.n})`:''),fs,d.b)+2,h=fs*1.15,g=d.r+4,v=d.r+fs*.55+2,dg=d.r*.7+2;
+    const C={r:[g,0,'start',[X+g,Y-h/2,w,h]],l:[-g,0,'end',[X-g-w,Y-h/2,w,h]],a:[0,-v,'middle',[X-w/2,Y-v-h/2,w,h]],b:[0,v,'middle',[X-w/2,Y+v-h/2,w,h]],
+      ar:[dg,-v,'start',[X+dg,Y-v-h/2,w,h]],br:[dg,v,'start',[X+dg,Y+v-h/2,w,h]],al:[-dg,-v,'end',[X-dg-w,Y-v-h/2,w,h]],bl:[-dg,v,'end',[X-dg-w,Y+v-h/2,w,h]]};
+    const pref=o.side(d.name,W),ord=[...(pref?[pref]:[]),'r','l','a','b','ar','br','al','bl'].filter((v,j,a)=>a.indexOf(v)===j);
+    let best=ord[0],bc=Infinity;for(const c of ord){const x=cost(C[c][3],k);if(x<bc-.5){bc=x;best=c}if(!x)break}
+    [d.ox,d.oy,d.an]=C[best];placed.push(C[best][3])});
+  // button back to the whole map
+  const mb=document.getElementById('mapBtn');mb.hidden=!MZT;mb.textContent='Show the whole map';mb.onclick=()=>{MZT=null;hideTip();map()};
+  let s=`<defs><clipPath id="mclip"><rect width="${W}" height="${H}" rx="8"/></clipPath></defs><g clip-path="url(#mclip)"><rect width="${W}" height="${H}" fill="var(--sea)"/>`;
+  s+='<g id="mz">'+GEO.features.map(f=>path(f)).filter(Boolean).map(d=>`<path d="${d}" fill="var(--land)" stroke="var(--bg)" stroke-width=".8" vector-effect="non-scaling-stroke"/>`).join('')+'</g>';
+  s+=cl.map((d,k)=>`<circle class="md" data-k="${k}" r="${d.r}" fill="${d.fill}"${d.grp?' stroke="var(--bg)" stroke-width="1.5"':''}/>`).join('');
+  s+=cl.map((d,k)=>d.grp?`<text class="mn" data-k="${k}" text-anchor="middle" dy=".35em" font-size="10.5" font-weight="700" fill="#fff" pointer-events="none">${d.n}</text>`:'').join('');
+  s+=cl.map((d,k)=>`<text class="ml" data-k="${k}" text-anchor="${d.an}" dy=".32em" font-size="${fs}" font-weight="${d.b?700:400}" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4" style="cursor:pointer">${esc(d.name)}${d.grp?`<tspan fill="var(--ink2)" font-weight="400"> (${d.n})</tspan>`:''}</text>`).join('');
+  s+=cl.map((d,k)=>`<circle class="mh" data-k="${k}" r="${Math.max(12,d.r+4)}" fill="transparent" style="cursor:pointer"/>`).join('');
+  s+='</g>';
+  svg.innerHTML=s;
+  // place everything for a zoom state z, then animate from the current state to the target
+  const mz=svg.querySelector('#mz'),dots=[...svg.querySelectorAll('.md,.mh,.mn')],labs=[...svg.querySelectorAll('.ml')];
+  const apply=z=>{mz.setAttribute('transform',`translate(${z.tx},${z.ty}) scale(${z.s})`);
+    for(const c of dots){const d=cl[+c.dataset.k],[X,Y]=at([d.x,d.y],z);if(c.tagName==='text'){c.setAttribute('x',X);c.setAttribute('y',Y)}else{c.setAttribute('cx',X);c.setAttribute('cy',Y)}}
+    for(const t of labs){const d=cl[+t.dataset.k],[X,Y]=at([d.x,d.y],z);t.setAttribute('x',X+d.ox);t.setAttribute('y',Y+d.oy)}};
+  cancelAnimationFrame(MZraf);
+  const key=W+'x'+H,from=MZsize===key?MZ:Z;MZsize=key;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(from.s===Z.s&&from.tx===Z.tx&&from.ty===Z.ty)){MZ=Z;apply(Z)}
+  else{const ip=d3.interpolate(from,Z),t0=performance.now(),dur=750;apply(from);
+    const step=now=>{const t=Math.min(1,(now-t0)/dur);MZ=ip(d3.easeCubicInOut(t));apply(MZ);if(t<1)MZraf=requestAnimationFrame(step);else MZ=Z};
+    MZraf=requestAnimationFrame(step)}
+  // a group: zoom in to it; teams sharing one town: each click selects the next of them; a single team: select it
+  const act=d=>{hideTip();if(d.grp){MZT=d.m.slice();map();return}const k=d.m.indexOf(S.team);o.pick(k<0?d.m[0]:k<d.n-1?d.m[k+1]:S.team)};
+  svg.querySelectorAll('.mh').forEach(c=>{const d=cl[+c.dataset.k];
+    onHover(c,e=>showTip(e,o.tip(d)),d);
+    // touch: the first tap on a single dot only shows its box; tapping it again selects the team (a group zooms at once)
+    let tapShown=false;c.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tapShown=!d.grp&&TIPKEY!==d},true);
+    c.onclick=()=>{if(tapShown){tapShown=false;return}act(d)}});
+  svg.querySelectorAll('.ml').forEach(t=>{const d=cl[+t.dataset.k];t.onclick=()=>act(d)});
+  return{cl,zoomed:!!MZT,groups:cl.filter(d=>d.grp).length};
+}
+let GEO=null,CITY=null;
+function map(){
+  const card=document.getElementById('mapCard');card.hidden=!GEO||!CITY;if(card.hidden)return;
+  const vs=cmpOn()?S.vs:-1,pf=plOn()||S.gp>0,cnt=D.length?d3.rollup(D.filter(inSel),v=>v.length,p=>p.t):new Map(),on=S.team>=0||pf;
+  // colours: no filter, every town in the accent colour; a team selected: its town (and the compared team's) in colour, the others grey;
+  // a player filter: the towns whose teams have matching players
+  const r=mapDraw({
+    cls:m=>!on?'var(--all)':S.team>=0?(m.includes(S.team)?'var(--hi)':vs>=0&&m.includes(vs)?'var(--vs)':'var(--lo)'):m.some(i=>cnt.get(i))?'var(--hi)':'var(--lo)',
+    bold:m=>m.includes(S.team)||(vs>=0&&m.includes(vs)),
+    tip:d=>`<b>${d.grp?`${d.n} teams around ${esc(d.name)}`:esc(d.name)}</b><br>`+d.m.map(i=>esc(TEAMS[i])+(d.grp?` (${esc(CITY[i][0])})`:'')+(pf?` — ${cnt.get(i)||0} matching`:'')).join('<br>')+(d.grp?'<br><i>Click to zoom in</i>':''),
+    pick:pickTeam,side:()=>''});
+  const top=pf&&S.team<0?[...cnt].sort((a,b)=>b[1]-a[1])[0]:null;
+  document.getElementById('mpS').textContent=(pf?`Coloured: towns whose teams have ${flabel()} (${who()})${top?`; most at ${TEAMS[top[0]]} (${top[1]})`:''}. `:`The ${TEAMS.length} teams and the towns of their home halls. `)+
+    (r.groups?'Teams whose towns are too close to tell apart share a bigger dot showing how many they are. ':'')+(r.zoomed?'Zoomed in to a group of towns. ':'')+
+    (r.groups?'Click a bigger dot or its name to zoom in, a dot or a town’s name to select its team.':'Click a dot or a town’s name to select its team.');
+  document.getElementById('mpKey').innerHTML=on?`<span><i style="background:var(--hi)"></i>${S.team>=0?LOGO(S.team)+esc(TEAMS[S.team]):'Has matching players'}</span>${vs>=0?`<span><i style="background:var(--vs)"></i>${LOGO(vs)}${esc(TEAMS[vs])}</span>`:''}<span><i style="background:var(--lo)"></i>${S.team>=0?'Other teams':'None'}</span>`:'';
+}
 function players(){
   const txt=(p,k)=>k==='n'?p.fam+' '+p.first:k==='t'?TCODE[p.t]||'~':k==='pos'?p.pos.join('/'):k==='c'?p.c.join(' '):k==='other'?p.other.join('; '):k==='orig'?p.orig||'~':k==='ch'?(p.ch==null?'~':p.ch?'a':'b'):k==='nr'?(p.nr===''?'~':String(p.nr).padStart(3,'0')):'';
   const num=NUMK.has(PL.k),cmp=(a,b)=>{if(num){const x=pv(a,PL.k),y=pv(b,PL.k);if(x==null||y==null)return(x==null)-(y==null);return(x-y)*PL.dir}return txt(a,PL.k).localeCompare(txt(b,PL.k))*PL.dir};
@@ -987,9 +1087,9 @@ function update(){
   document.getElementById('title').textContent=plOn()?`See how ${flabel()} are doing in NLB Women 2026-27`:cmpOn()?`See how ${TEAMS[S.team]} compares with ${TEAMS[S.vs]} in NLB Women 2026-27`:S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:'NLB Women 2026‑27 · season to date';
   // team-level sections (standings race, results) are hidden while a player filter (citizenship, position, age) is on
   const tOff=plOn();for(const id of ['raceCard','resCard','tsCard','qCard','fmCard','rpCard'])document.getElementById(id).hidden=tOff;if(tOff)stopRace();
-  if(!tOff){race(0);results();teamStats();quarters();form();if(D.length)roster()}compare();shares();if(D.length){byTeam();players()}document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
+  if(!tOff){race(0);results();teamStats();quarters();form();if(D.length)roster()}compare();shares();if(D.length){byTeam();players()}map();document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
 }
-Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('flags.json').then(r=>r.json()).catch(()=>({}))]).then(([d,pj,fl])=>{FL=fl;
+Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('flags.json').then(r=>r.json()).catch(()=>({})),fetch('europe.json').then(r=>r.json()).catch(()=>null)]).then(([d,pj,fl,geo])=>{FL=fl;GEO=geo;CITY=d.city||null;
   TEAMS=d.teams;TCODE=d.tcode;FIX=d.fixtures||[];GAMES=d.games||[];RGAMES=GAMES.filter(g=>!/play-?off/i.test(g.phase||''));
   ASOF=d3.timeFormat('%-d %b %Y')(new Date(d.asof+'T12:00:00'));document.getElementById('upd').textContent='Last updated '+ASOF;document.getElementById('asof2').textContent=ASOF;
   // players: team index from the basketplan team id (dash.json tid); age from the year of birth
@@ -1014,7 +1114,7 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0});sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
   fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();
-  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats();form()}if(D.length){byTeam();players()}shares();howtoSync()}});
+  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats();form()}if(D.length){byTeam();players()}map();shares();howtoSync()}});
 });
 }
 </script>

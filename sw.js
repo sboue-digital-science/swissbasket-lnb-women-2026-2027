@@ -1,14 +1,14 @@
 // Service worker of the NLB Women 2026-27 app.
 // - The page and the data files (dash.json, players.json) are fetched from the network first, so the app always shows
 //   the latest game day when online; the last copy seen is used offline.
-// - Everything else of the app (flags, logos, icons, D3, fonts) is served from the cache first.
+// - Everything else of the app (basemap, flags, logos, icons, D3, fonts) is served from the cache first.
 // When you change any of those cached-first files, raise SHELL_VERSION so every phone fetches them again.
 const SHELL_VERSION = 'v1';
 const SHELL = `nlb-shell-${SHELL_VERSION}`;
 const DATA = 'nlb-data';
 
 const SHELL_FILES = [
-  'flags.json', 'manifest.webmanifest',
+  'europe.json', 'flags.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png',
   'logos/BCA.png', 'logos/BCF.png', 'logos/BCW.png', 'logos/BCZ.png', 'logos/BEL.png', 'logos/BLO.png', 'logos/ELF.png', 'logos/LDG.png', 'logos/LPB.png', 'logos/MAR.png', 'logos/MUR.png', 'logos/NBF.png', 'logos/RIV.png', 'logos/SIO.png', 'logos/USY.png', 'logos/VIL.png',
   'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js'
