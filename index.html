@@ -303,7 +303,9 @@ tr.tcl>td:first-child::before{content:'';position:absolute;left:1px;top:50%;widt
 @media(prefers-reduced-motion:reduce){.tip,.ftog .chev{transition:none}}
 #rsT{min-width:calc(17 * 54px)}
 .tg2{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}@media(max-width:900px){.tg2{grid-template-columns:1fr}}
-.st a.pn{color:inherit;text-decoration:none}.st a.pn:hover{text-decoration:underline}
+.st a.pn{color:inherit;text-decoration:none}.psn{display:none}
+/* phones: last name and first initial (a long last name ends in …), and a rank column only as wide as its numbers, so data columns stay in view */
+@media(max-width:599px){#plT .pfn{display:none}#plT .psn{display:block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plT td.c-n,#plT th[data-k=n]{white-space:nowrap;max-width:112px}#plT td.c-n small{display:none}#plT th:first-child,#plT td:first-child{min-width:0;width:1%;white-space:nowrap}}.st a.pn:hover{text-decoration:underline}
 #plT .c-n,#plT .c-t,#plT .c-pos,#plT .c-c,#plT .c-orig,#plT .c-other,#plT th[data-k=n],#plT th[data-k=t],#plT th[data-k=pos],#plT th[data-k=c],#plT th[data-k=orig],#plT th[data-k=other]{text-align:left}#plT .c-rk{font-weight:700;color:var(--ink2)}#plT th[data-k=rk]{cursor:default}
 #plT th:first-child,#plT td:first-child{position:static;box-shadow:none}#plT .c-n{position:sticky;left:0;background:var(--bg);z-index:1;font-weight:600;box-shadow:1px 0 0 var(--line)}#plT th[data-k=n]{position:sticky;left:0;z-index:3}
 #plT .nwr{white-space:nowrap}#plT .lg{margin-right:6px}
@@ -892,7 +894,7 @@ function players(){
   const q=S.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const ps=D.filter(p=>(inSel(p)||inVs(p))&&(!q||p.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))).sort((a,b)=>cmp(a,b)||a.n.localeCompare(b.n));
   const f1n=v=>v==null?'–':f1(v);
-  const cell=(p,k)=>k==='rk'?(RK.get(p)??'–'):k==='nr'?esc(p.nr||'–'):k==='n'?`<a class="pn" href="${p.url}" target="_blank" rel="noopener" title="Profile on swiss.basketball">${esc(p.n)}</a>${p.roster?'':' <small title="Not on the team’s current roster on swiss.basketball">(not on roster)</small>'}`:
+  const cell=(p,k)=>k==='rk'?(RK.get(p)??'–'):k==='nr'?esc(p.nr||'–'):k==='n'?`<a class="pn" href="${p.url}" target="_blank" rel="noopener" title="${esc(p.n)}: profile on swiss.basketball"><span class="pfn">${esc(p.n)}</span><span class="psn">${esc(p.fam||p.n)}${p.first?' '+esc([...p.first.trim()][0])+'.':''}</span></a>${p.roster?'':' <small title="Not on the team’s current roster on swiss.basketball">(not on roster)</small>'}`:
     k==='t'?`<span class="nwr" title="${esc(TEAMS[p.t]||p.team)}">${p.t!=null?LOGO(p.t):''}${esc(p.t!=null?TCODE[p.t]:p.team)}</span>`:
     k==='age'?(p.age??'–'):k==='h'?(p.h||'–'):k==='gp'?p.gp:k==='pos'?`<span title="${p.pos.map(x=>POSL[x]||x).join(', ')}">${p.pos.join('/')||'–'}</span>`:k==='c'?flags(p):
     k==='ch'?(p.ch==null?'–':p.ch?'Yes':'No'):k==='shr'||k==='p3s'?(pv(p,k)==null?'–':Math.round(pv(p,k))+'%'):k==='pts'?p.pts:k==='ppg'?f1n(pv(p,'ppg')):k==='p3'?p.p3:k==='p3g'?f1n(pv(p,'p3g')):k==='ns'?p.seasons:k==='orig'?`<small>${esc(p.orig||'–')}</small>`:`<small>${esc(p.other.join('; '))}</small>`;
