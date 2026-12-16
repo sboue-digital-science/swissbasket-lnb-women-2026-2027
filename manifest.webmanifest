@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "NLB Women 2026-27 standings and results",
+  "short_name": "NLB Women",
+  "description": "Standings race, results, team statistics and players of the Swiss NLB Women 2026-27, updated three times a week.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141519",
+  "theme_color": "#141519",
+  "categories": ["sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
