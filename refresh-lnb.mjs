@@ -129,12 +129,13 @@ function ytInfo(html) {
   return { title, start, len: +(s('lengthSeconds') || 0), upcoming: /"isUpcoming":true/.test(html) };
 }
 const zurich = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-function ytMatch(v, g) {   // v: ytInfo of a stream; g: a game (date YYYY-MM-DD, time HH:MM)
-  if (!v.start || !g.date || (!v.upcoming && v.len < 120)) return null;
-  const [d, t] = zurich.format(new Date(v.start)).split(' ');
-  if (d !== g.date) return null;
+function ytMatch(v, g) {   // v: a stream (title, and start time and length when its page could be read); g: a game (date YYYY-MM-DD, time HH:MM)
   const td = v.title.match(/(\d\d)\.(\d\d)\.(\d{4})/);
   if (td && `${td[3]}-${td[2]}-${td[1]}` !== g.date) return null;
+  if (!v.start) return td ? 0 : null;   // page not readable: a date in the title is enough
+  if (!g.date || (!v.upcoming && v.len < 120)) return null;
+  const [d, t] = zurich.format(new Date(v.start)).split(' ');
+  if (d !== g.date) return null;
   const min = s => +s.slice(0, 2) * 60 + +s.slice(3, 5), off = min(t) - min(g.time || '00:00');
   return g.time && (off < -45 || off > 120) ? null : min(t);
 }
@@ -144,12 +145,22 @@ async function clubVideos() {
     try {
       const need = sched.filter(g => !g.yt && CODE[g.home.id] === ch.team);
       if (!need.length) continue;
-      const ids = ytIds(await get(ch.url, YT_HDR)).filter(id => !known.has(id)).slice(0, 25);
-      const vids = [];
-      for (const id of ids) {
-        try { const v = ytInfo(await get(`https://www.youtube.com/watch?v=${id}`, YT_HDR)); if (ch.keep.test(v.title) && !/cup|coppa|\bU\d\d/i.test(v.title)) vids.push({ id, ...v }); } catch (e) { }
+      // the channel's Live tab lists each stream's id and title (in the same order); only league games are opened
+      const page = await get(ch.url, YT_HDR);
+      const cid = [...page.matchAll(/"contentId":"([A-Za-z0-9_-]{11})"/g)].map(m => m[1]);
+      const ttl = [...page.matchAll(/"lockupMetadataViewModel":\{"title":\{"content":"((?:[^"\\]|\\.)*)"/g)].map(m => ytDec(JSON.parse(`"${m[1]}"`)));
+      const list = cid.length && cid.length === ttl.length ? cid.map((id, i) => ({ id, title: ttl[i] })) : ytIds(page).map(id => ({ id, title: '' }));
+      const ids = list.filter(x => !known.has(x.id) && (!x.title || (ch.keep.test(x.title) && !/cup|coppa|\bU\d\d/i.test(x.title)))).slice(0, 25);
+      const vids = [];let diag = '';
+      for (const x of ids) {
+        let v = { title: x.title, start: null, len: 0, upcoming: false };
+        try { const h = await get(`https://www.youtube.com/watch?v=${x.id}`, YT_HDR), w = ytInfo(h);
+          if (w.start) v = { ...w, title: x.title || w.title }; else if (!diag) diag = `stream page without times (${h.length} characters${/not a bot/i.test(h) ? ', bot check' : ''}${/consent/i.test(h.slice(0, 5000)) ? ', cookie page' : ''})`;
+        } catch (e) { if (!diag) diag = 'stream page not read: ' + e.message; }
+        if (ch.keep.test(v.title) && !/cup|coppa|\bU\d\d/i.test(v.title)) vids.push({ id: x.id, ...v });
         await sleep(300);
       }
+      if (diag) console.log(`${ch.team} channel: ${diag}.`);
       for (const g of need) {
         const hit = vids.map(v => ({ v, t: ytMatch(v, g) })).filter(x => x.t != null).sort((a, b) => a.t - b.t)[0];
         if (hit) { g.yt = hit.v.id; known.add(hit.v.id); console.log(`Video from the ${ch.team} channel: ${g.date} ${ch.team}-${CODE[g.away.id]} → ${hit.v.id} (${hit.v.title})`); }
