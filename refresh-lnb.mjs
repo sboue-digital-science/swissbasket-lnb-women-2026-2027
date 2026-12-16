@@ -110,62 +110,53 @@ const CLUB_VIDEOS = {
   '2026-11-28 MUR-VIL': '0wwbQZLaoG0',
 };
 for (const g of sched) if (!g.yt) { const k = `${g.date} ${CODE[g.home.id]}-${CODE[g.away.id]}`; if (CLUB_VIDEOS[k]) g.yt = CLUB_VIDEOS[k]; }
-// Game videos the clubs stream on their own YouTube channels (Live tab), found automatically: for each channel, the recent
-// streams are read one by one (title, start time, length) and a stream is taken for one of the club's home games without a video
-// when it starts on the game's day between 45 minutes before and 2 hours after tip-off (or, for an upcoming stream, when it is
-// scheduled then); a date written in the title must be the game's. Where a club split a game into parts, the earliest part wins.
-// Videos under 2 minutes are skipped. Any failure here only means no new videos: the rest of the refresh goes on.
+// Game videos the clubs stream on their own YouTube channels, found automatically from the channel's Live tab (stream ids, titles,
+// how long ago each was streamed and its length; the streams' own pages show GitHub's servers a bot check, so they are not opened).
+// - Bellinzona writes the date in each title ("LNBF Bellinzona vs. Sion (12.12.2026)"): a league stream with a home game's date is that game's.
+// - Muraltese's titles have no date ("MURALTESE VS NYON BASKET"): for a home game played in the last 8 days, the stream from the last
+//   8 days whose title names that opponent is taken; where the game was split into parts, the oldest part (the start of the game).
+// Streams under 2 minutes, cup and youth games are skipped. A link on basketplan or in CLUB_VIDEOS wins. Any failure here only
+// means no new videos: the rest of the refresh goes on.
 const YT_CHANNELS = [
-  { team: 'BEL', url: 'https://www.youtube.com/@pallacanestrobellinzona/streams', keep: /LNBF|NLB/i },
-  { team: 'MUR', url: 'https://www.youtube.com/@SPMuraltese/streams', keep: /muraltese/i },
+  { team: 'BEL', url: 'https://www.youtube.com/@pallacanestrobellinzona/streams', keep: /LNBF|NLB/i, by: 'date' },
+  { team: 'MUR', url: 'https://www.youtube.com/@SPMuraltese/streams', keep: /muraltese/i, by: 'opponent' },
 ];
+// how each opponent may be written in a title (lower case, no accents; the clubs' own spellings and typos included)
+const YT_OPP = { BCA: /arlesheim/, BCF: /femina|bern/, BCW: /wi?n?terth?ur/, BCZ: /zu?e?rich|zurigo|lions/, BEL: /bell?inzona/, BLO: /blonay/,
+  MUR: /muraltese/, ELF: /elfic|fribourg|friborgo/, LPB: /lausanne|losanna|prilly/, LDG: /lionnes|geneve|ginevra|saconnex/, MAR: /martigny/,
+  NBF: /nyon/, RIV: /riva/, SIO: /sion/, USY: /usy|yverdon|bison/, VIL: /vill+ars/ };
 const YT_HDR = { ...UA, 'Accept-Language': 'en-GB,en;q=0.8', Cookie: 'SOCS=CAI; CONSENT=YES+' };   // past YouTube's cookie page
-const ytIds = html => [...new Set([...html.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g)].map(m => m[1]))];
-const ytDec = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\\u0026/g, '&');
-function ytInfo(html) {
-  const s = k => (html.match(new RegExp(`"${k}":"([^"]*)"`)) || [])[1];
-  const title = ytDec((html.match(/<meta name="title" content="([^"]*)"/) || [])[1] || s('title') || '');
-  const sched = s('scheduledStartTime'), start = s('startTimestamp') || (sched ? new Date(+sched * 1000).toISOString() : null);
-  return { title, start, len: +(s('lengthSeconds') || 0), upcoming: /"isUpcoming":true/.test(html) };
+const ytDec = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const ytNorm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// "Streamed 3d ago", "Streamed 2 weeks ago" → days (approximate; null if not written)
+const ytAge = s => { const m = (s || '').match(/(\d+)\s*(h|hours?|d|days?|w|weeks?|mo|months?|y|years?)\b/i); if (!m) return null;
+  const u = m[2][0].toLowerCase(), k = m[2].toLowerCase().startsWith('mo') ? 30 : { h: 1 / 24, d: 1, w: 7, y: 365 }[u]; return +m[1] * k; };
+const ytSecs = s => s ? s.split(':').reduce((t, x) => t * 60 + +x, 0) : null;
+function ytList(page) {   // one entry per stream on the Live tab, newest first: id, title, age in days, length in seconds
+  return page.split('"lockupViewModel":{').slice(1).map(seg => {
+    const id = (seg.match(/"contentId":"([A-Za-z0-9_-]{11})"/) || [])[1], t = (seg.match(/"lockupMetadataViewModel":\{"title":\{"content":"((?:[^"\\]|\\.)*)"/) || [])[1];
+    let title = ''; try { title = t ? ytDec(JSON.parse(`"${t}"`)) : ''; } catch (e) { }
+    return { id, title, age: ytAge((seg.match(/"content":"([^"]*\bago)"/) || [])[1]), len: ytSecs((seg.match(/"text":"(\d+:\d\d(?::\d\d)?)"/) || [])[1]) };
+  }).filter(v => v.id && v.title);
 }
-const zurich = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-function ytMatch(v, g) {   // v: a stream (title, and start time and length when its page could be read); g: a game (date YYYY-MM-DD, time HH:MM)
-  const td = v.title.match(/(\d\d)\.(\d\d)\.(\d{4})/);
-  if (td && `${td[3]}-${td[2]}-${td[1]}` !== g.date) return null;
-  if (!v.start) return td ? 0 : null;   // page not readable: a date in the title is enough
-  if (!g.date || (!v.upcoming && v.len < 120)) return null;
-  const [d, t] = zurich.format(new Date(v.start)).split(' ');
-  if (d !== g.date) return null;
-  const min = s => +s.slice(0, 2) * 60 + +s.slice(3, 5), off = min(t) - min(g.time || '00:00');
-  return g.time && (off < -45 || off > 120) ? null : min(t);
-}
+const zurichDay = d => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(d);
 async function clubVideos() {
-  const known = new Set([...sched.map(g => g.yt), ...Object.values(CLUB_VIDEOS)].filter(Boolean));
+  const known = new Set([...sched.map(g => g.yt), ...Object.values(CLUB_VIDEOS)].filter(Boolean)), today = zurichDay(new Date());
+  const daysAgo = date => (Date.parse(today) - Date.parse(date)) / 864e5;
   for (const ch of YT_CHANNELS) {
     try {
-      const need = sched.filter(g => !g.yt && CODE[g.home.id] === ch.team);
+      const need = sched.filter(g => !g.yt && g.date && CODE[g.home.id] === ch.team && (ch.by === 'date' || (g.hs != null && daysAgo(g.date) >= 0 && daysAgo(g.date) <= 8)));
       if (!need.length) continue;
-      // the channel's Live tab lists each stream's id and title (in the same order); only league games are opened
-      const page = await get(ch.url, YT_HDR);
-      const cid = [...page.matchAll(/"contentId":"([A-Za-z0-9_-]{11})"/g)].map(m => m[1]);
-      const ttl = [...page.matchAll(/"lockupMetadataViewModel":\{"title":\{"content":"((?:[^"\\]|\\.)*)"/g)].map(m => ytDec(JSON.parse(`"${m[1]}"`)));
-      const list = cid.length && cid.length === ttl.length ? cid.map((id, i) => ({ id, title: ttl[i] })) : ytIds(page).map(id => ({ id, title: '' }));
-      const ids = list.filter(x => !known.has(x.id) && (!x.title || (ch.keep.test(x.title) && !/cup|coppa|\bU\d\d/i.test(x.title)))).slice(0, 25);
-      const vids = [];let diag = '';
-      for (const x of ids) {
-        let v = { title: x.title, start: null, len: 0, upcoming: false };
-        try { const h = await get(`https://www.youtube.com/watch?v=${x.id}`, YT_HDR), w = ytInfo(h);
-          if (w.start) v = { ...w, title: x.title || w.title }; else if (!diag) diag = `stream page without times (${h.length} characters${/not a bot/i.test(h) ? ', bot check' : ''}${/consent/i.test(h.slice(0, 5000)) ? ', cookie page' : ''})`;
-        } catch (e) { if (!diag) diag = 'stream page not read: ' + e.message; }
-        if (ch.keep.test(v.title) && !/cup|coppa|\bU\d\d/i.test(v.title)) vids.push({ id: x.id, ...v });
-        await sleep(300);
-      }
-      if (diag) console.log(`${ch.team} channel: ${diag}.`);
+      const vids = ytList(await get(ch.url, YT_HDR)).filter(v => !known.has(v.id) && ch.keep.test(v.title) && !/cup|coppa|\bU\d\d/i.test(v.title) && (v.len == null || v.len >= 120));
+      let n = 0;
       for (const g of need) {
-        const hit = vids.map(v => ({ v, t: ytMatch(v, g) })).filter(x => x.t != null).sort((a, b) => a.t - b.t)[0];
-        if (hit) { g.yt = hit.v.id; known.add(hit.v.id); console.log(`Video from the ${ch.team} channel: ${g.date} ${ch.team}-${CODE[g.away.id]} → ${hit.v.id} (${hit.v.title})`); }
+        let hit = null;
+        if (ch.by === 'date') hit = vids.find(v => { const d = v.title.match(/(\d\d)\.(\d\d)\.(\d{4})/); return d && `${d[3]}-${d[2]}-${d[1]}` === g.date; });
+        else { const re = YT_OPP[CODE[g.away.id]];   // the opponent: the part of the title after the last "vs" (or " - ")
+          hit = re && vids.filter(v => v.age != null && v.age <= 8 && re.test(ytNorm(v.title.split(/\bvs\.?(?=\s)|\s-\s/i).pop()))).pop(); }
+        if (hit) { g.yt = hit.id; known.add(hit.id); n++; console.log(`Video from the ${ch.team} channel: ${g.date} ${ch.team}-${CODE[g.away.id]} → ${hit.id} (${hit.title.replace(/\s+/g, ' ')})`); }
       }
-      console.log(`${ch.team} channel: ${ids.length} new streams read, ${vids.length} league games among them.`);
+      console.log(`${ch.team} channel: ${vids.length} league streams listed, ${n} new video${n === 1 ? '' : 's'} for ${need.length} game${need.length === 1 ? '' : 's'} without one.`);
     } catch (e) { console.log(`${ch.team} channel not read (${e.message}); no new videos from it.`); }
   }
 }
