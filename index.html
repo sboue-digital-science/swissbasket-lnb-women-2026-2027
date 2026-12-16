@@ -298,6 +298,9 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 #plT .c-n,#plT .c-t,#plT .c-pos,#plT .c-c,#plT .c-orig,#plT .c-other,#plT th[data-k=n],#plT th[data-k=t],#plT th[data-k=pos],#plT th[data-k=c],#plT th[data-k=orig],#plT th[data-k=other]{text-align:left}#plT .c-rk{font-weight:700;color:var(--ink2)}#plT th[data-k=rk]{cursor:default}
 #plT th:first-child,#plT td:first-child{position:static;box-shadow:none}#plT .c-n{position:sticky;left:0;background:var(--bg);z-index:1;font-weight:600;box-shadow:1px 0 0 var(--line)}#plT th[data-k=n]{position:sticky;left:0;z-index:3}
 #plT .nwr{white-space:nowrap}#plT .lg{margin-right:6px}
+/* phones: short column sets (see moreBtn) */
+.morec{font:inherit;font-size:13.5px;font-weight:600;margin:0 0 8px;padding:6px 14px;border-radius:16px;border:1px solid var(--ink2);background:transparent;color:var(--ink);cursor:pointer}.morec[hidden]{display:none}
+.st.short th,.st.short td{padding-left:3px;padding-right:3px}#fmT.short td small{display:none}#plT.short th,#plT.short td{font-size:12.5px;padding-left:2px;padding-right:2px}#plT.short td.c-n{max-width:116px;white-space:normal;line-height:1.25}#plT.short td.c-n small{display:none}#plT.short th:first-child,#plT.short td:first-child{min-width:0}#fmT.short th,#fmT.short td{padding-left:2px;padding-right:2px}#plT.short .lg{margin-right:0}#plT.short td.c-t .nwr{font-size:0}#fmT.short .wl i{width:12px;height:12px;line-height:12px;font-size:8.5px}#fmT.short .wl{gap:1px}#fmT.short th,#fmT.short td{font-size:12.5px}#fmT.short td:first-child,#fmT.short th:first-child{min-width:0;max-width:66px}
 #plQ{font:inherit;font-size:14px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:220px;max-width:100%}#plQ:focus{outline:2px solid var(--hi);outline-offset:1px}
 .tg2 .fig{min-height:0}.tg2 svg{display:block}
 .rkn{font-weight:700;min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
@@ -746,7 +749,8 @@ function teamStrip(id,key,unit,dom,bw){
   box.style.height=H+'px';svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=s;
   svg.querySelectorAll('.tsr').forEach(g=>{const r=rows.find(r=>r.i===+g.dataset.i);g.onclick=()=>pickTeam(r.i);
     const team=`<b>${esc(TEAMS[r.i])}</b><br>Average ${f1(r.avg)}${unit} (${r.v.length} player${r.v.length===1?'':'s'})<br>Range ${d3.min(r.v)}–${d3.max(r.v)}${unit}`;
-    onHover(g,e=>{const d=e.target.closest('.tsd');if(d){const p=r.ps[+d.dataset.j],same=r.ps.filter(q=>key(q)===key(p));
+    // phones: no dot popups (the dots are too close together to tap); tapping a row still selects the team
+    if(!EVPH())onHover(g,e=>{const d=e.target.closest('.tsd');if(d){const p=r.ps[+d.dataset.j],same=r.ps.filter(q=>key(q)===key(p));
       showTip(e,same.map(pline).join('<br>'))}else showTip(e,team)},id+r.i)});
   svg.querySelectorAll('.tsd').forEach(c=>c.setAttribute('r',4.2));
 }
@@ -754,7 +758,7 @@ function byTeam(){
   teamStrip('tAge',p=>p.age,' y',v=>[Math.min(15,d3.min(v)),d3.max(v)],1);
   teamStrip('tHgt',p=>p.h>0?p.h:null,' cm',v=>d3.extent(v),2);
   const sel=selOn(),fl=flabel(),n=D.filter(inSel).length;
-  document.getElementById('tmS').textContent=`Top: how the league’s ${D.length} players spread by age (one-year bars) and height (2 cm bars)`+(sel?`, with the ${n} ${fl} in colour`+(cmpOn()?` and, stacked on top, the ${D.filter(inVs).length} ${flabel().replace(/ at .*/,'')} at ${TEAMS[S.vs]} in its colour.`:'.'):'.')+` Below: one row per team, a dot per player`+(plOn()?` (${flabel().replace(/ at .*/,'')} only)`:'')+`; the dark mark is the team’s average, written on the right, and the faint line runs from the youngest to the oldest (shortest to tallest). Teams in order of their average. Hover a dot to see the player, click a row to select the team. Age = ${YEAR} minus year of birth (only the year is published).`;
+  document.getElementById('tmS').textContent=`Top: how the league’s ${D.length} players spread by age (one-year bars) and height (2 cm bars)`+(sel?`, with the ${n} ${fl} in colour`+(cmpOn()?` and, stacked on top, the ${D.filter(inVs).length} ${flabel().replace(/ at .*/,'')} at ${TEAMS[S.vs]} in its colour.`:'.'):'.')+` Below: one row per team, a dot per player`+(plOn()?` (${flabel().replace(/ at .*/,'')} only)`:'')+`; the dark mark is the team’s average, written on the right, and the faint line runs from the youngest to the oldest (shortest to tallest). Teams in order of their average. ${EVPH()?'Click a row to select the team.':'Hover a dot to see the player, click a row to select the team.'} Age = ${YEAR} minus year of birth (only the year is published).`;
 }
 const POSL={PG:'Point guard',SG:'Shooting guard',SF:'Small forward',PF:'Power forward',C:'Center'};
 // columns: key, title, numeric (sortable with a rank), higher first by default
@@ -775,9 +779,12 @@ function players(){
     k==='t'?`<span class="nwr" title="${esc(TEAMS[p.t]||p.team)}">${p.t!=null?LOGO(p.t):''}${esc(p.t!=null?TCODE[p.t]:p.team)}</span>`:
     k==='age'?(p.age??'–'):k==='h'?(p.h||'–'):k==='gp'?p.gp:k==='pos'?`<span title="${p.pos.map(x=>POSL[x]||x).join(', ')}">${p.pos.join('/')||'–'}</span>`:k==='c'?flags(p):
     k==='ch'?(p.ch==null?'–':p.ch?'Yes':'No'):k==='shr'||k==='p3s'?(pv(p,k)==null?'–':Math.round(pv(p,k))+'%'):k==='pts'?p.pts:k==='ppg'?f1n(pv(p,'ppg')):k==='p3'?p.p3:k==='p3g'?f1n(pv(p,'p3g')):k==='ns'?p.seasons:k==='orig'?`<small>${esc(p.orig||'–')}</small>`:`<small>${esc(p.other.join('; '))}</small>`;
-  const T=document.getElementById('plT');
-  T.innerHTML=`<thead><tr>${PLC.map(([k,l])=>`<th scope="col" data-k="${k}"${PL.k===k?` class="srt" aria-sort="${PL.dir<0?'descending':'ascending'}"`:''}${k==='rk'?' title="Rank among all the league’s players for the column the table is sorted by"':''}>${l}</th>`).join('')}</tr></thead><tbody>`+
-    (ps.length?ps.map(p=>`<tr${cmpOn()?(p.t===S.vs?' class="vsr"':' class="hir"'):''}>${PLC.map(([k])=>`<td class="c-${k}${k===PL.k?' srt':''}">${cell(p,k)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${PLC.length}" class="empty">No players match.</td></tr>`)+'</tbody>';
+  const T=document.getElementById('plT');moreBtn('pl',T,EVPH(),players);
+  // phones: rank, player, team, games, points and 3-pointers per game (and the sorted column), unless all columns are asked for
+  const PLK=['rk','n','t','gp','ppg','p3g',PL.k],PC=EVPH()&&!MORE.pl?PLC.filter(([k])=>PLK.includes(k)):PLC;T.classList.toggle('short',PC!==PLC);
+  const SHL={rk:'Rank',t:'',gp:'GP',ppg:'Pts<br>/game',p3g:'3-pt<br>/game'};   // shorter headers in the short set
+  T.innerHTML=`<thead><tr>${PC.map(([k,l])=>(l=PC!==PLC&&k in SHL?SHL[k]:l,`<th scope="col" data-k="${k}"${PL.k===k?` class="srt" aria-sort="${PL.dir<0?'descending':'ascending'}"`:''}${k==='rk'?' title="Rank among all the league’s players for the column the table is sorted by"':''}>${l}</th>`)).join('')}</tr></thead><tbody>`+
+    (ps.length?ps.map(p=>`<tr${cmpOn()?(p.t===S.vs?' class="vsr"':' class="hir"'):''}>${PC.map(([k])=>`<td class="c-${k}${k===PL.k?' srt':''}">${cell(p,k)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${PC.length}" class="empty">No players match.</td></tr>`)+'</tbody>';
   T.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='rk')return;PL.dir=PL.k===k?-PL.dir:(NUMK.has(k)?-1:1);PL.k=k;players()});
   const sl=PLC.find(c=>c[0]===PL.k)[1].replace('<br>',' ');
   const nv=cmpOn()?ps.filter(p=>p.t===S.vs).length:0;
@@ -879,7 +886,7 @@ function quarters(){
     T.map(t=>`<tr class="${rowc(t.i)}"><td><span class="nwr">${LOGO(t.i)}<span class="tfn">${esc(TEAMS[t.i])}</span><span class="tcd">${esc(TCODE[t.i])}</span></span></td>${[0,1,2,3].map(k=>`<td class="hc" style="background:${col(val(t,k))}" title="Q${k+1}: ${f1(t.qs[k].pf)} scored, ${f1(t.qs[k].pa)} conceded">${fmt(val(t,k))}</td>`).join('')}<td><b>${fmt(tot(t))}</b></td></tr>`).join('')+
     `<tr><td><small>League average</small></td>${lg.map(v=>`<td><small>${fmt(v)}</small></td>`).join('')}<td><small>${fmt(d3.sum(lg))}</small></td></tr></tbody>`;
   document.querySelectorAll('#qTab tbody tr').forEach((tr,j)=>{if(T[j]){tr.style.cursor='pointer';tr.onclick=()=>pickTeam(T[j].i)}});
-  document.getElementById('qS').textContent=`Average ${V[QV].toLowerCase()} per game in each quarter, from the quarter scores of the ${d3.sum(T,t=>t.gp)/2|0} games played. `+(QV==='dif'?'Blue: the team wins that quarter on average; red: it loses it. ':QV==='pf'?'Bluer: more points than the league average; redder: fewer. ':'Bluer: fewer points conceded than the league average; redder: more. ')+(()=>{const ot=FIX.filter(f=>f.q&&f.hs!=null&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as)).length;return ot?`${ot} game${ot>1?'s':''} went to overtime; overtime points are not included. `:''})()+'Hover a cell for points scored and conceded; click a team to select it.';
+  document.getElementById('qS').textContent=`Average ${V[QV].toLowerCase()} per game in each quarter, from the quarter scores of the ${d3.sum(T,t=>t.gp)/2|0} games played. `+(QV==='dif'?'Blue: the team wins that quarter on average; red: it loses it. ':QV==='pf'?'Bluer: more points than the league average; redder: fewer. ':'Bluer: fewer points conceded than the league average; redder: more. ')+(()=>{const ot=FIX.filter(f=>f.q&&f.hs!=null&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as)).length;return ot?`${ot} game${ot>1?'s':''} went to overtime; overtime points are not included. `:''})()+(EVPH()?'Tap a cell for points scored and conceded, or a team to select it.':'Hover a cell for points scored and conceded; click a team to select it.');
 }
 // ---- form, home and away, situations: one sortable row per team ----
 let FM={k:'wp',dir:-1};
@@ -895,15 +902,23 @@ function form(){
     k==='hp'?(t.hppg==null?'–':`${f1(t.hppg)}–${f1(t.hopp)}`):k==='ap'?(t.appg==null?'–':`${f1(t.appg)}–${f1(t.aopp)}`):k==='clp'?(t.close.n?`${r(t.close)} <small>(${pct(t.clp)})</small>`:'–'):
     k==='leadp'?(t.lead.n?`${t.lead.w}/${t.lead.n} <small>(${pct(t.leadp)})</small>`:'–'):k==='tr'?(t.trail.n?`${t.trail.w}/${t.trail.n} <small>(${pct(t.trail.w/t.trail.n*100)})</small>`:'–'):k==='q4'?pct(t.q4):
     k==='q4c'?(t.q4c.n?`${t.q4c.w}/${t.q4c.n}`:'–'):k==='sos'?pct(t.sos):k==='sosr'?(t.nfut?`${pct(t.sosr)} <small>(${t.nfut})</small>`:'–'):'';
-  const Tb=document.getElementById('fmT');
-  Tb.innerHTML=`<thead><tr>${FMC.map(([k,l])=>`<th data-k="${k}"${FM.k===k?` aria-sort="${FM.dir<0?'descending':'ascending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>`+
-    T.map(t=>`<tr class="${rowc(t.i)}">${FMC.map(([k])=>`<td>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  const Tb=document.getElementById('fmT');moreBtn('fm',Tb,EVPH(),form);
+  // phones: team, record, last 5, streak, home and away (and the sorted column), unless all columns are asked for
+  const FMK=['n','wp','last','streak','hw','aw',FM.k],FC=EVPH()&&!MORE.fm?FMC.filter(([k])=>FMK.includes(k)):FMC;Tb.classList.toggle('short',FC!==FMC);
+  Tb.innerHTML=`<thead><tr>${FC.map(([k,l])=>`<th data-k="${k}"${FM.k===k?` aria-sort="${FM.dir<0?'descending':'ascending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>`+
+    T.map(t=>`<tr class="${rowc(t.i)}">${FC.map(([k])=>`<td>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
   Tb.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;FM.dir=FM.k===k?-FM.dir:(k==='n'?1:-1);FM.k=k;form()});
   Tb.querySelectorAll('tbody tr').forEach((tr,j)=>{tr.style.cursor='pointer';tr.onclick=e=>{if(!e.target.closest('th'))pickTeam(T[j].i)}});
   document.getElementById('fmS').textContent='Record and last five results (oldest to newest), current streak, and point difference per game over the last five; home and away records with points scored–conceded per game; close games: decided by 5 points or less; '+
     'leading or trailing at half-time: how many of those games the team won (from the quarter scores); 4th quarter won: share of games, and in close games; opponents’ win %: their current win % without their games against this team, averaged over the games already played and over the games still to play (number of games in brackets). Click a column title to sort, a team to select it.';
 }
 // ---- roster profile: per team, size and age by position, trained in Switzerland, other competitions (from the player list) ----
+// phones: the form and player tables show a short set of columns; a button above each table shows them all
+const EVPH=()=>matchMedia('(max-width:599px)').matches;
+const MORE={pl:false,fm:false};
+const moreBtn=(key,tbl,on,redraw)=>{const box=tbl.parentElement;let b=box.previousElementSibling;
+  if(!b||!b.classList.contains('morec')){b=document.createElement('button');b.type='button';b.className='morec';box.before(b);b.onclick=()=>{MORE[key]=!MORE[key];redraw()}}
+  b.hidden=!on;b.setAttribute('aria-expanded',MORE[key]);b.textContent=MORE[key]?'Show fewer columns':'Show all columns';};
 let RP={k:'n',dir:1};
 const COMP=o=>/^SB League/i.test(o)?'sbl':/^NL1/i.test(o)?'nl1':/U\s?1\d|U\s?2\d|CSJC|Nachw/i.test(o)?'youth':/Swiss Cup Women/i.test(o)?'':'oth';
 const RPC=[['n','Team'],['np','Players'],['age','Average<br>age'],['h','Average<br>height (cm)'],['G','Guards<br>n · cm'],['F','Forwards<br>n · cm'],['C','Centers<br>n · cm'],['ch','Trained in<br>Switzerland'],['u20','Under 20'],['sbl','Also in<br>SB League'],['nl1','Also in<br>NL1'],['youth','Also in<br>youth leagues'],['oth','Also in<br>other leagues']];
@@ -999,7 +1014,7 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0});sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
   fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();
-  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats()}if(D.length)byTeam();shares();howtoSync()}});
+  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats();form()}if(D.length){byTeam();players()}shares();howtoSync()}});
 });
 }
 </script>
