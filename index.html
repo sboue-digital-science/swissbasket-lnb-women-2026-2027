@@ -310,13 +310,13 @@ tr.tcl>td:first-child::before{content:'';position:absolute;left:1px;top:50%;widt
 #plT th:first-child,#plT td:first-child{position:static;box-shadow:none}#plT .c-n{position:sticky;left:0;background:var(--bg);z-index:1;font-weight:600;box-shadow:1px 0 0 var(--line)}#plT th[data-k=n]{position:sticky;left:0;z-index:3}
 #plT .nwr{white-space:nowrap}#plT .lg{margin-right:6px}
 /* phones: short column sets (see moreBtn) */
-.morec{font:inherit;font-size:13.5px;font-weight:600;margin:0 0 8px;padding:6px 14px;border-radius:16px;border:1px solid var(--ink2);background:transparent;color:var(--ink);cursor:pointer}.morec[hidden]{display:none}
+.morec{display:block;font:inherit;font-size:13.5px;font-weight:600;margin:4px 0 10px;padding:6px 14px;border-radius:16px;border:1px solid var(--ink2);background:transparent;color:var(--ink);cursor:pointer}.morec[hidden]{display:none}
 .st.short th,.st.short td{padding-left:3px;padding-right:3px}#fmT.short td small{display:none}#plT.short th,#plT.short td{font-size:12.5px;padding-left:2px;padding-right:2px}#plT.short td.c-n{max-width:116px;white-space:normal;line-height:1.25}#plT.short td.c-n small{display:none}#plT.short th:first-child,#plT.short td:first-child{min-width:0}#fmT.short th,#fmT.short td{padding-left:2px;padding-right:2px}#plT.short .lg{margin-right:0}#plT.short td.c-t .nwr{font-size:0}#fmT.short .wl i{width:12px;height:12px;line-height:12px;font-size:8.5px}#fmT.short .wl{gap:1px}#fmT.short th,#fmT.short td{font-size:12.5px}#fmT.short td:first-child,#fmT.short th:first-child{min-width:0;max-width:66px}
 #plQ{font:inherit;font-size:14px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:220px;max-width:100%}#plQ:focus{outline:2px solid var(--hi);outline-offset:1px}
 .tg2 .fig{min-height:0}.tg2 svg{display:block}
 .rkn{font-weight:700;min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
 /* sorted column (the one the Rank is for): shaded, same shade whatever the team colour */
-#plT th.srt,#rpT th.srt{background:light-dark(#d9e3f5,#3a4256);color:var(--ink);box-shadow:inset 0 -2px 0 light-dark(#3d5a99,#9fb4e0)}#plT td.srt,#rpT td.srt{background:light-dark(#eef2fa,#262b37);font-weight:700}#plT tbody tr:hover td.srt,#rpT tbody tr:hover td.srt{background:light-dark(#e2e9f7,#303747)}
+.st th.srt,#plT th.srt,#rpT th.srt{background:light-dark(#d9e3f5,#3a4256);color:var(--ink);box-shadow:inset 0 -2px 0 light-dark(#3d5a99,#9fb4e0)}.st td.srt,#plT td.srt,#rpT td.srt{background:light-dark(#eef2fa,#262b37);font-weight:700}#plT tbody tr:hover td.srt,#rpT tbody tr:hover td.srt{background:light-dark(#e2e9f7,#303747)}
 /* roster profile: rank first (scrolls away), the team column stays at the left */
 #rpT th:first-child,#rpT td:first-child{position:static;box-shadow:none;min-width:0;text-align:right}#rpT td.c-rk{position:relative;color:var(--ink2);font-weight:700}#rpT .c-n,#rpT th[data-k=n]{position:sticky;left:0;background:var(--bg);text-align:left;box-shadow:1px 0 0 var(--line)}#rpT tr.sel td.c-n{background:linear-gradient(color-mix(in srgb,var(--hi) 16%,transparent),color-mix(in srgb,var(--hi) 16%,transparent)) var(--bg)}#rpT tr.vsel td.c-n{background:linear-gradient(color-mix(in srgb,var(--vs) 16%,transparent),color-mix(in srgb,var(--vs) 16%,transparent)) var(--bg)}#rpT .c-n{z-index:1;font-weight:600;white-space:nowrap}#rpT th[data-k=n]{z-index:3}
 .gpl input[type=range]{width:100%;height:44px;accent-color:var(--hi);background:none;border:0;padding:0}.gpl b{color:var(--bandink)}
@@ -370,8 +370,8 @@ html.teamsel #fVsF.act{border-color:color-mix(in srgb,var(--vs) 65%,#fff);backgr
     <label>Citizenship<select id="fCit"><option value="">All citizenships</option></select></label>
     <label>Position<select id="fPos"><option value="A">All positions</option><option value="G">Guards (1–2)</option><option value="F">Forwards (3–4)</option><option value="C">Centers (5)</option></select></label>
     <label>Trained in Switzerland<select id="fCh"><option value="">All players</option><option value="y">Trained in Switzerland</option><option value="n">Not trained in Switzerland</option></select></label>
-    <label class="gpl"><span>Minimum NLB games: <b id="fGpV">0</b></span><input type="range" id="fGp" min="0" max="10" step="1" value="0" aria-label="Minimum number of NLB games played"></label>
     <label>Age range<select id="fAge"><option value="0">All ages</option><option value="1">Under 20</option><option value="20">20–24</option><option value="25">25–29</option><option value="30">30–34</option><option value="35">35 and over</option></select></label>
+    <label class="gpl"><span>Minimum NLB games: <b id="fGpV">0</b></span><input type="range" id="fGp" min="0" max="10" step="1" value="0" aria-label="Minimum number of NLB games played"></label>
     <button id="fClr" class="clr" type="button">Clear filters</button>
 </div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#shCard">Shares</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a><a href="#mapCard">Map</a></nav></div>
 
@@ -493,12 +493,14 @@ addEventListener('scroll',()=>{const off=document.getElementById('fbar').offsetH
 // text under the chart titles. Each chart writes one paragraph (kept hidden as the source); it is shown in three parts:
 // the description (first sentence, one line), the instructions (sentences starting with Click, Hover, Select …; in ochre with a pointer)
 // and the explanations (everything else; in a tinted panel opened by "How to read this", which hides when there is nothing more to read)
+// touch screens (phones, tablets): instructions say Tap; computers: Click
+const TOUCH=()=>matchMedia('(hover: none)').matches||matchMedia('(max-width:599px)').matches;
 const HINT_RE=/^(Press|Click|Hover|Select|Drag|Pick|Tap|Choose)\b/,ICO_HAND='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.28.28L8 13"/></svg>',ICO_INFO='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>';
 function subSplit(p){const g=p._g,t=(p.textContent||'').replace(/\s+/g,' ').trim();if(g.t===t)return;g.t=t;
   const hint=[],rest=[];t.split(/(?<=\.)\s+(?=[A-Z0-9“"(])/).filter(Boolean).forEach(x=>(HINT_RE.test(x)?hint:rest).push(x));
   let lead=rest.shift()||'';const k=lead.indexOf('; ');
   if(k>0){const tail=lead.slice(k+2);rest.unshift(tail[0].toUpperCase()+tail.slice(1));lead=lead.slice(0,k)+'.'}
-  g.lead.textContent=lead;g.lead.hidden=!lead;g.hint.lastChild.textContent=hint.join(' ');g.hint.hidden=!hint.length;g.expl.textContent=rest.join(' ');g.has=rest.length>0}
+  g.lead.textContent=lead;g.lead.hidden=!lead;g.hint.lastChild.textContent=TOUCH()?hint.join(' ').replace(/\bClick\b/g,'Tap').replace(/\bclick\b/g,'tap'):hint.join(' ');g.hint.hidden=!hint.length;g.expl.textContent=rest.join(' ');g.has=rest.length>0}
 function howtoInit(){document.querySelectorAll('.card p.sub').forEach(p=>{if(p._g||p.classList.contains('lead'))return;
   const lead=document.createElement('p');lead.className=p.className+' lead clamp';
   const hint=document.createElement('p');hint.className='hint';hint.innerHTML=ICO_HAND+'<span></span>';
@@ -781,7 +783,7 @@ function byTeam(){
   teamStrip('tAge',p=>p.age,' y',v=>[Math.min(15,d3.min(v)),d3.max(v)],1);
   teamStrip('tHgt',p=>p.h>0?p.h:null,' cm',v=>d3.extent(v),2);
   const sel=selOn(),fl=flabel(),n=D.filter(inSel).length;
-  document.getElementById('tmS').textContent=`Top: how the league’s ${D.length} players spread by age (one-year bars) and height (2 cm bars)`+(sel?`, with the ${n} ${fl} in colour`+(cmpOn()?` and, stacked on top, the ${D.filter(inVs).length} ${flabel().replace(/ at .*/,'')} at ${TEAMS[S.vs]} in its colour.`:'.'):'.')+` Below: one row per team, a dot per player`+(plOn()?` (${flabel().replace(/ at .*/,'')} only)`:'')+`; the dark mark is the team’s average, written on the right, and the faint line runs from the youngest to the oldest (shortest to tallest). Teams in order of their average. ${EVPH()?'Click a row to select the team.':'Hover a dot to see the player, click a row to select the team.'} Age = ${YEAR} minus year of birth (only the year is published).`;
+  document.getElementById('tmS').textContent=`Top: how the league’s ${D.length} players spread by age (one-year bars) and height (2 cm bars)`+(sel?`, with the ${n} ${fl} in colour`+(cmpOn()?` and, stacked on top, the ${D.filter(inVs).length} ${flabel().replace(/ at .*/,'')} at ${TEAMS[S.vs]} in its colour.`:'.'):'.')+` Below: one row per team, a dot per player`+(plOn()?` (${flabel().replace(/ at .*/,'')} only)`:'')+`; the dark mark is the team’s average, written on the right, and the faint line runs from the youngest to the oldest (shortest to tallest). Teams in order of their average. ${EVPH()?'Click a team to select it.':'Hover a dot to see the player; click a team to select it.'} Age = ${YEAR} minus year of birth (only the year is published).`;
 }
 const POSL={PG:'Point guard',SG:'Shooting guard',SF:'Small forward',PF:'Power forward',C:'Center'};
 // columns: key, title, numeric (sortable with a rank), higher first by default
@@ -910,7 +912,7 @@ function players(){
   const nv=cmpOn()?ps.filter(p=>p.t===S.vs).length:0;
   document.getElementById('plS').textContent=`${ps.length-nv} ${plOn()?flabel().replace(/ at .*/,'')+' ('+who()+')':who()}${S.team>=0?' at '+TEAMS[S.team]:''}`+(cmpOn()?` and ${nv} at ${TEAMS[S.vs]} for comparison (each team marked in its colour next to the name)`:'')+`${q?`, matching “${S.q.trim()}”`:''}. `+
     (num?`Rank: each player’s place among all ${D.length} players of the league for “${sl}” (sorted ${PL.dir<0?'highest':'lowest'} first), whatever the filters; players level share a rank. `:'Sort by a number column to see each player’s rank among all the league’s players. ')+
-    `Points and 3-pointers made: the “Statistiques” tab of each team’s page on swiss.basketball (per game: divided by the games listed there); share of team points: her points ÷ all her team’s players’ points; 3-pt share: points from 3-pointers ÷ her points. NLB games: games this season in the player’s profile. #, positions, trained in Switzerland and previous team: the team’s roster. Click a name to open the profile, a column title to sort.`;
+    `Points and 3-pointers made: the “Statistiques” tab of each team’s page on swiss.basketball (per game: divided by the games listed there); share of team points: her points ÷ all her team’s players’ points; 3-pt share: points from 3-pointers ÷ her points. NLB games: games this season in the player’s profile. #, positions, trained in Switzerland and previous team: the team’s roster. Click a column title to sort, or a name to open the player’s profile.`;
 }
 // ---- team statistics: per game, from the results (points, quarters) and the teams' Statistiques tab (3-pointers) ----
 const TGRP={ppg:'Scoring',qw:'Quarters and situations',l5:'Form and schedule',p3s:'Players'};
@@ -993,13 +995,16 @@ function teamStats(){
   document.getElementById('tsS').textContent=`The ${T.length} teams ranked by the statistic chosen below; the dashed line is the league average (weighted by games played; for comebacks, the average per team). `+(cmpOn()?`${TEAMS[S.team]} and ${TEAMS[S.vs]} in their colours.`:'Click a team to select it.');
 }
 // ---- scoring by quarter: per team, average points scored / conceded / difference in each quarter (heat colours) ----
-let QV='dif';
+let QV='dif',QS={v:'dif',k:'g',dir:-1};
 function quarters(){
   const T=teamMetrics().filter(t=>t.qs[0].pf!=null),V={dif:'Difference',pf:'Points scored',pa:'Points conceded'};
   document.getElementById('qT').innerHTML=Object.entries(V).map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===QV}">${l}</button>`).join('');
   document.querySelectorAll('#qT button').forEach(b=>b.onclick=()=>{QV=b.dataset.k;quarters()});
   const val=(t,k)=>QV==='dif'?t.qs[k].pf-t.qs[k].pa:t.qs[k][QV],tot=t=>d3.sum([0,1,2,3],k=>val(t,k));
-  T.sort((a,b)=>QV==='pa'?tot(a)-tot(b):tot(b)-tot(a));
+  // sorted by the column chosen (default: the game total); best first: most points scored or won, fewest conceded
+  if(QS.v!==QV)Object.assign(QS,{v:QV,k:'g',dir:QV==='pa'?1:-1});
+  const qv=(t,k)=>k==='n'?TEAMS[t.i]:k==='g'?tot(t):val(t,+k);
+  T.sort((a,b)=>{const x=qv(a,QS.k),y=qv(b,QS.k);return(typeof x==='string'?x.localeCompare(y):x-y)*QS.dir});
   const all=T.flatMap(t=>[0,1,2,3].map(k=>val(t,k))),lg=[0,1,2,3].map(k=>d3.mean(T,t=>val(t,k)));
   // colour: difference on a blue–red scale around 0 (blue = better, red = worse, readable with colour blindness); scored and conceded around the league mean
   const mx=QV==='dif'?d3.max(all,Math.abs)||1:d3.max(all,v=>Math.abs(v-d3.mean(all)))||1,mean=d3.mean(all);
@@ -1008,11 +1013,12 @@ function quarters(){
   const [lo,hi]=d3.extent(all),seq=v=>hi>lo?(v-lo)/(hi-lo):0;
   const col=v=>{if(QV!=='dif'){const a=Math.round(6+seq(v)*62);return`color-mix(in srgb,${QV==='pf'?'light-dark(#2B6CB0,#5B9BE6)':'light-dark(#D0453B,#E5675D)'} ${a}%,transparent)`}let z=v/mx;z=Math.max(-1,Math.min(1,z));const a=Math.round(Math.abs(z)*55);return z>=0?`color-mix(in srgb,light-dark(#2B6CB0,#5B9BE6) ${a}%,transparent)`:`color-mix(in srgb,light-dark(#D0453B,#E5675D) ${a}%,transparent)`};
   const fmt=v=>QV==='dif'?(v>0?'+':'')+f1(v).replace('-','−'):f1(v);
-  document.getElementById('qTab').innerHTML=`<thead><tr><th>Team</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Game</th></tr></thead><tbody>`+
-    T.map(t=>`<tr class="${rowc(t.i)}"${tcs(t.i)}><td><span class="nwr">${LOGO(t.i)}<span class="tfn">${esc(TEAMS[t.i])}</span><span class="tcd">${esc(TCODE[t.i])}</span></span></td>${[0,1,2,3].map(k=>`<td class="hc" style="background:${col(val(t,k))}" title="Q${k+1}: ${f1(t.qs[k].pf)} scored, ${f1(t.qs[k].pa)} conceded">${fmt(val(t,k))}</td>`).join('')}<td><b>${fmt(tot(t))}</b></td></tr>`).join('')+
+  document.getElementById('qTab').innerHTML=`<thead><tr>${[['n','Team'],['0','Q1'],['1','Q2'],['2','Q3'],['3','Q4'],['g','Game']].map(([k,l])=>`<th data-k="${k}"${QS.k===k?` class="srt" aria-sort="${QS.dir<0?'descending':'ascending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>`+
+    T.map(t=>`<tr class="${rowc(t.i)}"${tcs(t.i)}><td><span class="nwr">${LOGO(t.i)}<span class="tfn">${esc(TEAMS[t.i])}</span><span class="tcd">${esc(TCODE[t.i])}</span></span></td>${[0,1,2,3].map(k=>`<td class="hc${QS.k===String(k)?' srt':''}" style="background:${col(val(t,k))}" title="Q${k+1}: ${f1(t.qs[k].pf)} scored, ${f1(t.qs[k].pa)} conceded">${fmt(val(t,k))}</td>`).join('')}<td class="${QS.k==='g'?'srt':''}"><b>${fmt(tot(t))}</b></td></tr>`).join('')+
     `<tr><td><small>League average</small></td>${lg.map(v=>`<td><small>${fmt(v)}</small></td>`).join('')}<td><small>${fmt(d3.sum(lg))}</small></td></tr></tbody>`;
   document.querySelectorAll('#qTab tbody tr').forEach((tr,j)=>{if(T[j]){tr.style.cursor='pointer';tr.onclick=()=>pickTeam(T[j].i)}});
-  document.getElementById('qS').textContent=`Average ${V[QV].toLowerCase()} per game in each quarter, from the quarter scores of the ${d3.sum(T,t=>t.gp)/2|0} games played. `+(QV==='dif'?'Blue: the team wins that quarter on average; red: it loses it. ':QV==='pf'?'Darker blue: more points scored. ':'Darker red: more points conceded. ')+(()=>{const ot=FIX.filter(f=>f.q&&f.hs!=null&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as)).length;return ot?`${ot} game${ot>1?'s':''} went to overtime; overtime points are not included. `:''})()+(EVPH()?'Tap a cell for points scored and conceded, or a team to select it.':'Hover a cell for points scored and conceded; click a team to select it.');
+  document.querySelectorAll('#qTab th').forEach(th=>{th.style.cursor='pointer';th.onclick=()=>{const k=th.dataset.k;QS.dir=QS.k===k?-QS.dir:k==='n'||QV==='pa'?1:-1;QS.k=k;quarters()}});
+  document.getElementById('qS').textContent=`Average ${V[QV].toLowerCase()} per game in each quarter, from the quarter scores of the ${d3.sum(T,t=>t.gp)/2|0} games played. `+(QV==='dif'?'Blue: the team wins that quarter on average; red: it loses it. ':QV==='pf'?'Darker blue: more points scored. ':'Darker red: more points conceded. ')+(()=>{const ot=FIX.filter(f=>f.q&&f.hs!=null&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as)).length;return ot?`${ot} game${ot>1?'s':''} went to overtime; overtime points are not included. `:''})()+(TOUCH()?'Tap a cell for points scored and conceded, a column title to sort, or a team to select it.':'Hover a cell for points scored and conceded; click a column title to sort, a team to select it.');
 }
 // ---- form, home and away, situations: one sortable row per team ----
 let FM={k:'wp',dir:-1};
@@ -1031,8 +1037,8 @@ function form(){
   const Tb=document.getElementById('fmT');moreBtn('fm',Tb,EVPH(),form);
   // phones: team, record, last 5, streak, home and away (and the sorted column), unless all columns are asked for
   const FMK=['n','wp','last','streak','hw','aw',FM.k],FC=EVPH()&&!MORE.fm?FMC.filter(([k])=>FMK.includes(k)):FMC;Tb.classList.toggle('short',FC!==FMC);
-  Tb.innerHTML=`<thead><tr>${FC.map(([k,l])=>`<th data-k="${k}"${FM.k===k?` aria-sort="${FM.dir<0?'descending':'ascending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>`+
-    T.map(t=>`<tr class="${rowc(t.i)}"${tcs(t.i)}>${FC.map(([k])=>`<td>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  Tb.innerHTML=`<thead><tr>${FC.map(([k,l])=>`<th data-k="${k}"${FM.k===k?` class="srt" aria-sort="${FM.dir<0?'descending':'ascending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>`+
+    T.map(t=>`<tr class="${rowc(t.i)}"${tcs(t.i)}>${FC.map(([k])=>`<td${FM.k===k?' class="srt"':''}>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
   Tb.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;FM.dir=FM.k===k?-FM.dir:(k==='n'?1:-1);FM.k=k;form()});
   Tb.querySelectorAll('tbody tr').forEach((tr,j)=>{tr.style.cursor='pointer';tr.onclick=e=>{if(!e.target.closest('th'))pickTeam(T[j].i)}});
   document.getElementById('fmS').textContent='Record and last five results (oldest to newest), current streak, and point difference per game over the last five; home and away records with points scored–conceded per game; close games: decided by 5 points or less; '+
