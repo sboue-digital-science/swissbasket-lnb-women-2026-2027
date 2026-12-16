@@ -351,6 +351,27 @@ html.teamsel #fVsF.act{border-color:color-mix(in srgb,var(--vs) 65%,#fff);backgr
 .h2h .qs{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.h2h .qs b{color:var(--ink);font-weight:600}
 .cmpk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:0 0 8px}.cmpk i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.cmpk .lg{width:16px;height:16px;margin-right:4px}
 @media(max-width:700px){.h2h .qs{display:none}}
+/* guided tour: a dimmed page with the part being explained left clear, and a small card beside it */
+.tour{position:fixed;inset:0;z-index:90}
+.tour-hole{position:fixed;border-radius:10px;box-shadow:0 0 0 2px var(--hint),0 0 0 9999px rgba(10,11,14,.62);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.tour-pop{opacity:0;transition:opacity .2s;position:fixed;background:var(--bg);color:var(--ink);border-radius:12px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14.5px;line-height:1.45;outline:none}
+.tour-pop.in{opacity:1}@media(prefers-reduced-motion:reduce){.tour-pop{transition:none}}
+.tour-pop h3{margin:2px 0 6px;font-size:17px}.tour-pop .tour-t{margin:0 0 12px;color:var(--ink2)}.tour-n{margin:0;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hint)}
+.tour-x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;color:var(--ink2);font-size:22px;line-height:1;cursor:pointer;border-radius:50%}
+.tour-b{display:flex;gap:8px;justify-content:flex-end}.tour-b button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:0 16px;border-radius:18px;cursor:pointer}
+.tour-back{background:transparent;color:var(--ink);border:1px solid var(--line)}.tour-back[hidden]{display:none}.tour-next{background:var(--ink);color:var(--bg);border:0}
+.tour-b button:focus-visible,.tour-x:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tour-hole{transition:none}}
+.tourb{font:inherit;background:none;border:0;padding:0;color:var(--hint);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+header .tourb{color:#d9a95b}
+.tinv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;z-index:80;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:14px}
+.tinv span{flex:1;min-width:0}.tinv-go,.tinv-x{flex:none}
+.tinv-go{font:inherit;font-weight:600;white-space:nowrap;background:var(--bg);color:var(--ink);border:0;border-radius:16px;min-height:34px;padding:0 14px;cursor:pointer}
+.tinv-x{font:inherit;font-size:20px;background:none;border:0;color:var(--bg);width:32px;height:32px;cursor:pointer;opacity:.8}
+:root[data-theme=dark] .tour-hole{box-shadow:0 0 0 2px var(--hint),0 0 0 9999px rgba(255,255,255,.4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tour-hole{box-shadow:0 0 0 2px var(--hint),0 0 0 9999px rgba(255,255,255,.4)}}
+:root[data-theme=dark] .tour-pop{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tour-pop{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5)}}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
@@ -362,7 +383,7 @@ html.teamsel #fVsF.act{border-color:color-mix(in srgb,var(--vs) 65%,#fff);backgr
     <a role="menuitem" data-s="email">Email</a><a role="menuitem" data-s="wa" target="_blank" rel="noopener">WhatsApp</a><a role="menuitem" data-s="fb" target="_blank" rel="noopener">Facebook</a><a role="menuitem" data-s="li" target="_blank" rel="noopener">LinkedIn</a><button role="menuitem" data-s="copy">Copy link</button>
   </div>
   <button class="shb thb" id="thB" type="button"></button></div></div>
-  <p id="lede"><span id="upd">Last updated</span> · <span class="hint-in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.28.28L8 13"/></svg>Pick a team or player characteristics to browse the data.</span></p>
+  <p id="lede"><span id="upd">Last updated</span> · <span class="hint-in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.28.28L8 13"/></svg>Pick a team or player characteristics to browse the data.</span> · <button type="button" class="tourb" id="tourB">Take the tour</button></p>
 </div></header>
 <div class="fbar" id="fbar"><button id="fTog" class="ftog" type="button" aria-expanded="false" aria-controls="fgrid"><span id="fTogL">Filters</span><span class="chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button><div class="wrap filters lnbf" id="fgrid">
     <label>Team<select id="fTeam"><option value="-1">All teams</option></select></label>
@@ -501,6 +522,104 @@ function subSplit(p){const g=p._g,t=(p.textContent||'').replace(/\s+/g,' ').trim
   let lead=rest.shift()||'';const k=lead.indexOf('; ');
   if(k>0){const tail=lead.slice(k+2);rest.unshift(tail[0].toUpperCase()+tail.slice(1));lead=lead.slice(0,k)+'.'}
   g.lead.textContent=lead;g.lead.hidden=!lead;g.hint.lastChild.textContent=TOUCH()?hint.join(' ').replace(/\bClick\b/g,'Tap').replace(/\bclick\b/g,'tap'):hint.join(' ');g.hint.hidden=!hint.length;g.expl.textContent=rest.join(' ');g.has=rest.length>0}
+// ---- guided tour: a short walk through the main features, one part of the page at a time. Stops whose part of the page
+// is not shown are skipped. The page cannot be used while the tour is open; it scrolls each stop into view.
+const TOUR_KEY='nlb-tour-seen';
+// tour helpers: set the selected and compared teams for one stop, with a way back
+const tourSet=o=>{const was={team:S.team,vs:S.vs},app=x=>{S.team=x.team;S.vs=-1;document.getElementById('fTeam').value=x.team;update();if(x.vs>=0){S.vs=x.vs;update()}};app(o);return()=>app(was)};
+// the leader and the best-placed team it (or the next ones) has already played
+const tourPair=()=>{const st=RF.length?RF[RF.length-1].st.map(t=>t.i):[];for(let a=0;a<st.length;a++)for(let b=a+1;b<st.length;b++)if(FIX.some(f=>f.hs!=null&&!f.po&&((f.h===st[a]&&f.a===st[b])||(f.h===st[b]&&f.a===st[a]))))return[st[a],st[b]];return st.slice(0,2)};
+// the filters: opened on phones for a stop, closed again afterwards
+const tourFilters=()=>{const fb=document.getElementById('fbar'),ft=document.getElementById('fTog');if(getComputedStyle(ft).display!=='none'&&!fb.classList.contains('open')){ft.click();return()=>{if(fb.classList.contains('open'))ft.click()}}return()=>{}};
+
+const TAPC=()=>TOUCH()?'Tap':'Click',tapc=()=>TOUCH()?'tap':'click';
+const TSTEPS=[
+  {t:'Pick a team or player characteristic',x:()=>`Start here: choose a team${TOUCH()?'':' in the filters'} to follow it through every chart, or compare it with a second team. The other filters narrow down the players (citizenship, position, trained in Switzerland, age, minimum games…).`,
+   el:()=>document.getElementById('fgrid'),prep:tourFilters},
+  {t:'Jump to a section',x:()=>`The bar under the filters takes you straight to any part of the page: standings, results, team statistics, players, map…${EVPH()?' Swipe it sideways to see all the sections.':''}`,el:()=>document.getElementById('snav')},
+  {t:'The standings race',x:()=>'Press Play to watch the standings change game day by game day, or drag the slider to any date.',el:()=>document.querySelector('#raceCard .rctl')},
+  {t:'Results and calendar',x:()=>{const L=!document.getElementById('rsL').hidden;return L?`Every game, with the winner’s score in its colour. The icons open the box score (FIBA LiveStats) and the game video, when there is one. Switch between Played and To play (with the start times), and use “Show earlier game days” to go further back.`:`Every game: home team down the side, away team across the top, the winner’s score in its colour. ${TAPC()} a team to select it.`},
+   el:()=>{const L=document.getElementById('rsL');if(!L.hidden)return L.querySelector('.rgls a')?.closest('.rsr')||L;const T=document.getElementById('rsT');return T.rows.length>6?[...T.rows].slice(0,6):T}},   // the grid: its header and first rows
+  {t:'Team statistics',x:()=>`Choose a statistic to rank the teams; ${EVPH()?'the i next to it explains it':'its definition is written just below'}.`,
+   el:()=>{const c=document.getElementById('tsT'),ps=c.parentElement.querySelector('.psel:not([hidden])');return EVPH()?(ps||c):[ps||c,document.getElementById('tsD')]}},
+  {t:'All teams side by side',x:()=>`The bars rank every team on the chosen statistic; the dashed line is the league average. ${TAPC()} a team to select it.`,
+   el:()=>{const b=[...document.querySelectorAll('#tsF g.tsb')].slice(0,6);return b.length?b:document.getElementById('tsF')}},   // the top of the ranking
+  // two teams compared: the leader and the best-placed team it has already played; first the filter, then their head-to-head record
+  {t:'Compare two teams',x:()=>`Choose a team, then a second one in “Compare with”, here ${TEAMS[S.team]} and ${TEAMS[S.vs]}. Both are then highlighted in their colours in every chart.`,
+   el:()=>document.getElementById('fVsL'),
+   prep:()=>{const [a,b]=tourPair();if(b==null)return;const u=tourSet({team:a,vs:b}),f=tourFilters();return()=>{f();u()}}},
+  {t:'Head to head',x:()=>'With two teams compared, their games against each other appear at the top of the page, with the score of each quarter and the videos.',
+   el:()=>document.getElementById('cmpCard'),
+   prep:()=>{const [a,b]=tourPair();if(b==null)return;return tourSet({team:a,vs:b})}},
+  // a player characteristic chosen for real (trained in Switzerland): the share chart appears at the top of the page
+  {t:'Share of players and points',x:()=>'Choose a player characteristic, here trained in Switzerland, and this chart shows how many of the players have it, and what part of the points they scored.',
+   el:()=>document.querySelector('#shCard .shg'),   // the two charts
+   prep:()=>{const f=document.getElementById('fCh'),was=S.ch;S.ch=f.value='y';update();return()=>{S.ch=f.value=was;update()}}},
+  {t:'How to read this',x:()=>'Under each title: one line on what the chart shows, an instruction in this colour, and “How to read this” for the details.',el:()=>[...document.querySelectorAll('.card .howto')].find(b=>b.offsetParent)},
+  // the other sections, named in the section bar
+  {t:'More to explore',x:()=>'Scoring by quarter; form, home and away, close games and the strength of schedule; each roster’s size, age, height and players trained in Switzerland; and the players’ age and height.',
+   el:()=>{const n=document.getElementById('snav'),a=['#qCard','#fmCard','#rpCard','#tmCard'].map(h=>n.querySelector(`a[href="${h}"]`)).filter(a=>a&&a.getClientRects().length);return a.length?a:n},
+   prep:()=>{const n=document.getElementById('snav'),a=n.querySelector('a[href="#qCard"]');if(a&&n.scrollWidth>n.clientWidth){const x=n.scrollLeft;n.scrollLeft=a.offsetLeft-12;return()=>{n.scrollLeft=x}}}},
+  {t:'Sort the tables',x:()=>`${TAPC()} any column title to sort; the sorted column is highlighted, and the rank shows each player’s place among all the league’s players. A name opens the player’s profile.`,el:()=>{const w=document.querySelector('#plCard .stw').getBoundingClientRect(),th=[...document.querySelectorAll('#plT thead th')].filter(c=>{const r=c.getBoundingClientRect();return r.width&&r.left>=w.left-1&&r.right<=w.right+1});return th.length?th:document.querySelector('#plT thead tr')}},   // the column titles in view
+  {t:'Find a player',x:()=>'Type a name to find a player.',el:()=>document.getElementById('plQ')},
+  // phones only: the tables show a short set of columns
+  {t:'Show all columns',on:()=>EVPH(),x:()=>'On a phone, tables show the main columns only. “Show all columns” brings back every column; swipe the table sideways to see them.',
+   el:()=>document.querySelector('#plCard .morec:not([hidden])')},
+  {t:'Where the teams play',x:()=>`${TAPC()} a dot or a town’s name to select its team.`,el:()=>document.getElementById('map')},
+  {t:'Share and dark mode',x:()=>`Share sends a link to exactly what you are looking at, filters included. The other button switches between light and dark mode.${TOUCH()?' On a phone, add the dashboard to your Home Screen to use it like an app.':''} You can replay this tour any time from “Take the tour”.`,el:()=>[document.getElementById('shB'),document.getElementById('thB')]},
+];
+let TOUR=null;
+function tourStart(){
+  try{localStorage.setItem(TOUR_KEY,'1')}catch(e){}
+  document.querySelector('.tinv')?.remove();
+  if(TOUR)return;hideTip();
+  const o=document.createElement('div');o.className='tour';o.innerHTML='<div class="tour-hole"></div><div class="tour-pop" role="dialog" aria-modal="true" aria-labelledby="tourT" tabindex="-1"><button type="button" class="tour-x" aria-label="Close the tour">×</button><p class="tour-n"></p><h3 id="tourT"></h3><p class="tour-t"></p><div class="tour-b"><button type="button" class="tour-back">Back</button><button type="button" class="tour-next">Next</button></div></div>';
+  document.body.appendChild(o);
+  const pb=document.body.style.paddingBottom;document.body.style.paddingBottom=innerHeight+'px';   // room to scroll the last sections up
+  TOUR={pb,o,i:-1,undo:null,back:document.activeElement,hole:o.querySelector('.tour-hole'),pop:o.querySelector('.tour-pop')};
+  o.querySelector('.tour-x').onclick=tourEnd;o.querySelector('.tour-next').onclick=()=>tourGo(TOUR.i+1,1);o.querySelector('.tour-back').onclick=()=>tourGo(TOUR.i-1,-1);
+  o.addEventListener('keydown',e=>{if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')tourGo(TOUR.i+1,1);else if(e.key==='ArrowLeft')tourGo(TOUR.i-1,-1);else if(e.key==='Tab'){const f=[...TOUR.pop.querySelectorAll('button:not([hidden])')],k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+  addEventListener('resize',tourPlace);addEventListener('scroll',tourPlace,{passive:true});
+  tourGo(0,1);
+}
+function tourEnd(){if(!TOUR)return;if(TOUR.undo)TOUR.undo();removeEventListener('resize',tourPlace);removeEventListener('scroll',tourPlace);TOUR.o.remove();document.body.style.paddingBottom=TOUR.pb;const b=TOUR.back;TOUR=null;if(b&&b.focus)b.focus()}
+function tourGo(i,dir){
+  if(!TOUR)return;if(i>=TSTEPS.length)return tourEnd();if(i<0)return;
+  if(TOUR.undo){TOUR.undo();TOUR.undo=null}
+  const st=TSTEPS[i];if(st.on&&!st.on())return tourGo(i+dir,dir);TOUR.undo=st.prep?st.prep()||null:null;const el=st.el();
+  const els=[].concat(el||[]).filter(Boolean);
+  if(!els.length||els.some(e=>!e.getClientRects().length)){if(TOUR.undo){TOUR.undo();TOUR.undo=null}return tourGo(i+dir,dir)}   // not shown: skip
+  TOUR.i=i;TOUR.el=els;
+  TOUR.pop.querySelector('.tour-n').textContent=`${TSTEPS.filter((x,j)=>j<=i&&(!x.on||x.on())).length} of ${TSTEPS.filter(x=>!x.on||x.on()).length}`;TOUR.pop.querySelector('#tourT').textContent=st.t;TOUR.pop.querySelector('.tour-t').textContent=st.x();
+  TOUR.pop.querySelector('.tour-back').hidden=i===0;TOUR.pop.querySelector('.tour-next').textContent=TSTEPS.slice(i+1).every(x=>x.on&&!x.on())?'Finish':'Next';
+  // jump to the stop (a smooth scroll over a long page can end after the card is placed), then fade the card in
+  els[0].scrollIntoView({block:Math.max(...els.map(e=>e.getBoundingClientRect().bottom))-Math.min(...els.map(e=>e.getBoundingClientRect().top))>innerHeight*.35?'start':'center',behavior:'auto'});   // tall parts at the top, so the card fits below
+  if(getComputedStyle(els[0].closest('.evz')||els[0]).position!=='fixed'){const fb=document.getElementById('fbar'),off=fb&&!fb.contains(els[0])?Math.max(0,fb.getBoundingClientRect().bottom):0,t=Math.min(...els.map(e=>e.getBoundingClientRect().top));if(t<off+14)scrollBy(0,t-off-14)}
+  TOUR.pop.classList.remove('in');tourPlace();requestAnimationFrame(()=>{tourPlace();TOUR&&TOUR.pop.classList.add('in')});
+  TOUR.pop.querySelector('.tour-next').focus({preventScroll:true});
+}
+function tourPlace(){
+  if(!TOUR||!TOUR.el)return;
+  const rs=TOUR.el.map(e=>e.getBoundingClientRect()),r={left:Math.min(...rs.map(q=>q.left)),top:Math.min(...rs.map(q=>q.top)),right:Math.max(...rs.map(q=>q.right)),bottom:Math.max(...rs.map(q=>q.bottom))};r.width=r.right-r.left;r.height=r.bottom-r.top;const pad=6,W=innerWidth,H=innerHeight,h=TOUR.hole,p=TOUR.pop;
+  Object.assign(h.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+2*pad+'px',height:r.height+2*pad+'px'});
+  const pw=Math.min(340,W-24);p.style.width=pw+'px';const ph=p.offsetHeight;
+  // below the highlighted part if it fits, else above, else over the bottom of the screen
+  // wide screens: beside a tall highlighted part when there is room; otherwise below it if it fits, else above, else over the bottom of the screen
+  if(W>=900&&r.height>H*.35&&(W-r.right-pad-16>=pw+12||r.left-pad-16>=pw+12)){const right=W-r.right-pad-16>=pw+12;p.style.left=(right?r.right+pad+16:r.left-pad-16-pw)+'px';p.style.top=Math.max(12,Math.min(H-ph-12,r.top))+'px';return}
+  let top=r.bottom+pad+10;if(top+ph>H-12)top=r.top-pad-10-ph>12?r.top-pad-10-ph:H-ph-12;
+  const left=Math.max(12,Math.min(W-pw-12,r.left+r.width/2-pw/2));
+  p.style.top=Math.max(12,top)+'px';p.style.left=left+'px';
+}
+// first visit without a shared link: a small invitation, shown once
+function tourInvite(){
+  let seen=false;try{seen=!!localStorage.getItem(TOUR_KEY)}catch(e){}
+  if(seen||location.search)return;
+  const d=document.createElement('div');d.className='tinv';d.setAttribute('role','status');
+  d.innerHTML='<span>New here? Take a 1‑minute tour.</span><button type="button" class="tinv-go">Start the tour</button><button type="button" class="tinv-x" aria-label="No thanks">×</button>';
+  document.body.appendChild(d);
+  d.querySelector('.tinv-go').onclick=tourStart;
+  d.querySelector('.tinv-x').onclick=()=>{try{localStorage.setItem(TOUR_KEY,'1')}catch(e){}d.remove()};
+}
 function howtoInit(){document.querySelectorAll('.card p.sub').forEach(p=>{if(p._g||p.classList.contains('lead'))return;
   const lead=document.createElement('p');lead.className=p.className+' lead clamp';
   const hint=document.createElement('p');hint.className='hint';hint.innerHTML=ICO_HAND+'<span></span>';
@@ -531,7 +650,7 @@ function pillSync(){const on=matchMedia('(max-width:599px)').matches;
     const v=String(Math.max(0,bs.findIndex(b=>b.getAttribute('aria-pressed')==='true')));if(sel.value!==v)sel.value=v;
     const lab=`${t.id==='plzTabs'?'View':'Statistic'} · ${bs.length} to choose from`,L=w.querySelector('.pselL');if(L.textContent!==lab)L.textContent=lab;
     if(w.hidden===on)w.hidden=!on;t.classList.toggle('pdd',on)})}
-document.addEventListener('click',e=>{if(!e.target.closest('.rpop,.rinf'))document.querySelectorAll('.rpop:not([hidden])').forEach(x=>x.hidden=true);if(e.target.closest('.pinfo,.pib'))return;document.querySelectorAll('.pinfo:not([hidden])').forEach(x=>{x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')})});
+document.addEventListener('click',e=>{if(!e.target.closest('.rpop,.rinf,.tour'))document.querySelectorAll('.rpop:not([hidden])').forEach(x=>x.hidden=true);if(e.target.closest('.pinfo,.pib'))return;document.querySelectorAll('.pinfo:not([hidden])').forEach(x=>{x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')})});
 {let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;pillSync()})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']});
  addEventListener('resize',()=>requestAnimationFrame(pillSync))}
 function howtoSync(){document.querySelectorAll('.howto').forEach(b=>{const g=b._g;if(!g)return;const o=g.lead.classList.contains('open');
@@ -1149,6 +1268,7 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0});sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
   fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();
+  document.getElementById('tourB').onclick=tourStart;tourInvite();
   let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats();form()}if(D.length){byTeam();players()}map();shares();howtoSync()}});
 });
 }
