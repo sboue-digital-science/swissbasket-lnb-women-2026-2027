@@ -279,6 +279,11 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 @media (max-width:600px){.stw{max-height:calc(100vh - 110px);scroll-margin-top:80px}.st td:first-child,.st th:first-child{white-space:normal;min-width:84px;max-width:128px;line-height:1.25}.st td.tm,.st th.tm{min-width:0}}
 .st td.tm,.st th.tm{text-align:left;color:var(--ink2);white-space:nowrap;line-height:1.25}
 .st td:first-child{font-weight:600}
+/* team colour mark at the left of each row (tables of teams and players): every team's colour when no team is selected;
+   only the selected and compared teams' otherwise. The first cell is sticky (or relative), so the mark sits at its left edge */
+tr.tcl>td:first-child,#qTab tr.tcl>td:first-child,#fmT tr.tcl>td:first-child,#rpT tr.tcl>td:first-child,#plT tr.tcl>td:first-child,#stT tr.tcl>td:first-child{padding-left:9px}
+#fmT.short tr.tcl>td:first-child{padding-left:7px}#fmT.short .lg{margin-right:3px}   /* phones: the short form table keeps fitting the screen */
+tr.tcl>td:first-child::before{content:'';position:absolute;left:1px;top:50%;width:4px;height:1.15em;margin-top:-.575em;border-radius:2px;background:var(--tc)}
 .st tbody tr:hover td{background:var(--plane)}
 .st td small{color:var(--ink2);font-weight:400}
 .st .sn{display:none}@media (max-width:600px){.st .fn{display:none}.st .sn{display:inline}}
@@ -323,7 +328,7 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 .tabs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #tsT .tg{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin:4px 0 -2px}#tsT .tg:first-child{margin-top:0}
 .qt td,.fmt td{text-align:center}.qt td:first-child,.fmt td:first-child{text-align:left;white-space:nowrap}.qt th,.fmt th{text-align:center}.qt th:first-child,.fmt th:first-child{text-align:left}
-.qt td.hc{font-weight:600;border-radius:4px}.qt tr.sel td:first-child,.fmt tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--hi)}.qt tr.sel td,.fmt tr.sel td{font-weight:700}
+.qt td.hc{font-weight:600;border-radius:4px}.qt tr.sel td,.fmt tr.sel td{font-weight:700}
 .fmt .wl{display:inline-flex;gap:2px}.fmt .wl i{display:inline-block;width:15px;height:15px;border-radius:3px;font-style:normal;font-size:10px;line-height:15px;color:#fff;font-weight:700}.fmt .wl .w{background:#2B6CB0}.fmt .wl .l{background:#C0392B}
 .fmt th{cursor:pointer}.fmt th[aria-sort]{color:var(--ink)}.fmt td small{color:var(--ink2)}
 .tcd{display:none}@media(max-width:600px){.qt .tfn,.fmt .tfn{display:none}.qt .tcd,.fmt .tcd{display:inline}.qt td:first-child,.fmt td:first-child{min-width:0}}
@@ -331,11 +336,11 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 .shg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:660px;margin:0 auto}.shg .fig{min-height:0}.shg .fig>svg{position:static;width:100%}
 #qTab{min-width:0;width:auto}#qTab td:first-child{padding-right:16px}#qTab td.hc{min-width:58px}@media(max-width:600px){#qTab td.hc{min-width:0}#qTab td:first-child{padding-right:6px}}   /* quarter table: only as wide as its content, values close to the team names */
 /* comparison team: its own colour (--vs) wherever the selected team uses --hi */
-.qt tr.vsel td:first-child,.fmt tr.vsel td:first-child{box-shadow:inset 3px 0 0 var(--vs)}.qt tr.vsel td,.fmt tr.vsel td{font-weight:700}
+.qt tr.vsel td,.fmt tr.vsel td{font-weight:700}
 /* selected and comparison teams: a light wash of the team's colour behind the whole row, as well as bold */
 /* the tint is laid over the page colour so it stays opaque: the Team column is sticky, and nothing may show through it when the table scrolls sideways */
 .fmt tr.sel td{background:linear-gradient(color-mix(in srgb,var(--hi) 16%,transparent),color-mix(in srgb,var(--hi) 16%,transparent)) var(--bg)}.fmt tr.vsel td{background:linear-gradient(color-mix(in srgb,var(--vs) 16%,transparent),color-mix(in srgb,var(--vs) 16%,transparent)) var(--bg)}
-#plT tr.hir td.c-n{box-shadow:inset 3px 0 0 var(--hi),1px 0 0 var(--line)}#plT tr.vsr td.c-n{box-shadow:inset 3px 0 0 var(--vs),1px 0 0 var(--line)}
+#plT td.c-rk{position:relative}
 html.teamsel #fVsF.act{border-color:color-mix(in srgb,var(--vs) 65%,#fff);background:color-mix(in srgb,var(--vs) 28%,#1f2025);box-shadow:0 0 0 .5px #fff}
 .h2h .qs{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.h2h .qs b{color:var(--ink);font-weight:600}
 .cmpk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:0 0 8px}.cmpk i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.cmpk .lg{width:16px;height:16px;margin-right:4px}
@@ -891,7 +896,7 @@ function players(){
   const PLK=['rk','n','t','gp','ppg','p3g',PL.k],PC=EVPH()&&!MORE.pl?PLC.filter(([k])=>PLK.includes(k)):PLC;T.classList.toggle('short',PC!==PLC);
   const SHL={rk:'Rank',t:'',gp:'GP',ppg:'Pts<br>/game',p3g:'3-pt<br>/game'};   // shorter headers in the short set
   T.innerHTML=`<thead><tr>${PC.map(([k,l])=>(l=PC!==PLC&&k in SHL?SHL[k]:l,`<th scope="col" data-k="${k}"${PL.k===k?` class="srt" aria-sort="${PL.dir<0?'descending':'ascending'}"`:''}${k==='rk'?' title="Rank among all the league’s players for the column the table is sorted by"':''}>${l}</th>`)).join('')}</tr></thead><tbody>`+
-    (ps.length?ps.map(p=>`<tr${cmpOn()?(p.t===S.vs?' class="vsr"':' class="hir"'):''}>${PC.map(([k])=>`<td class="c-${k}${k===PL.k?' srt':''}">${cell(p,k)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${PC.length}" class="empty">No players match.</td></tr>`)+'</tbody>';
+    (ps.length?ps.map(p=>`<tr class="${cmpOn()?(p.t===S.vs?'vsr':'hir'):''}${tcc(p.t)?' tcl':''}"${tcs(p.t)}>${PC.map(([k])=>`<td class="c-${k}${k===PL.k?' srt':''}">${cell(p,k)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${PC.length}" class="empty">No players match.</td></tr>`)+'</tbody>';
   T.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='rk')return;PL.dir=PL.k===k?-PL.dir:(NUMK.has(k)?-1:1);PL.k=k;players()});
   const sl=PLC.find(c=>c[0]===PL.k)[1].replace('<br>',' ');
   const nv=cmpOn()?ps.filter(p=>p.t===S.vs).length:0;
@@ -916,7 +921,10 @@ const TSTAT={ppg:['Points','Points scored per game.'],opp:['Points conceded','Po
 // tab order, with group headings
 const TORD=['ppg','opp','dif','wp','p3','qw','q4','leadp','comeb','clp','l5','sos','sosr','p3s','tops'];
 // team metrics from the results (GAMES / FIX with quarter scores) and the players (D): situations, home/away, form, schedule
-const rowc=i=>i===S.team?'sel':cmpOn()&&i===S.vs?'vsel':'';   // table rows: selected team, comparison team
+// team colour mark at the left of table rows: each team's club colour with no team selected; only the selected and compared teams otherwise
+const tcc=i=>i==null||i<0?'':S.team<0?TCOL(TCODE[i]):i===S.team?'var(--hi)':cmpOn()&&i===S.vs?'var(--vs)':'';
+const tcs=i=>{const c=tcc(i);return c?` style="--tc:${c}"`:''};
+const rowc=i=>(i===S.team?'sel':cmpOn()&&i===S.vs?'vsel':'')+(tcc(i)?' tcl':'');   // table rows: selected team, comparison team
 const isClose=g=>Math.abs(g.hs-g.as)<=5;
 function teamMetrics(){
   const F=teamFiguresBase(),wp=new Map(F.map(t=>[t.i,t.wp]));
@@ -990,7 +998,7 @@ function quarters(){
   const col=v=>{let z=QV==='dif'?v/mx:(v-mean)/mx;if(QV==='pa')z=-z;z=Math.max(-1,Math.min(1,z));const a=Math.round(Math.abs(z)*55);return z>=0?`color-mix(in srgb,light-dark(#2B6CB0,#5B9BE6) ${a}%,transparent)`:`color-mix(in srgb,light-dark(#D0453B,#E5675D) ${a}%,transparent)`};
   const fmt=v=>QV==='dif'?(v>0?'+':'')+f1(v).replace('-','−'):f1(v);
   document.getElementById('qTab').innerHTML=`<thead><tr><th>Team</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Game</th></tr></thead><tbody>`+
-    T.map(t=>`<tr class="${rowc(t.i)}"><td><span class="nwr">${LOGO(t.i)}<span class="tfn">${esc(TEAMS[t.i])}</span><span class="tcd">${esc(TCODE[t.i])}</span></span></td>${[0,1,2,3].map(k=>`<td class="hc" style="background:${col(val(t,k))}" title="Q${k+1}: ${f1(t.qs[k].pf)} scored, ${f1(t.qs[k].pa)} conceded">${fmt(val(t,k))}</td>`).join('')}<td><b>${fmt(tot(t))}</b></td></tr>`).join('')+
+    T.map(t=>`<tr class="${rowc(t.i)}"${tcs(t.i)}><td><span class="nwr">${LOGO(t.i)}<span class="tfn">${esc(TEAMS[t.i])}</span><span class="tcd">${esc(TCODE[t.i])}</span></span></td>${[0,1,2,3].map(k=>`<td class="hc" style="background:${col(val(t,k))}" title="Q${k+1}: ${f1(t.qs[k].pf)} scored, ${f1(t.qs[k].pa)} conceded">${fmt(val(t,k))}</td>`).join('')}<td><b>${fmt(tot(t))}</b></td></tr>`).join('')+
     `<tr><td><small>League average</small></td>${lg.map(v=>`<td><small>${fmt(v)}</small></td>`).join('')}<td><small>${fmt(d3.sum(lg))}</small></td></tr></tbody>`;
   document.querySelectorAll('#qTab tbody tr').forEach((tr,j)=>{if(T[j]){tr.style.cursor='pointer';tr.onclick=()=>pickTeam(T[j].i)}});
   document.getElementById('qS').textContent=`Average ${V[QV].toLowerCase()} per game in each quarter, from the quarter scores of the ${d3.sum(T,t=>t.gp)/2|0} games played. `+(QV==='dif'?'Blue: the team wins that quarter on average; red: it loses it. ':QV==='pf'?'Bluer: more points than the league average; redder: fewer. ':'Bluer: fewer points conceded than the league average; redder: more. ')+(()=>{const ot=FIX.filter(f=>f.q&&f.hs!=null&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as)).length;return ot?`${ot} game${ot>1?'s':''} went to overtime; overtime points are not included. `:''})()+(EVPH()?'Tap a cell for points scored and conceded, or a team to select it.':'Hover a cell for points scored and conceded; click a team to select it.');
@@ -1013,7 +1021,7 @@ function form(){
   // phones: team, record, last 5, streak, home and away (and the sorted column), unless all columns are asked for
   const FMK=['n','wp','last','streak','hw','aw',FM.k],FC=EVPH()&&!MORE.fm?FMC.filter(([k])=>FMK.includes(k)):FMC;Tb.classList.toggle('short',FC!==FMC);
   Tb.innerHTML=`<thead><tr>${FC.map(([k,l])=>`<th data-k="${k}"${FM.k===k?` aria-sort="${FM.dir<0?'descending':'ascending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>`+
-    T.map(t=>`<tr class="${rowc(t.i)}">${FC.map(([k])=>`<td>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+    T.map(t=>`<tr class="${rowc(t.i)}"${tcs(t.i)}>${FC.map(([k])=>`<td>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
   Tb.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;FM.dir=FM.k===k?-FM.dir:(k==='n'?1:-1);FM.k=k;form()});
   Tb.querySelectorAll('tbody tr').forEach((tr,j)=>{tr.style.cursor='pointer';tr.onclick=e=>{if(!e.target.closest('th'))pickTeam(T[j].i)}});
   document.getElementById('fmS').textContent='Record and last five results (oldest to newest), current streak, and point difference per game over the last five; home and away records with points scored–conceded per game; close games: decided by 5 points or less; '+
@@ -1038,7 +1046,7 @@ function roster(){
   const c=(t,k)=>k==='n'?`<span class="nwr">${LOGO(t.i)}<span class="tfn">${esc(TEAMS[t.i])}</span><span class="tcd">${esc(TCODE[t.i])}</span></span>`:k==='age'?f1(t.age):k==='h'?f1(t.h):['G','F','C'].includes(k)?`${t[k].n} <small>· ${t[k].h?Math.round(t[k].h):'–'}</small>`:k==='ch'||k==='u20'?`${t[k]} <small>(${Math.round(t[k]/t.np*100)}%)</small>`:t[k];
   const Tb=document.getElementById('rpT');
   Tb.innerHTML=`<thead><tr>${RPC.map(([k,l])=>`<th data-k="${k}"${RP.k===k?` aria-sort="${RP.dir<0?'descending':'ascending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>`+
-    T.map(t=>`<tr class="${rowc(t.i)}">${RPC.map(([k])=>`<td>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+    T.map(t=>`<tr class="${rowc(t.i)}"${tcs(t.i)}>${RPC.map(([k])=>`<td>${c(t,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
   Tb.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;RP.dir=RP.k===k?-RP.dir:(k==='n'?1:-1);RP.k=k;roster()});
   Tb.querySelectorAll('tbody tr').forEach((tr,j)=>{tr.style.cursor='pointer';tr.onclick=()=>pickTeam(T[j].i)});
   document.getElementById('rpS').textContent=`For each team, its ${who()}: number, average age and height, and by position the number of players and their average height (a player listed in two groups counts in both: guards 1–2, forwards 3–4, centers 5). Trained in Switzerland and under 20: number and share of the roster. Also in: players who also played this season in the SB League, NL1, youth competitions (U16–U20, CSJC, youth elite) or other leagues (regional leagues and cups), from their profiles (the Swiss Cup is not counted). Click a column title to sort, a team to select it.`;
