@@ -782,7 +782,7 @@ function byTeam(){
 }
 const POSL={PG:'Point guard',SG:'Shooting guard',SF:'Small forward',PF:'Power forward',C:'Center'};
 // columns: key, title, numeric (sortable with a rank), higher first by default
-const PLC=[['rk','Rank'],['nr','#'],['n','Player'],['t','Team'],['age','Age',1],['h','Height<br>(cm)',1],['pos','Positions'],['c','Citizenships'],['ch','Trained<br>in CH'],
+const PLC=[['rk','Rank'],['n','Player'],['t','Team'],['nr','#'],['age','Age',1],['h','Height<br>(cm)',1],['pos','Positions'],['c','Citizenships'],['ch','Trained<br>in CH'],
   ['gp','NLB<br>games',1],['pts','Points',1],['ppg','Points<br>per game',1],['shr','Share of<br>team points',1],['p3','3-pt<br>made',1],['p3g','3-pt made<br>per game',1],['p3s','3-pt share<br>of her points',1],['ns','NLB<br>seasons',1],['orig','Previous team'],['other','Other competitions this season']];
 const NUMK=new Set(PLC.filter(c=>c[2]).map(c=>c[0]));
 const TPTS=new Map();
