@@ -373,6 +373,56 @@ header .tourb{color:#d9a95b}
 :root[data-theme=dark] .tour-pop{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tour-pop{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5)}}
 .iinv{width:min(440px,calc(100vw - 24px));align-items:flex-start;line-height:1.45}.iinv .tinv-x{margin-top:-4px}
+
+/* next games (as on SBLW): the next game day, or a chosen team's next four games */
+.nxgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px}
+.nxm{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.nxm.on{border-color:var(--hi);box-shadow:inset 3px 0 0 var(--hi)}
+.nxw{font-size:13px;color:var(--ink2);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nxw .rgls{display:inline-flex;gap:8px;margin:0}
+.nxv{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}.nxvs{align-self:center;color:var(--ink);font-size:14.5px;font-weight:700}
+.nxs{min-width:0}.nxs:last-child{text-align:right}.nxs:last-child .nxl{justify-content:flex-end}.nxs:last-child .nxt{justify-content:flex-end}
+.nxt{display:flex;align-items:center;gap:6px;width:100%;font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:inherit}.nxt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nxt .lg{width:22px;height:22px;flex:none;margin:0}.nxt .nxr{flex:none;font-variant-numeric:tabular-nums}
+.nxl{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nxf{display:inline-flex;gap:3px}.nxf i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-style:normal;font-size:10.5px;font-weight:700}
+.nxf i.w{background:var(--ink);color:var(--bg)}.nxf i.l{border:1px solid var(--ink2);color:var(--ink2)}
+.nxp{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.nxh{font-size:12.5px;color:var(--ink2);margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.nxg{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;font-variant-numeric:tabular-nums}.nxg:hover{text-decoration-style:solid}
+.nxt:focus-visible,.nxg:focus-visible,.gsb:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+@media(max-width:600px){.nxv{grid-template-columns:1fr;gap:8px}.nxvs{display:none}.nxs:last-child{text-align:left;padding-top:8px;border-top:1px dashed var(--line)}
+  .nxs:last-child .nxt,.nxs:last-child .nxl{justify-content:flex-start}}
+/* game-day pill (ochre, as on SBLW) */
+.cupb{display:inline-block;text-align:center;box-sizing:border-box;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;line-height:1.4;vertical-align:1px;background:var(--hint);color:light-dark(#fff,#111214)}
+/* head-to-head record: each game as a rounded card; played games in the winner's light tint (--rb) */
+.h2h{border-collapse:separate!important;border-spacing:0 6px}
+.h2h tr>td{background:var(--rb,var(--bg));border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.h2h tr>td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;padding-left:12px!important}.h2h tr>td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0;padding-right:12px}.h2h td.empty{border-radius:10px}
+.h2h .h2c{display:none}.h2h .h2g{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;font-variant-numeric:tabular-nums}.h2h .h2g:hover{text-decoration-style:solid}.h2h .h2g:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+@media(max-width:700px){.h2h .h2c{display:block;margin-top:2px}.h2h{width:100%;font-size:13px}.h2h td:first-child{padding-left:8px!important;white-space:normal}.h2h td:last-child{padding-right:8px}.h2h .lg{margin:0 3px}.h2h .qs{display:none}}
+/* a score that opens the game details (results grid and list) */
+.gsb{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.gsb:hover{text-decoration-style:solid}
+/* game details popup (score by quarter, links): as on SBLW */
+.evz{position:fixed;inset:0;z-index:60;background:var(--bg);padding:20px 24px;overflow:auto}
+.evzh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px}.evzh h2{margin:0 0 4px}
+#gmzT{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:22px;line-height:1.2}
+.gmt{display:inline-flex;align-items:center;gap:6px}.gmt .lg{width:26px;height:26px;margin:0}.gms{font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.gmsub{font-style:normal!important;color:var(--ink2);margin-top:6px}.gmlk{display:inline-flex;vertical-align:middle;margin-left:6px}.gmlk .rgls{display:inline-flex;gap:10px;margin:0}
+#gmzX{font:inherit;font-size:14px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;flex:none}#gmzX:hover{opacity:.85}#gmzX:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+.gmhd{font-size:15px;margin:18px 0 8px}
+.gmq{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}.gmq th,.gmq td{padding:6px 10px;text-align:center;border-bottom:1px solid var(--line)}.gmq tbody th{text-align:left;white-space:nowrap}.gmq .lg{width:18px;height:18px;vertical-align:-4px;margin:0 5px}
+.gmq td.gw{font-weight:700}.gmq td.gw2{font-weight:700;border-left:1px solid var(--line)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){#gmzT{font-size:18px}.gmq th,.gmq td{padding:5px 6px}}
+@media(min-width:900px) and (hover:hover){#gmz{inset:5vh auto;left:50%;transform:translateX(-50%);width:min(90vw,760px);height:fit-content;max-height:90vh;border-radius:14px;box-shadow:0 0 0 100vmax rgba(10,11,14,.55),0 20px 60px rgba(0,0,0,.35);padding:22px 28px;z-index:82}
+  :root[data-theme=dark] #gmz{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 0 100vmax rgba(255,255,255,.3)}}
+@media(min-width:900px) and (hover:hover) and (prefers-color-scheme:dark){:root:not([data-theme=light]) #gmz{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 0 100vmax rgba(255,255,255,.3)}}
+/* what's new: a closable note under the title (as on SBLW) */
+.news{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:8px 10px 8px 12px;border-radius:10px;background:rgba(46,166,255,.14);border:1px solid rgba(46,166,255,.45);color:var(--bandink);font-size:14px;max-width:820px}@media (min-width:900px){.news{width:fit-content;max-width:var(--tw,100%)}}
+.news b{color:#7cc8ff;flex:none}.news span{flex:1}.news button{flex:none;font:inherit;font-size:16px;line-height:1;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--bandink);cursor:pointer}.news button:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+/* filters in two groups: Teams (team, comparison) and Players (characteristics, minimum games) */
+.fgh{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bandink);align-self:end;line-height:44px;white-space:nowrap}
+@media(min-width:701px){.filters.lnbf{grid-template-columns:auto repeat(6,minmax(0,1fr)) auto!important;column-gap:10px}.fgh{grid-column:1;padding-right:6px}
+  #fghT~label:has(#fTeam),#fVsL{grid-column:span 2}}
+@media (min-width:701px) and (max-width:1100px),(min-width:701px) and (max-height:520px){.fgh{line-height:34px;font-size:11px}}
+@media(max-width:700px){.fgh{grid-column:1/-1;line-height:1.2;padding-top:4px}#fghP{padding-top:10px;border-top:1px solid rgba(255,255,255,.12);margin-top:4px}}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
@@ -384,24 +434,32 @@ header .tourb{color:#d9a95b}
     <a role="menuitem" data-s="email">Email</a><a role="menuitem" data-s="wa" target="_blank" rel="noopener">WhatsApp</a><a role="menuitem" data-s="fb" target="_blank" rel="noopener">Facebook</a><a role="menuitem" data-s="li" target="_blank" rel="noopener">LinkedIn</a><button role="menuitem" data-s="copy">Copy link</button>
   </div>
   <button class="shb thb" id="thB" type="button"></button></div></div>
+  <p class="news" id="news" hidden><b>New</b><span>Next games at the top · Click any score for the game details · Head-to-head record as cards · Filters in two groups.</span><button type="button" aria-label="Close this note">×</button></p>
   <p id="lede"><span id="upd">Last updated</span> · <span class="hint-in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.28.28L8 13"/></svg>Pick a team or player characteristics to browse the data.</span> · <button type="button" class="tourb" id="tourB">Take the tour</button><span id="instS" hidden> · </span><button type="button" class="tourb" id="instB" hidden>Install as an app</button></p>
 </div></header>
 <div class="fbar" id="fbar"><button id="fTog" class="ftog" type="button" aria-expanded="false" aria-controls="fgrid"><span id="fTogL">Filters</span><span class="chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button><div class="wrap filters lnbf" id="fgrid">
+    <span class="fgh" id="fghT">Teams</span>
     <label>Team<select id="fTeam"><option value="-1">All teams</option></select></label>
     <label id="fVsL" hidden>Compare with<select id="fVsF"></select></label>
+    <span class="fgh" id="fghP">Players</span>
     <label>Citizenship<select id="fCit"><option value="">All citizenships</option></select></label>
     <label>Position<select id="fPos"><option value="A">All positions</option><option value="G">Guards (1–2)</option><option value="F">Forwards (3–4)</option><option value="C">Centers (5)</option></select></label>
     <label>Trained in Switzerland<select id="fCh"><option value="">All players</option><option value="y">Trained in Switzerland</option><option value="n">Not trained in Switzerland</option></select></label>
     <label>Age range<select id="fAge"><option value="0">All ages</option><option value="1">Under 20</option><option value="20">20–24</option><option value="25">25–29</option><option value="30">30–34</option><option value="35">35 and over</option></select></label>
     <label class="gpl"><span>Minimum NLB games: <b id="fGpV">0</b></span><input type="range" id="fGp" min="0" max="10" step="1" value="0" aria-label="Minimum number of NLB games played"></label>
     <button id="fClr" class="clr" type="button">Clear filters</button>
-</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#shCard">Shares</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a><a href="#mapCard">Map</a></nav></div>
+</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#nxCard">Next games</a><a href="#shCard">Shares</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a><a href="#mapCard">Map</a></nav></div>
 
 <main class="band"><div class="wrap" style="display:grid;gap:20px">
   <div class="card" id="cmpCard" hidden>
     <h2>Head-to-head record</h2>
     <p class="sub" id="h2S"></p>
     <div class="scroll"><table id="h2h" class="h2h"></table></div>
+  </div>
+  <div class="card" id="nxCard" hidden>
+    <h2 id="nxH">Next games</h2>
+    <p class="sub" id="nxS"></p>
+    <div class="nxgs" id="nxG"></div>
   </div>
   <div class="card" id="shCard" hidden>
     <h2 id="shT">Share of players and points</h2>
@@ -535,11 +593,13 @@ const tourFilters=()=>{const fb=document.getElementById('fbar'),ft=document.getE
 
 const TAPC=()=>TOUCH()?'Tap':'Click',tapc=()=>TOUCH()?'tap':'click';
 const TSTEPS=[
-  {t:'Pick a team or player characteristic',x:()=>`Start here: choose a team${TOUCH()?'':' in the filters'} to follow it through every chart, or compare it with a second team. The other filters narrow down the players (citizenship, position, trained in Switzerland, age, minimum games…).`,
+  {t:'Pick a team or player characteristic',x:()=>`Start here. The filters come in two groups: Teams, to follow a team through every chart or compare it with a second one, and Players, to narrow down the players (citizenship, position, trained in Switzerland, age, minimum games…).`,
    el:()=>document.getElementById('fgrid'),prep:tourFilters},
   {t:'Jump to a section',x:()=>`The bar under the filters takes you straight to any part of the page: standings, results, team statistics, players, map…${EVPH()?' Swipe it sideways to see all the sections.':''}`,el:()=>document.getElementById('snav')},
+  {t:'Next games',x:()=>`The coming games: each team’s rank, record, last five results and top scorer, and their meetings so far (${tapc()} a score for the game details). Choose a team to see its next four games.`,
+   el:()=>document.querySelector('#nxCard .nxm')||document.getElementById('nxCard')},
   {t:'The standings race',x:()=>'Press Play to watch the standings change game day by game day, or drag the slider to any date.',el:()=>document.querySelector('#raceCard .rctl')},
-  {t:'Results and calendar',x:()=>{const L=!document.getElementById('rsL').hidden;return L?`Every game, with the winner’s score in its colour. The icons open the box score (FIBA LiveStats) and the game video, when there is one. Switch between Played and To play (with the start times), and use “Show earlier game days” to go further back.`:`Every game: home team down the side, away team across the top, the winner’s score in its colour. ${TAPC()} a team to select it.`},
+  {t:'Results and calendar',x:()=>{const L=!document.getElementById('rsL').hidden;return L?`Every game, with the winner’s score in its colour. The icons open the box score (FIBA LiveStats) and the game video, when there is one. ${TAPC()} a score for the game details (score by quarter). Switch between Played and To play (with the start times), and use “Show earlier game days” to go further back.`:`Every game: home team down the side, away team across the top, the winner’s score in its colour. ${TAPC()} a score for the game details (score by quarter), a team to select it.`},
    el:()=>{const L=document.getElementById('rsL');if(!L.hidden)return L.querySelector('.rgls a')?.closest('.rsr')||L;const T=document.getElementById('rsT');return T.rows.length>6?[...T.rows].slice(0,6):T}},   // the grid: its header and first rows
   {t:'Team statistics',x:()=>`Choose a statistic to rank the teams; ${EVPH()?'the i next to it explains it':'its definition is written just below'}.`,
    el:()=>{const c=document.getElementById('tsT'),ps=c.parentElement.querySelector('.psel:not([hidden])');return EVPH()?(ps||c):[ps||c,document.getElementById('tsD')]}},
@@ -549,7 +609,7 @@ const TSTEPS=[
   {t:'Compare two teams',x:()=>`Choose a team, then a second one in “Compare with”, here ${TEAMS[S.team]} and ${TEAMS[S.vs]}. Both are then highlighted in their colours in every chart.`,
    el:()=>document.getElementById('fVsL'),
    prep:()=>{const [a,b]=tourPair();if(b==null)return;const u=tourSet({team:a,vs:b}),f=tourFilters();return()=>{f();u()}}},
-  {t:'Head to head',x:()=>'With two teams compared, their games against each other appear at the top of the page, with the score of each quarter and the videos.',
+  {t:'Head to head',x:()=>`With two teams compared, their games against each other appear at the top of the page, each as a card with its game day${EVPH()?'':', the score of each quarter'} and the video; ${tapc()} a score for the game details${EVPH()?' (score by quarter)':''}.`,
    el:()=>document.getElementById('cmpCard'),
    prep:()=>{const [a,b]=tourPair();if(b==null)return;return tourSet({team:a,vs:b})}},
   // a player characteristic chosen for real (trained in Switzerland): the share chart appears at the top of the page
@@ -802,9 +862,10 @@ function results(){
         if(f.hs==null)return[`up${dim(h,a)}`,'',`${f.date?ddm(pdate(f.date)):'Date tbc'}${lk(f)}`,k];   // links too, as soon as basketplan lists them
         // selected team's games: its colour when it won, charcoal when it lost; no team selected: the winner's club colour
         const mine=sel>=0&&(h===sel||a===sel),won=mine&&((h===sel)===(f.hs>f.as)),wi=f.hs>f.as?h:a,wc=TSEL[TCODE[wi]];
-        if(sel<0&&wc)return['wc',`background:${wc};color:${INK[wi]}`,`${f.hs}–${f.as}${lk(f)}`,k];
+        const sb=`<button type="button" class="gsb" data-g="${k}" aria-label="Game details: ${esc(TEAMS[h])} ${f.hs}–${f.as} ${esc(TEAMS[a])}">${f.hs}–${f.as}</button>`;   // the score opens the game details
+        if(sel<0&&wc)return['wc',`background:${wc};color:${INK[wi]}`,`${sb}${lk(f)}`,k];
         const vm=!mine&&inv(h,a,vs),vwon=vm&&((h===vs)===(f.hs>f.as));   // compared team's games (head-to-head stays with the selected team)
-        return[`${mine?(won?'tw':'tl'):vm?(vwon?'vw':'tl'):f.hs>f.as?'hw':'aw'}${dim(h,a)}`,'',`${f.hs}–${f.as}${lk(f)}`,k]};
+        return[`${mine?(won?'tw':'tl'):vm?(vwon?'vw':'tl'):f.hs>f.as?'hw':'aw'}${dim(h,a)}`,'',`${sb}${lk(f)}`,k]};
       if(gl.length===1){const [c,st,tx,k]=one(gl[0]);return`<td class="${c}" style="${st}" data-k="${k}">${tx}</td>`}
       // two games at the same home: one block per game, oldest first
       return`<td class="mg">${gl.map(f=>{const [c,st,tx,k]=one(f);return`<div class="${c}" style="${st}" data-k="${k}">${tx}</div>`}).join('')}</td>`}).join('')}</tr>`).join('')+'</tbody>';
@@ -813,6 +874,7 @@ function results(){
   if(!(narrow||matchMedia('(hover: none)').matches))T.querySelectorAll('[data-k]:not(.dim)').forEach(td=>{const f=FIX[+td.dataset.k];onHover(td,e=>showTip(e,f.hs==null?
     `<b>${esc(TEAMS[f.h])}</b> v <b>${esc(TEAMS[f.a])}</b><br>${f.date?'Scheduled '+fdate(pdate(f.date)):'Date to be set'} · ${esc(f.day)}`:
     `<b>${esc(TEAMS[f.h])} ${f.hs}–${f.as} ${esc(TEAMS[f.a])}</b><br>${fdate(pdate(f.date))} · ${esc(f.day)}<br>${esc(TEAMS[f.hs>f.as?f.h:f.a])} won ${f.hs>f.as?'at home':'away'}`),'rs'+td.dataset.k)});
+  T.querySelectorAll('.gsb').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.g));
   T.querySelectorAll('tbody th').forEach((th,h)=>{th.style.cursor='pointer';th.onclick=()=>pickTeam(ix[h])});
   T.querySelectorAll('thead th[title]').forEach((th,a)=>{th.style.cursor='pointer';th.onclick=()=>pickTeam(ix[a])});
   // text on the team colour: white or near-black, whichever reads better
@@ -846,7 +908,7 @@ function resList(FP,sel,vs=-1){
   const team=(t,side,w)=>`<button type="button" class="rtm ${side}${w?' w':''}" data-t="${t}" title="${esc(TEAMS[t])}">${side==='a'?esc(TCODE[t])+LOGO(t):LOGO(t)+esc(TCODE[t])}</button>`;
   const row=f=>{if(f.hs==null)return`<div class="rsr${mk(f)}">${team(f.h,'h')}<span class="rsc up">${f.date?dd(pdate(f.date))+(f.time?`<b class="rtime">${f.time}</b>`:''):'Date to be set'}</span>${team(f.a,'a')}${GLKS(f)||'<span></span>'}</div>`;
     const wi=f.hs>f.as?f.h:f.a,wc=TSEL[TCODE[wi]]||'var(--hi)';
-    return`<div class="rsr${mk(f)}">${team(f.h,'h',wi===f.h)}<span class="rsc" style="background:${wc};color:${INK[wi]||'#fff'}">${f.hs}–${f.as}</span>${team(f.a,'a',wi===f.a)}${GLKS(f)||'<span></span>'}</div>`};
+    return`<div class="rsr${mk(f)}">${team(f.h,'h',wi===f.h)}<button type="button" class="rsc gsb" data-g="${FIX.indexOf(f)}" style="background:${wc};color:${INK[wi]||'#fff'}" aria-label="Game details: ${esc(TEAMS[f.h])} ${f.hs}–${f.as} ${esc(TEAMS[f.a])}">${f.hs}–${f.as}</button>${team(f.a,'a',wi===f.a)}${GLKS(f)||'<span></span>'}</div>`};
   const head=x=>{const ds=[...new Set(x.fs.filter(f=>f.date).map(f=>f.date))].sort();return`<h3>${esc(x.day)}${ds.length?' · '+ds.map(d=>dd(pdate(d))).join(', ')+' '+fy(pdate(ds[ds.length-1])):''}</h3>`};
   L.innerHTML=`<div class="tabs" role="group" aria-label="Played or still to play"><button type="button" data-k="pl" aria-pressed="${pl}">Played</button><button type="button" data-k="up" aria-pressed="${!pl}">To play</button></div>`+
     (show.length?show.map(x=>head(x)+x.fs.map(row).join('')).join(''):`<p class="empty">${pl?'No games played yet.':'No games left to play.'}</p>`)+
@@ -854,7 +916,7 @@ function resList(FP,sel,vs=-1){
   // the link column is as wide on every row as the most icons any shown game has, so scores line up whether a game has links or not
   const ni=d3.max(show.flatMap(x=>x.fs),f=>!!f.ls+!!f.yt)||0;L.style.setProperty('--lkw',ni?`${ni*30+(ni-1)*12+10}px`:'0px');
   L.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{RL.tab=b.dataset.k;RL.n=3;resList(FP,sel,vs)});
-  L.querySelectorAll('.rtm').forEach(b=>b.onclick=()=>pickTeam(+b.dataset.t));
+  L.querySelectorAll('.rtm').forEach(b=>b.onclick=()=>pickTeam(+b.dataset.t));L.querySelectorAll('.gsb').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.g));
   const m=L.querySelector('.rsmore');if(m)m.onclick=()=>{RL.n+=3;resList(FP,sel,vs)};
 }
 
@@ -1225,11 +1287,13 @@ function compare(){
   const gs=FIX.filter(f=>(f.h===a&&f.a===b)||(f.h===b&&f.a===a)).sort((x,y)=>(x.date||'9').localeCompare(y.date||'9'));
   const dm=d=>d?fdate(pdate(d)):'Date to be set',pl=gs.filter(f=>f.hs!=null),w=pl.filter(f=>(f.h===a?f.hs>f.as:f.as>f.hs)).length;
   const ot=pl.some(f=>f.q&&(d3.sum(f.q[0])!==f.hs||d3.sum(f.q[1])!==f.as));
-  document.getElementById('h2S').textContent=`${TEAMS[a]} against ${TEAMS[b]} this season: `+(pl.length?`${w} won, ${pl.length-w} lost`:'not played yet')+(gs.length>pl.length?`, ${gs.length-pl.length} still to play`:'')+'. Home team first'+(pl.some(f=>f.q)?'; then the score of each quarter, home team first'+(ot?' (the game went to overtime: overtime points are not in the quarters)':''):'')+(gs.some(f=>f.yt)?'; the icon opens the game video in a new tab':'')+'.';
+  document.getElementById('h2S').textContent=`${TEAMS[a]} against ${TEAMS[b]} this season: `+(pl.length?`${w} won, ${pl.length-w} lost`:'not played yet')+(gs.length>pl.length?`, ${gs.length-pl.length} still to play`:'')+'. Home team first; a score opens the game details'+(pl.some(f=>f.q)&&!EVPH()?'; then the score of each quarter, home team first'+(ot?' (the game went to overtime: overtime points are not in the quarters)':''):'')+(gs.some(f=>f.yt)?'; the icon opens the game video in a new tab':'')+'.';
   const tm=(t,c)=>{const n=`<span class="fn">${esc(TEAMS[t])}</span><span class="cd">${esc(TCODE[t])}</span>`;return`<td class="${c}${t===a?' on':''}" title="${esc(TEAMS[t])}">${c==='tA'?n+LOGO(t):LOGO(t)+n}</td>`};
   const qs=f=>f.q&&f.hs!=null?f.q[0].map((v,k)=>`Q${k+1} <b>${v}–${f.q[1][k]}</b>`).join(' · '):'';
   document.getElementById('h2h').innerHTML=gs.length?gs.map(f=>{const played=f.hs!=null,won=played&&(f.h===a?f.hs>f.as:f.as>f.hs);
-    return`<tr><td class="hd">${dm(f.date)}</td><td class="hm">${f.h===a?'Home':'Away'}</td>${tm(f.h,'tA')}<td class="sc">${played?f.hs+'–'+f.as:'vs'}</td>${tm(f.a,'tB')}<td class="wl">${played?(won?'Won':'Lost'):'To play'}</td><td class="qs">${qs(f)}</td><td>${GLKS(f)}</td></tr>`}).join(''):'<tr><td class="empty">No game scheduled between these teams.</td></tr>';
+    const wt=played?(f.hs>f.as?f.h:f.a):-1,pill=f.day?`<span class="cupb">${esc(f.day)}</span>`:'';   // played: the row in the winner's light tint
+    return`<tr${wt>=0&&TSEL[TCODE[wt]]?` style="--rb:${NXT(wt)}"`:''}><td class="hd">${dm(f.date)}${pill?` <span class="h2c">${pill}</span>`:''}</td><td class="hm">${f.h===a?'Home':'Away'}${pill?' · '+pill:''}</td>${tm(f.h,'tA')}<td class="sc">${played?`<button type="button" class="h2g" data-k="${FIX.indexOf(f)}" aria-label="Game details: ${esc(TEAMS[f.h])} ${f.hs}–${f.as} ${esc(TEAMS[f.a])}">${f.hs}–${f.as}</button>`:'vs'}</td>${tm(f.a,'tB')}<td class="wl">${played?(won?'Won':'Lost'):'To play'}</td><td class="qs">${qs(f)}</td><td>${GLKS(f)}</td></tr>`}).join(''):'<tr><td class="empty">No game scheduled between these teams.</td></tr>';
+  const T=document.getElementById('h2h');T.querySelectorAll('.h2g').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.k));EQP(T);   // a score opens the game details
 }
 // ---- share of players and points: shown as soon as a citizenship, position, trained-in-Switzerland or age filter is on ----
 function shares(){
@@ -1250,10 +1314,61 @@ function shares(){
         `<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="var(--ink2)">${nf(a)} of ${nf(t)} ${unit}</text>`}`);
   }
 }
+
+// ---- next games (as on SBLW): the next game day, or with a team chosen its next four games ----
+// a card's tint: the home team's colour (chart colour, lighter in dark mode) at a fixed lightness, keeping its hue
+const NXT=t=>{const c=d3.hsl(d3.rgb(...rgbOf(TCOL(TCODE[t])))),dk=themeNow()==='dark';c.l=dk?.15:.94;if(!(c.s>0))c.s=0;if(dk)c.s=Math.min(c.s,.4);return c.formatHex()};
+// the game-day pills of a list, all as wide as the widest (visible ones only)
+const EQP=el=>{const p=[...el.querySelectorAll('.cupb')];p.forEach(x=>x.style.minWidth='');const w=Math.max(0,...p.map(x=>x.offsetWidth));if(w)p.forEach(x=>x.style.minWidth=w+'px')};
+function nextGames(){
+  const card=document.getElementById('nxCard');if(!card)return;
+  const tsort=(a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''));
+  const today=d3.timeFormat('%Y-%m-%d')(new Date()),up=FIX.filter(f=>f.hs==null&&f.date&&f.date>=today).sort(tsort);   // from today on (a game played but not yet in the data drops off the next day)
+  if(!up.length||plOn()){card.hidden=true;return}
+  const sel=S.team,mine=f=>sel>=0&&(f.h===sel||f.a===sel),TM=sel>=0;
+  const day=up[0].day,G=TM?up.filter(mine).slice(0,4):up.filter(f=>f.day===day),dd=d3.timeFormat('%a %-d %b'),LST=RF.length?RF[RF.length-1].st:[],RKT=new Map(LST.map(t=>[t.i,t.rk+1]));
+  const played=t=>FIX.filter(f=>f.hs!=null&&(f.h===t||f.a===t)).sort((a,b)=>a.date.localeCompare(b.date)),won=(f,t)=>(f.h===t)===(f.hs>f.as);
+  // top scorer: points per game, among the team's players with at least half its games
+  const side=t=>{const P=played(t),w=P.filter(f=>won(f,t)).length,l5=P.slice(-5);
+    const tops=D.filter(p=>p.t===t&&p.gp>=Math.max(1,Math.ceil(P.length/2))).sort((a,b)=>b.pts/b.gp-a.pts/a.gp)[0];
+    return`<div class="nxs"><button type="button" class="nxt" data-t="${t}">${RKT.get(t)?`<b class="nxr">${RKT.get(t)}.</b>`:''}${LOGO(t)}<span>${esc(TEAMS[t])}</span></button>
+      <div class="nxl">${w}–${P.length-w}<span class="nxf" aria-label="Last five games: ${l5.map(f=>won(f,t)?'won':'lost').join(', ')}">${l5.map(f=>`<i class="${won(f,t)?'w':'l'}" title="${esc(won(f,t)?'Won':'Lost')} ${f.h===t?f.hs+'–'+f.as+' v '+TEAMS[f.a]:f.as+'–'+f.hs+' at '+TEAMS[f.h]} (${fdate(pdate(f.date))})">${won(f,t)?'W':'L'}</i>`).join('')}</span></div>
+      ${tops?`<div class="nxp">Top scorer: ${esc([tops.first,tops.fam].filter(Boolean).join(' ')||tops.n)} ${f1(tops.pts/tops.gp)} pts</div>`:''}</div>`};
+  const h2h=f=>{const M=FIX.filter(g=>g.hs!=null&&((g.h===f.h&&g.a===f.a)||(g.h===f.a&&g.a===f.h))).sort((a,b)=>a.date.localeCompare(b.date));
+    return M.length?'Meetings so far: '+M.map(g=>{const bw=(t,w)=>w?`<b>${esc(TCODE[t])}</b>`:esc(TCODE[t]);   // the winner in bold
+      return`<button type="button" class="nxg" data-k="${FIX.indexOf(g)}">${bw(g.h,g.hs>g.as)} ${g.hs}–${g.as} ${bw(g.a,g.as>g.hs)}</button> (${fdate(pdate(g.date))})`}).join(', '):'First meeting this season.'};
+  if(!G.length){document.getElementById('nxH').textContent=`Next games: ${TEAMS[sel]}`;document.getElementById('nxS').textContent='No more games scheduled for this team yet.';document.getElementById('nxG').innerHTML='';card.hidden=false;return}
+  const ds=[...new Set(G.map(f=>dd(pdate(f.date))))];
+  document.getElementById('nxH').textContent=TM?`Next games: ${TEAMS[sel]}`:'Next games';
+  document.getElementById('nxS').textContent=`${G.length} game${G.length>1?'s':''}, ${TM?`${G.length>1?'from':'on'} ${ds[0]}${G.length>1?' to '+ds[ds.length-1]:''}`:ds.length>1?ds.slice(0,-1).join(', ')+' and '+ds[ds.length-1]:ds[0]}. Rank, record and last five results of each team, its top scorer (points per game) and the teams’ meetings so far.`;
+  document.getElementById('nxG').innerHTML=(TM?G:G.sort((a,b)=>mine(b)-mine(a)||tsort(a,b))).map(f=>`<div class="nxm${mine(f)&&!TM?' on':''}"${TSEL[TCODE[f.h]]?` style="background:${NXT(f.h)}"`:''}><div class="nxw">${f.day?`<span class="cupb">${esc(f.day)}</span> `:''}${dd(pdate(f.date))}${f.time?' · '+f.time:''} · at ${esc(TEAMS[f.h])}${GLKS(f)?' '+GLKS(f):''}</div>
+    <div class="nxv">${side(f.h)}<span class="nxvs" aria-hidden="true">vs</span>${side(f.a)}</div><div class="nxh">${h2h(f)}</div></div>`).join('');
+  card.querySelectorAll('.nxt').forEach(b=>b.onclick=()=>pickTeam(+b.dataset.t));
+  card.querySelectorAll('.nxg').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.k));
+  card.hidden=false;EQP(document.getElementById('nxG'));
+}
+// ---- game details: a played game's score by quarter, its date and links (NLB has no box scores) ----
+let GMZ=null;
+function gmOpen(k){
+  const f=FIX[k];if(!f||f.hs==null)return;GMZ=k;hideTip();const o=document.getElementById('gmz'),H=f.h,A=f.a,w=f.hs>f.as?H:A;
+  const wc=TSEL[TCODE[w]];if(!INK.length)INK=TEAMS.map((n,i)=>TSEL[TCODE[i]]&&lumOf(TSEL[TCODE[i]])>.25?'#111214':'#fff');
+  document.getElementById('gmzT').innerHTML=`<span class="gmt">${LOGO(H)}${esc(TEAMS[H])}</span> <span class="gms"${wc?` style="background:${wc};color:${INK[w]}"`:''}>${f.hs}–${f.as}</span> <span class="gmt">${esc(TEAMS[A])}${LOGO(A)}</span>`;
+  document.getElementById('gmzS').innerHTML=[f.day?`<span class="cupb">${esc(f.day)}</span>`:'',fdate(pdate(f.date))+(f.time?' · '+f.time:''),`${esc(TEAMS[w])} won ${f.hs>f.as?'at home':'away'}`].filter(Boolean).join(' · ')+(GLKS(f)?` <span class="gmlk">${GLKS(f)}</span>`:'');
+  // score by quarter (overtime, when the quarters do not add up to the final score)
+  const q=f.q&&f.q.length===2?f.q:null,ot=q?[f.hs-d3.sum(q[0]),f.as-d3.sum(q[1])]:[0,0],hasOT=q&&(ot[0]||ot[1]),nq=q?q[0].length:0;
+  const qt=q?`<table class="gmq"><caption class="vh">Score by quarter</caption><thead><tr><th scope="col"></th>${d3.range(nq).map(i=>`<th scope="col">Q${i+1}</th>`).join('')}${hasOT?'<th scope="col">OT</th>':''}<th scope="col">Total</th></tr></thead><tbody>${[[H,0,f.hs],[A,1,f.as]].map(([t,j,tot])=>`<tr><th scope="row">${LOGO(t)}${esc(TCODE[t])}</th>${d3.range(nq).map(i=>{const a=q[j][i],b=q[1-j][i];return`<td class="${a>b?'gw':''}">${a??'–'}</td>`}).join('')}${hasOT?`<td class="${ot[j]>ot[1-j]?'gw':''}">${ot[j]}</td>`:''}<td class="gw2">${tot}</td></tr>`).join('')}</tbody></table>`:'';
+  document.getElementById('gmzC').innerHTML=qt?`<h3 class="gmhd">Score by quarter</h3>${qt}`:'<p class="note">No quarter scores for this game.</p>';
+  o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;document.getElementById('gmzX').focus({preventScroll:true});toURL();
+}
+function gmClose(){document.getElementById('gmz').hidden=true;document.body.style.overflow='';GMZ=null;toURL()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GMZ!=null)gmClose()});
+addEventListener('click',e=>{const o=document.getElementById('gmz');if(GMZ==null||o.hidden||o.contains(e.target)||e.target.closest('.tip,.tour'))return;e.preventDefault();e.stopPropagation();gmClose()},true);
 // ---- team selection (filter, race bars, grid headers) and the page address ----
 function pickTeam(i){S.team=S.team===i?-1:i;if(S.team<0||S.vs===S.team)S.vs=-1;document.getElementById('fTeam').value=S.team;update()}
-function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a;const ch={yes:'y',no:'n'}[q.get('trained-in-ch')];if(ch)S.ch=ch;const g=+q.get('games');if(g>0)S.gp=g;const ts=q.get('teamstat');if(TSTAT[ts])S.ts=ts;const vi=TEAMS.findIndex(n=>slug(n)===q.get('vs'));if(vi>=0&&S.team>=0&&vi!==S.team)S.vs=vi}
-function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(cmpOn())q.set('vs',slug(TEAMS[S.vs]));if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);if(S.ch)q.set('trained-in-ch',S.ch==='y'?'yes':'no');if(S.gp)q.set('games',S.gp);if(S.ts!=='ppg')q.set('teamstat',S.ts);
+function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a;const ch={yes:'y',no:'n'}[q.get('trained-in-ch')];if(ch)S.ch=ch;const g=+q.get('games');if(g>0)S.gp=g;const ts=q.get('teamstat');if(TSTAT[ts])S.ts=ts;const vi=TEAMS.findIndex(n=>slug(n)===q.get('vs'));if(vi>=0&&S.team>=0&&vi!==S.team)S.vs=vi;
+  const gm=(q.get('game')||'').toLowerCase();if(gm){const k=FIX.findIndex(f=>f.hs!=null&&`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase()===gm);if(k>=0)URLGM=k}}
+let URLGM=null;   // a game from a shared link, opened once the page is drawn
+function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(cmpOn())q.set('vs',slug(TEAMS[S.vs]));if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);if(S.ch)q.set('trained-in-ch',S.ch==='y'?'yes':'no');if(S.gp)q.set('games',S.gp);if(S.ts!=='ppg')q.set('teamstat',S.ts);if(GMZ!=null&&FIX[GMZ]){const f=FIX[GMZ];q.set('game',`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase())}
   const u=location.pathname+(q.toString()?'?'+q.toString():'')+location.hash;if(u!==location.pathname+location.search+location.hash)try{history.replaceState(null,'',u)}catch(e){}}
 let VTEAM=null;   // team at the last update: a change of main team resets the comparison (not on first load, so shared links keep it)
 function update(){
@@ -1270,7 +1385,7 @@ function update(){
   document.getElementById('title').textContent=plOn()?`See how ${flabel()} are doing in NLB Women 2026-27`:cmpOn()?`See how ${TEAMS[S.team]} compares with ${TEAMS[S.vs]} in NLB Women 2026-27`:S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:'NLB Women 2026‑27 · season to date';
   // team-level sections (standings race, results) are hidden while a player filter (citizenship, position, age) is on
   const tOff=plOn();for(const id of ['raceCard','resCard','tsCard','qCard','fmCard','rpCard'])document.getElementById(id).hidden=tOff;if(tOff)stopRace();
-  if(!tOff){race(0);results();teamStats();quarters();form();if(D.length)roster()}compare();shares();if(D.length){byTeam();players()}map();document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
+  if(!tOff){race(0);results();teamStats();quarters();form();if(D.length)roster()}compare();nextGames();shares();if(D.length){byTeam();players()}map();document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
 }
 Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('flags.json').then(r=>r.json()).catch(()=>({})),fetch('europe.json').then(r=>r.json()).catch(()=>null)]).then(([d,pj,fl,geo])=>{FL=fl;GEO=geo;CITY=d.city||null;
   TEAMS=d.teams;TCODE=d.tcode;FIX=d.fixtures||[];GAMES=d.games||[];RGAMES=GAMES.filter(g=>!/play-?off/i.test(g.phase||''));
@@ -1296,11 +1411,15 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   document.getElementById('fVsF').onchange=e=>{S.vs=+e.target.value;update()};
   document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0});sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
-  fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();
+  fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();if(URLGM!=null)gmOpen(URLGM);
+  {const tw=()=>document.getElementById('news').style.setProperty('--tw',document.getElementById('title').getBoundingClientRect().width+'px');tw();addEventListener('resize',tw);}   // the note: at most the title's width
+  {const n=document.getElementById('news'),K='nlb-news-2026-12-18';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
+    if(!seen){n.hidden=false;n.querySelector('button').onclick=()=>{n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}}}   // what's new: until closed
   document.getElementById('tourB').onclick=tourStart;document.getElementById('instB').onclick=instOpen;instSync();tourInvite();
   let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats();form()}if(D.length){byTeam();players()}map();shares();howtoSync()}});
 });
 }
 </script>
+<div class="evz" id="gmz" hidden role="dialog" aria-modal="true" aria-labelledby="gmzT"><div class="evzh"><div><h2 id="gmzT"></h2><p class="sub gmsub" id="gmzS"></p></div><button type="button" id="gmzX" onclick="gmClose()" title="Close (Esc)" aria-keyshortcuts="Escape">✕ Close</button></div><div id="gmzC"></div></div>
 </body>
 </html>
