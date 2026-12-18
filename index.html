@@ -426,6 +426,14 @@ header .tourb{color:#d9a95b}
 .filters input[type=search]{width:100%;text-transform:none;letter-spacing:normal;font-weight:400}.filters input[type=search].act{border:2px solid #2EA6FF;padding:0 11px;background:#10273a}
 @media (min-width:701px) and (max-width:1100px),(min-width:701px) and (max-height:520px){.filters input[type=search]{height:34px;font-size:13.5px;padding:0 8px}.filters input[type=search].act{padding:0 7px}}
 @media(max-width:700px){#fQL{grid-column:1/-1}}
+/* player name: matching players as you type; picking one filters the page to her and goes to the Players table */
+.fqc{position:relative;display:block}
+#fQS{position:absolute;left:0;top:calc(100% + 4px);z-index:30;width:max(100%,300px);max-width:calc(100vw - 32px);max-height:min(320px,50vh);overflow:auto;margin:0;padding:4px 0;list-style:none;background:#1f2025;border:1px solid #3a3b40;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-transform:none;letter-spacing:normal;font-weight:400}
+#fQS [role=option]{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px;line-height:1.3;color:var(--bandink);cursor:pointer}
+#fQS [role=option].on,#fQS [role=option]:hover{background:#2c2d33}
+#fQS mark{background:none;color:inherit;font-weight:700}
+#fQS .fqt{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--bandink2);white-space:nowrap}#fQS .lg{background:#fff;width:18px;height:18px}   /* the list sits on the dark band in light mode too: dark logos on white */
+#fQS .fqn{padding:8px 10px;font-size:13px;color:var(--bandink2)}
 @media(max-width:700px){.fgh{grid-column:1/-1;line-height:1.2;padding-top:4px}#fghP{padding-top:10px;border-top:1px solid rgba(255,255,255,.12);margin-top:4px}}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -446,7 +454,7 @@ header .tourb{color:#d9a95b}
     <label>Team<select id="fTeam"><option value="-1">All teams</option></select></label>
     <label id="fVsL" hidden>Compare with<select id="fVsF"></select></label>
     <span class="fgh" id="fghP">Players</span>
-    <label id="fQL">Player name<input type="search" id="fQ" placeholder="Type a name" aria-label="Player name" autocomplete="off"></label>
+    <label id="fQL">Player name<span class="fqc"><input type="search" id="fQ" placeholder="Type a name" aria-label="Player name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fQS"><ul id="fQS" role="listbox" aria-label="Matching players" hidden></ul></span></label>
     <label>Citizenship<select id="fCit"><option value="">All citizenships</option></select></label>
     <label>Position<select id="fPos"><option value="A">All positions</option><option value="G">Guards (1–2)</option><option value="F">Forwards (3–4)</option><option value="C">Centers (5)</option></select></label>
     <label>Trained in Switzerland<select id="fCh"><option value="">All players</option><option value="y">Trained in Switzerland</option><option value="n">Not trained in Switzerland</option></select></label>
@@ -465,6 +473,7 @@ header .tourb{color:#d9a95b}
     <h2 id="nxH">Next games</h2>
     <p class="sub" id="nxS"></p>
     <div class="nxgs" id="nxG"></div>
+    <div id="nxMo"></div>
   </div>
   <div class="card" id="shCard" hidden>
     <h2 id="shT">Share of players and points</h2>
@@ -598,7 +607,7 @@ const tourFilters=()=>{const fb=document.getElementById('fbar'),ft=document.getE
 
 const TAPC=()=>TOUCH()?'Tap':'Click',tapc=()=>TOUCH()?'tap':'click';
 const TSTEPS=[
-  {t:'Pick a team or player characteristic',x:()=>`Start here. The filters come in two groups: Teams, to follow a team through every chart or compare it with a second one, and Players, to narrow down the players (name, citizenship, position, trained in Switzerland, age, minimum games…).`,
+  {t:'Pick a team or player characteristic',x:()=>`Start here. The filters come in two groups: Teams, to follow a team through every chart or compare it with a second one, and Players, to narrow down the players (name, citizenship, position, trained in Switzerland, age, minimum games…). Typing a name lists the matching players: pick one to go straight to her line in the Players table.`,
    el:()=>document.getElementById('fgrid'),prep:tourFilters},
   {t:'Jump to a section',x:()=>`The bar under the filters takes you straight to any part of the page: standings, results, team statistics, players, map…${EVPH()?' Swipe it sideways to see all the sections.':''}`,el:()=>document.getElementById('snav')},
   {t:'Next games',x:()=>`The coming games: each team’s rank, record, last five results and top scorer, and their meetings so far (${tapc()} a score for the game details). Choose a team to see its next four games.`,
@@ -790,7 +799,7 @@ function initRace(){
   r.max=Math.max(0,RF.length-1);r.value=RK;
   r.oninput=()=>{stopRace();RK=+r.value;race(1)};
   b.onclick=()=>{if(RT)return stopRace();if(RK>=RF.length-1)RK=0,race(0);b.textContent='❚❚ Pause';
-    RT=setInterval(()=>{RK++;r.value=RK;race(1);if(RK>=RF.length-1)stopRace()},1300)};
+    RT=setInterval(()=>{RK++;r.value=RK;race(1);if(RK>=RF.length-1)stopRace()},300)};   // about 4× faster than the first version (1300 ms a step)
 }
 function stopRace(){clearInterval(RT);RT=null;document.getElementById('rcPlay').textContent='▶ Play'}
 function race(anim){
@@ -801,7 +810,7 @@ function race(anim){
   const F=RF[RK],W=box.clientWidth,narrow=W<980,ph=W<600,two=false,rh=ph?52:narrow?74:36,m={t:4,r:ph?112:narrow?12:290,l:narrow?24:30},nw=narrow?0:416,bh=narrow?12:Math.min(18,rh*.5),by=ph?30:narrow?32:(rh-bh)/2,ty=ph?15:narrow?17:rh/2,vy=ph?by+bh/2:narrow?by+bh+14:by+bh/2;
   const H=m.t+TEAMS.length*rh+24;svg.attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
   const x=d3.scaleLinear().domain([0,1]).range([0,Math.max(40,W-m.l-nw-m.r)]),x0=m.l+nw;
-  const dur=anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches?650:0,sel=S.team;
+  const dur=anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches?(RT?260:650):0,sel=S.team;   // shorter moves while playing
   const vs=S.vs,col=t=>sel<0||t.i===sel?(sel<0?TCOL(TCODE[t.i]):'var(--hi)'):t.i===vs?'var(--vs)':'var(--lo)';   // each team in its club colour; with a team selected, the others grey
   // grid: one line per win
   const gt=ph?[]:narrow?[0,.5,1]:[0,.25,.5,.75,1];
@@ -1326,13 +1335,15 @@ function shares(){
 const NXT=t=>{const c=d3.hsl(d3.rgb(...rgbOf(TCOL(TCODE[t])))),dk=themeNow()==='dark';c.l=dk?.15:.94;if(!(c.s>0))c.s=0;if(dk)c.s=Math.min(c.s,.4);return c.formatHex()};
 // the game-day pills of a list, all as wide as the widest (visible ones only)
 const EQP=el=>{const p=[...el.querySelectorAll('.cupb')];p.forEach(x=>x.style.minWidth='');const w=Math.max(0,...p.map(x=>x.offsetWidth));if(w)p.forEach(x=>x.style.minWidth=w+'px')};
+let NXA=null;   // the team whose full list of coming games is open ("See all")
+const DNUM=f=>parseInt(String(f.day||'').replace(/\D/g,''))||0;
 function nextGames(){
   const card=document.getElementById('nxCard');if(!card)return;
   const tsort=(a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''));
-  const today=d3.timeFormat('%Y-%m-%d')(new Date()),up=FIX.filter(f=>f.hs==null&&f.date&&f.date>=today).sort(tsort);   // from today on (a game played but not yet in the data drops off the next day)
+  const today=d3.timeFormat('%Y-%m-%d')(new Date()),up=FIX.filter(f=>f.hs==null&&f.date&&f.date>=today).sort(tsort),tbc=FIX.filter(f=>f.hs==null&&!f.date).sort((a,b)=>DNUM(a)-DNUM(b));   // tbc: games without a date yet   // from today on (a game played but not yet in the data drops off the next day)
   if(!up.length||plOn()||cmpOn()){card.hidden=true;return}   // hidden in the team comparison too
   const sel=S.team,mine=f=>sel>=0&&(f.h===sel||f.a===sel),TM=sel>=0;
-  const day=up[0].day,G=TM?up.filter(mine).slice(0,4):up.filter(f=>f.day===day),dd=d3.timeFormat('%a %-d %b'),LST=RF.length?RF[RF.length-1].st:[],RKT=new Map(LST.map(t=>[t.i,t.rk+1]));
+  const ALL=TM?[...up.filter(mine),...tbc.filter(mine)]:[],day=up[0].day,G=TM?(NXA===sel?ALL:ALL.slice(0,4)):up.filter(f=>f.day===day),dd=d3.timeFormat('%a %-d %b'),LST=RF.length?RF[RF.length-1].st:[],RKT=new Map(LST.map(t=>[t.i,t.rk+1]));
   const played=t=>FIX.filter(f=>f.hs!=null&&(f.h===t||f.a===t)).sort((a,b)=>a.date.localeCompare(b.date)),won=(f,t)=>(f.h===t)===(f.hs>f.as);
   // top scorer: points per game, among the team's players with at least half its games
   const side=t=>{const P=played(t),w=P.filter(f=>won(f,t)).length,l5=P.slice(-5);
@@ -1343,14 +1354,18 @@ function nextGames(){
   const h2h=f=>{const M=FIX.filter(g=>g.hs!=null&&((g.h===f.h&&g.a===f.a)||(g.h===f.a&&g.a===f.h))).sort((a,b)=>a.date.localeCompare(b.date));
     return M.length?'Meetings so far: '+M.map(g=>{const bw=(t,w)=>w?`<b>${esc(TCODE[t])}</b>`:esc(TCODE[t]);   // the winner in bold
       return`<button type="button" class="nxg" data-k="${FIX.indexOf(g)}">${bw(g.h,g.hs>g.as)} ${g.hs}–${g.as} ${bw(g.a,g.as>g.hs)}</button> (${fdate(pdate(g.date))})`}).join(', '):'First meeting this season.'};
+  document.getElementById('nxMo').innerHTML='';
   if(!G.length){document.getElementById('nxH').textContent=`Next games: ${TEAMS[sel]}`;document.getElementById('nxS').textContent='No more games scheduled for this team yet.';document.getElementById('nxG').innerHTML='';card.hidden=false;return}
-  const ds=[...new Set(G.map(f=>dd(pdate(f.date))))];
+  const Gd=G.filter(f=>f.date),nT=G.length-Gd.length,ds=[...new Set(Gd.map(f=>dd(pdate(f.date))))];
   document.getElementById('nxH').textContent=TM?`Next games: ${TEAMS[sel]}`:'Next games';
-  document.getElementById('nxS').textContent=`${G.length} game${G.length>1?'s':''}, ${TM?`${G.length>1?'from':'on'} ${ds[0]}${G.length>1?' to '+ds[ds.length-1]:''}`:ds.length>1?ds.slice(0,-1).join(', ')+' and '+ds[ds.length-1]:ds[0]}. Rank, record and last five results of each team, its top scorer (points per game) and the teams’ meetings so far.`;
-  document.getElementById('nxG').innerHTML=(TM?G:G.sort((a,b)=>mine(b)-mine(a)||tsort(a,b))).map(f=>`<div class="nxm${mine(f)&&!TM?' on':''}"${TSEL[TCODE[f.h]]?` style="background:${NXT(f.h)}"`:''}><div class="nxw">${f.day?`<span class="cupb">${esc(f.day)}</span> `:''}${dd(pdate(f.date))}${f.time?' · '+f.time:''} · at ${esc(TEAMS[f.h])}${GLKS(f)?' '+GLKS(f):''}</div>
+  document.getElementById('nxS').textContent=`${G.length} game${G.length>1?'s':''}, ${TM?(Gd.length?`${Gd.length>1?'from':'on'} ${ds[0]}${Gd.length>1?' to '+ds[ds.length-1]:''}`:'')+(nT?`${Gd.length?', and ':''}${nT} with the date to be confirmed`:''):ds.length>1?ds.slice(0,-1).join(', ')+' and '+ds[ds.length-1]:ds[0]}. Rank, record and last five results of each team, its top scorer (points per game) and the teams’ meetings so far.`;
+  document.getElementById('nxG').innerHTML=(TM?G:G.sort((a,b)=>mine(b)-mine(a)||tsort(a,b))).map(f=>`<div class="nxm${mine(f)&&!TM?' on':''}"${TSEL[TCODE[f.h]]?` style="background:${NXT(f.h)}"`:''}><div class="nxw">${f.day?`<span class="cupb">${esc(f.day)}</span> `:''}${f.date?dd(pdate(f.date)):'Date TBC'}${f.time?' · '+f.time:''} · at ${esc(TEAMS[f.h])}${GLKS(f)?' '+GLKS(f):''}</div>
     <div class="nxv">${side(f.h)}<span class="nxvs" aria-hidden="true">vs</span>${side(f.a)}</div><div class="nxh">${h2h(f)}</div></div>`).join('');
   card.querySelectorAll('.nxt').forEach(b=>b.onclick=()=>pickTeam(+b.dataset.t));
   card.querySelectorAll('.nxg').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.k));
+  // a team's next 4 games; "See all" opens every game still to play, those without a date at the end
+  if(TM&&ALL.length>4){const mo=document.getElementById('nxMo'),op=NXA===sel;mo.innerHTML=`<button type="button" class="rsmore" aria-expanded="${op}">${op?'Show fewer':`See all ${ALL.length} games`}</button>`;
+    mo.firstChild.onclick=()=>{NXA=op?null:sel;nextGames();if(op)card.scrollIntoView({block:'nearest'})}}
   card.hidden=false;EQP(document.getElementById('nxG'));
 }
 // ---- game details: a played game's score by quarter, its date and links (NLB has no box scores) ----
@@ -1413,10 +1428,39 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   document.querySelectorAll('#tsT button').forEach(b=>b.onclick=()=>{S.ts=b.dataset.k;teamStats();toURL()});
   // player name: the filter box and the players table's search box are the same filter
   let QT=null;const setQ=v=>{S.q=v;for(const id of ['fQ','plQ']){const b=document.getElementById(id);if(b.value!==v)b.value=v}clearTimeout(QT);QT=setTimeout(update,200)};
-  for(const id of ['fQ','plQ'])document.getElementById(id).oninput=e=>setQ(e.target.value);
+  document.getElementById('plQ').oninput=e=>setQ(e.target.value);
+  { // the filter box lists the matching players as you type (those the other filters keep); picking one filters the page to her and goes to the Players table
+    const v=document.getElementById('fQ'),L=document.getElementById('fQS');let act=-1,opts=[];
+    const show=on=>{L.hidden=!on;v.setAttribute('aria-expanded',on);if(!on){act=-1;v.removeAttribute('aria-activedescendant')}},
+      mark=i=>{opts.forEach((o,k)=>o.classList.toggle('on',k===i));act=i;if(i>=0){v.setAttribute('aria-activedescendant',opts[i].id);opts[i].scrollIntoView({block:'nearest'})}else v.removeAttribute('aria-activedescendant')},
+      hl=(n,t)=>{const i=fold(n).indexOf(t);return i<0||n.length!==fold(n).length?esc(n):esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+t.length))+'</mark>'+esc(n.slice(i+t.length))},
+      draw=()=>{const t=fold(v.value);if(!t){show(false);return}
+        const hit=D.map((p,i)=>[p,i]).filter(([p])=>p.t!=null&&p.gp>=S.gp&&(!S.cit||p.c.includes(S.cit))&&posOk(p)&&ageOk(p)&&chOk(p)&&(S.team<0||p.t===S.team||p.t===S.vs)&&fold(p.n).includes(t))
+          .sort(([a],[b])=>(fold(a.n).startsWith(t)?0:1)-(fold(b.n).startsWith(t)?0:1)||a.n.localeCompare(b.n));
+        L.innerHTML=hit.length?hit.map(([p,i])=>`<li role="option" id="fqo${i}" data-v="${i}" aria-selected="false"><span>${hl(p.n,t)}</span><span class="fqt" title="${esc(TEAMS[p.t])}">${LOGO(p.t)}${esc(TCODE[p.t])}</span></li>`).join(''):'<li role="presentation" class="fqn">No player matches</li>';
+        opts=[...L.querySelectorAll('[role=option]')];act=-1;
+        opts.forEach((o,k)=>{o.onmousedown=e=>e.preventDefault();o.onclick=e=>{e.preventDefault();pick(+o.dataset.v)};o.onmousemove=()=>{if(act!==k)mark(k)}});
+        show(true)},
+      pick=i=>{const p=D[i];if(!p)return;show(false);S.q=p.n;for(const id of ['fQ','plQ'])document.getElementById(id).value=p.n;clearTimeout(QT);
+        const fb=document.getElementById('fbar');if(fb.classList.contains('open')){fb.classList.remove('open');document.getElementById('fTog').setAttribute('aria-expanded',false)}   // phones: fold the filters away
+        update();v.blur();
+        requestAnimationFrame(()=>{const c=document.getElementById('plCard');if(!c||c.hidden)return;const y=c.getBoundingClientRect().top+scrollY-fb.offsetHeight-12;
+          scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})};
+    v.oninput=()=>{setQ(v.value);draw()};
+    v.onfocus=()=>{if(v.value.trim())draw()};
+    v.onblur=()=>show(false);
+    v.onkeydown=e=>{
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(L.hidden)draw();if(opts.length)mark(e.key==='ArrowDown'?Math.min(opts.length-1,act+1):Math.max(0,act-1))}
+      else if(e.key==='Enter'){if(!L.hidden&&act>=0){e.preventDefault();pick(+opts[act].dataset.v)}else if(!L.hidden&&opts.length===1){e.preventDefault();pick(+opts[0].dataset.v)}}
+      else if(e.key==='Escape'&&!L.hidden){e.preventDefault();e.stopPropagation();show(false)}};
+  }
   const sel=document.getElementById('fTeam');sel.innerHTML='<option value="-1">All teams</option>'+TEAMS.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
   sel.onchange=e=>{S.team=+e.target.value;update()};
-  document.getElementById('fVsF').onchange=e=>{S.vs=+e.target.value;update()};
+  // a team to compare with chosen: back to the top of the page, on the head-to-head record (phones: the filters fold away first)
+  const toH2H=()=>{const fb=document.getElementById('fbar');if(fb.classList.contains('open')){fb.classList.remove('open');document.getElementById('fTog').setAttribute('aria-expanded',false)}
+    requestAnimationFrame(()=>{const c=document.getElementById('cmpCard');if(!c||c.hidden)return;const y=c.getBoundingClientRect().top+scrollY-fb.offsetHeight-12;
+      scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})};
+  document.getElementById('fVsF').onchange=e=>{S.vs=+e.target.value;update();if(S.vs>=0)toH2H()};
   document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0,q:''});for(const id of ['fQ','plQ'])document.getElementById(id).value='';sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
   fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();if(URLGM!=null)gmOpen(URLGM);
