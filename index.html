@@ -422,6 +422,10 @@ header .tourb{color:#d9a95b}
 @media(min-width:701px){.filters.lnbf{grid-template-columns:auto repeat(6,minmax(0,1fr)) auto!important;column-gap:10px}.fgh{grid-column:1;padding-right:6px}
   #fghT~label:has(#fTeam),#fVsL{grid-column:span 2}}
 @media (min-width:701px) and (max-width:1100px),(min-width:701px) and (max-height:520px){.fgh{line-height:34px;font-size:11px}}
+/* player name filter: same look as the other filter boxes */
+.filters input[type=search]{width:100%;text-transform:none;letter-spacing:normal;font-weight:400}.filters input[type=search].act{border:2px solid #2EA6FF;padding:0 11px;background:#10273a}
+@media (min-width:701px) and (max-width:1100px),(min-width:701px) and (max-height:520px){.filters input[type=search]{height:34px;font-size:13.5px;padding:0 8px}.filters input[type=search].act{padding:0 7px}}
+@media(max-width:700px){#fQL{grid-column:1/-1}}
 @media(max-width:700px){.fgh{grid-column:1/-1;line-height:1.2;padding-top:4px}#fghP{padding-top:10px;border-top:1px solid rgba(255,255,255,.12);margin-top:4px}}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -442,6 +446,7 @@ header .tourb{color:#d9a95b}
     <label>Team<select id="fTeam"><option value="-1">All teams</option></select></label>
     <label id="fVsL" hidden>Compare with<select id="fVsF"></select></label>
     <span class="fgh" id="fghP">Players</span>
+    <label id="fQL">Player name<input type="search" id="fQ" placeholder="Type a name" aria-label="Player name" autocomplete="off"></label>
     <label>Citizenship<select id="fCit"><option value="">All citizenships</option></select></label>
     <label>Position<select id="fPos"><option value="A">All positions</option><option value="G">Guards (1–2)</option><option value="F">Forwards (3–4)</option><option value="C">Centers (5)</option></select></label>
     <label>Trained in Switzerland<select id="fCh"><option value="">All players</option><option value="y">Trained in Switzerland</option><option value="n">Not trained in Switzerland</option></select></label>
@@ -593,7 +598,7 @@ const tourFilters=()=>{const fb=document.getElementById('fbar'),ft=document.getE
 
 const TAPC=()=>TOUCH()?'Tap':'Click',tapc=()=>TOUCH()?'tap':'click';
 const TSTEPS=[
-  {t:'Pick a team or player characteristic',x:()=>`Start here. The filters come in two groups: Teams, to follow a team through every chart or compare it with a second one, and Players, to narrow down the players (citizenship, position, trained in Switzerland, age, minimum games…).`,
+  {t:'Pick a team or player characteristic',x:()=>`Start here. The filters come in two groups: Teams, to follow a team through every chart or compare it with a second one, and Players, to narrow down the players (name, citizenship, position, trained in Switzerland, age, minimum games…).`,
    el:()=>document.getElementById('fgrid'),prep:tourFilters},
   {t:'Jump to a section',x:()=>`The bar under the filters takes you straight to any part of the page: standings, results, team statistics, players, map…${EVPH()?' Swipe it sideways to see all the sections.':''}`,el:()=>document.getElementById('snav')},
   {t:'Next games',x:()=>`The coming games: each team’s rank, record, last five results and top scorer, and their meetings so far (${tapc()} a score for the game details). Choose a team to see its next four games.`,
@@ -945,12 +950,13 @@ const PG={G:['PG','SG'],F:['SF','PF'],C:['C']};
 const posOk=p=>S.pos==='A'||p.pos.some(x=>PG[S.pos].includes(x));
 const ageOk=p=>!S.age||(p.age!=null&&(S.age===1?p.age<20:S.age===35?p.age>=35:p.age>=S.age&&p.age<=S.age+4));
 const chOk=p=>!S.ch||(S.ch==='y'?p.ch===true:p.ch===false);
-const plOk=p=>(!S.cit||p.c.includes(S.cit))&&posOk(p)&&ageOk(p)&&chOk(p),plOn=()=>!!(S.cit||S.pos!=='A'||S.age||S.ch);
+const fold=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),qOk=p=>!S.q.trim()||fold(p.n).includes(fold(S.q));
+const plOk=p=>(!S.cit||p.c.includes(S.cit))&&posOk(p)&&ageOk(p)&&chOk(p)&&qOk(p),plOn=()=>!!(S.cit||S.pos!=='A'||S.age||S.ch||S.q.trim());
 const inGp=p=>p.gp>=S.gp,inSel=p=>inGp(p)&&plOk(p)&&(S.team<0||p.t===S.team),inVs=p=>S.team>=0&&S.vs>=0&&inGp(p)&&plOk(p)&&p.t===S.vs;
 const AGEL={1:'under 20',20:'aged 20–24',25:'aged 25–29',30:'aged 30–34',35:'aged 35 and over'};
 // "French guards aged 20–24 at Riva Basket"
 const flabel=()=>{const dem=S.cit?(CN[S.cit]||S.cit)+' ':'',noun={A:'players',G:'guards',F:'forwards',C:'centers'}[S.pos];
-  return `${S.cit?`players with ${CN[S.cit]||S.cit} citizenship`.replace('players',noun):noun}${S.ch?(S.ch==='y'?' trained in Switzerland':' not trained in Switzerland'):''}${S.age?' '+AGEL[S.age]:''}${S.team>=0?' at '+TEAMS[S.team]:''}`};
+  return `${S.cit?`players with ${CN[S.cit]||S.cit} citizenship`.replace('players',noun):noun}${S.ch?(S.ch==='y'?' trained in Switzerland':' not trained in Switzerland'):''}${S.age?' '+AGEL[S.age]:''}${S.q.trim()?` matching “${S.q.trim()}”`:''}${S.team>=0?' at '+TEAMS[S.team]:''}`};
 // one line per player in tooltips: name, flags, age, height, positions, team, points per game
 const pline=p=>`${esc(p.n)}${p.nr?' #'+esc(p.nr):''}${flags(p)} — ${[p.age!=null?p.age+' years':'',p.h?p.h+' cm':'',p.pos.join('/')].filter(Boolean).join(' · ')} — ${esc(p.t!=null?TCODE[p.t]:p.team)}${p.sg?` · ${f1(p.pts/p.sg)} pts/game`:''}`;
 const who=()=>S.gp?`players with ${S.gp}+ NLB game${S.gp>1?'s':''}`:'listed players';
@@ -1120,7 +1126,7 @@ function players(){
   T.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='rk')return;PL.dir=PL.k===k?-PL.dir:(NUMK.has(k)?-1:1);PL.k=k;players()});
   const sl=PLC.find(c=>c[0]===PL.k)[1].replace('<br>',' ');
   const nv=cmpOn()?ps.filter(p=>p.t===S.vs).length:0;
-  document.getElementById('plS').textContent=`${ps.length-nv} ${plOn()?flabel().replace(/ at .*/,'')+' ('+who()+')':who()}${S.team>=0?' at '+TEAMS[S.team]:''}`+(cmpOn()?` and ${nv} at ${TEAMS[S.vs]} for comparison (each team marked in its colour next to the name)`:'')+`${q?`, matching “${S.q.trim()}”`:''}. `+
+  document.getElementById('plS').textContent=`${ps.length-nv} ${(s=>ps.length-nv===1?s.replace(/^(player|guard|forward|center)s\b/,'$1'):s)(plOn()?flabel().replace(/ at .*/,'')+' ('+who()+')':who())}${S.team>=0?' at '+TEAMS[S.team]:''}`+(cmpOn()?` and ${nv} at ${TEAMS[S.vs]} for comparison (each team marked in its colour next to the name)`:'')+`. `+
     (num?`Rank: each player’s place among all ${D.length} players of the league for “${sl}” (sorted ${PL.dir<0?'highest':'lowest'} first), whatever the filters; players level share a rank. `:'Sort by a number column to see each player’s rank among all the league’s players. ')+
     `Points and 3-pointers made: the “Statistiques” tab of each team’s page on swiss.basketball (per game: divided by the games listed there); share of team points: her points ÷ all her team’s players’ points; 3-pt share: points from 3-pointers ÷ her points. NLB games: games this season in the player’s profile. #, positions, trained in Switzerland and previous team: the team’s roster. Click a column title to sort, or a name to open the player’s profile.`;
 }
@@ -1365,10 +1371,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GMZ!=null)gmClose()
 addEventListener('click',e=>{const o=document.getElementById('gmz');if(GMZ==null||o.hidden||o.contains(e.target)||e.target.closest('.tip,.tour'))return;e.preventDefault();e.stopPropagation();gmClose()},true);
 // ---- team selection (filter, race bars, grid headers) and the page address ----
 function pickTeam(i){S.team=S.team===i?-1:i;if(S.team<0||S.vs===S.team)S.vs=-1;document.getElementById('fTeam').value=S.team;update()}
-function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a;const ch={yes:'y',no:'n'}[q.get('trained-in-ch')];if(ch)S.ch=ch;const g=+q.get('games');if(g>0)S.gp=g;const ts=q.get('teamstat');if(TSTAT[ts])S.ts=ts;const vi=TEAMS.findIndex(n=>slug(n)===q.get('vs'));if(vi>=0&&S.team>=0&&vi!==S.team)S.vs=vi;
+function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a;const ch={yes:'y',no:'n'}[q.get('trained-in-ch')];if(ch)S.ch=ch;const nm=(q.get('name')||'').trim();if(nm){S.q=nm;for(const id of ['fQ','plQ'])document.getElementById(id).value=nm}const g=+q.get('games');if(g>0)S.gp=g;const ts=q.get('teamstat');if(TSTAT[ts])S.ts=ts;const vi=TEAMS.findIndex(n=>slug(n)===q.get('vs'));if(vi>=0&&S.team>=0&&vi!==S.team)S.vs=vi;
   const gm=(q.get('game')||'').toLowerCase();if(gm){const k=FIX.findIndex(f=>f.hs!=null&&`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase()===gm);if(k>=0)URLGM=k}}
 let URLGM=null;   // a game from a shared link, opened once the page is drawn
-function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(cmpOn())q.set('vs',slug(TEAMS[S.vs]));if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);if(S.ch)q.set('trained-in-ch',S.ch==='y'?'yes':'no');if(S.gp)q.set('games',S.gp);if(S.ts!=='ppg')q.set('teamstat',S.ts);if(GMZ!=null&&FIX[GMZ]){const f=FIX[GMZ];q.set('game',`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase())}
+function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(cmpOn())q.set('vs',slug(TEAMS[S.vs]));if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);if(S.ch)q.set('trained-in-ch',S.ch==='y'?'yes':'no');if(S.gp)q.set('games',S.gp);if(S.q.trim())q.set('name',S.q.trim());if(S.ts!=='ppg')q.set('teamstat',S.ts);if(GMZ!=null&&FIX[GMZ]){const f=FIX[GMZ];q.set('game',`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase())}
   const u=location.pathname+(q.toString()?'?'+q.toString():'')+location.hash;if(u!==location.pathname+location.search+location.hash)try{history.replaceState(null,'',u)}catch(e){}}
 let VTEAM=null;   // team at the last update: a change of main team resets the comparison (not on first load, so shared links keep it)
 function update(){
@@ -1379,8 +1385,8 @@ function update(){
     if(on){fs.innerHTML='<option value="-1">No comparison</option>'+TEAMS.map((t,i)=>i===S.team?'':`<option value="${i}">${esc(t)}</option>`).join('');fs.value=S.vs}
     fs.classList.toggle('act',cmpOn())}
   document.getElementById('fTeam').classList.toggle('act',S.team>=0);document.documentElement.classList.toggle('teamsel',S.team>=0);
-  const na=(S.team>=0)+cmpOn()+!!S.cit+(S.pos!=='A')+!!S.age+!!S.ch+(S.gp>0);
-  for(const [id,on] of [['fCh',!!S.ch],['fCit',!!S.cit],['fPos',S.pos!=='A'],['fAge',!!S.age]])document.getElementById(id).classList.toggle('act',on);
+  const na=(S.team>=0)+cmpOn()+!!S.cit+(S.pos!=='A')+!!S.age+!!S.ch+(S.gp>0)+!!S.q.trim();
+  for(const [id,on] of [['fQ',!!S.q.trim()],['fCh',!!S.ch],['fCit',!!S.cit],['fPos',S.pos!=='A'],['fAge',!!S.age]])document.getElementById(id).classList.toggle('act',on);
   document.getElementById('fClr').disabled=!na;document.getElementById('fTogL').textContent='Filters'+(na?` · ${na} active`:'');
   document.getElementById('title').textContent=plOn()?`See how ${flabel()} are doing in NLB Women 2026-27`:cmpOn()?`See how ${TEAMS[S.team]} compares with ${TEAMS[S.vs]} in NLB Women 2026-27`:S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:'NLB Women 2026‑27 · season to date';
   // team-level sections (standings race, results) are hidden while a player filter (citizenship, position, age) is on
@@ -1405,11 +1411,13 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   const gs=document.getElementById('fGp'),gv=document.getElementById('fGpV');gs.max=d3.max(D,p=>p.gp)||10;
   gs.oninput=()=>{S.gp=+gs.value;gv.textContent=S.gp;update()};
   document.querySelectorAll('#tsT button').forEach(b=>b.onclick=()=>{S.ts=b.dataset.k;teamStats();toURL()});
-  const pq=document.getElementById('plQ');pq.oninput=()=>{S.q=pq.value;players()};
+  // player name: the filter box and the players table's search box are the same filter
+  let QT=null;const setQ=v=>{S.q=v;for(const id of ['fQ','plQ']){const b=document.getElementById(id);if(b.value!==v)b.value=v}clearTimeout(QT);QT=setTimeout(update,200)};
+  for(const id of ['fQ','plQ'])document.getElementById(id).oninput=e=>setQ(e.target.value);
   const sel=document.getElementById('fTeam');sel.innerHTML='<option value="-1">All teams</option>'+TEAMS.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
   sel.onchange=e=>{S.team=+e.target.value;update()};
   document.getElementById('fVsF').onchange=e=>{S.vs=+e.target.value;update()};
-  document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0});sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
+  document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0,q:''});for(const id of ['fQ','plQ'])document.getElementById(id).value='';sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
   fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();if(URLGM!=null)gmOpen(URLGM);
   {const tw=()=>document.getElementById('news').style.setProperty('--tw',document.getElementById('title').getBoundingClientRect().width+'px');tw();addEventListener('resize',tw);}   // the note: at most the title's width
