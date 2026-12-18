@@ -1,0 +1,181 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:USY Bisonnes – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 1-BCZ-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260926T140000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs USY Bisonnes 53–62 (NLB Women\, Day 1)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 2-VIL-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs USY Bisonnes 53–62 (NLB Women\, Day 2)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 3-USY-LDG
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261011T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs Lionnes de Genève pwd by Grand-Saconnex 59–68 (
+ NLB Women\, Day 3)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 4-USY-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261018T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs Bellinzona 79–61 (NLB Women\, Day 4)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 5-BLO-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261024T140000
+DURATION:PT2H
+SUMMARY:Blonay Basket vs USY Bisonnes 45–57 (NLB Women\, Day 5)
+LOCATION:Blonay
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 6-USY-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261101T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs BC Arlesheim 73–56 (NLB Women\, Day 6)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 7-NBF-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T180000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs USY Bisonnes 70–61 (NLB Women\, 
+ Day 7)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 8-USY-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261114T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs Sion Basket 58–96 (NLB Women\, Day 8)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 9-ELF-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261129T130000
+DURATION:PT2H
+SUMMARY:Elfic Fribourg Génération vs USY Bisonnes 101–45 (NLB Women\, 
+ Day 9)
+LOCATION:Fribourg
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 10-RIV-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261205T160000
+DURATION:PT2H
+SUMMARY:Riva Basket vs USY Bisonnes 85–24 (NLB Women\, Day 10)
+LOCATION:Riva San Vitale
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 11-USY-LPB
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261213T173000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs Lausanne Prilly Basket 70–64 (NLB Women\, Day 11
+ )
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 12-USY-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261220T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs BC Fémina Bern (NLB Women\, Day 12)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 14-MUR-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270116T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs USY Bisonnes (NLB Women\, Day 14)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 13-MAR-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270122T204500
+DURATION:PT2H
+SUMMARY:Martigny Basket vs USY Bisonnes (NLB Women\, Day 13)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+BEGIN:VEVENT
+UID:USY-NLB Women-Day 15-USY-BCW
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270131T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs BC Winterthur (NLB Women\, Day 15)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=usy-bisonnes
+END:VEVENT
+END:VCALENDAR

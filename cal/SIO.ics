@@ -1,0 +1,179 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sion Basket – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 1-SIO-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260927T130000
+DURATION:PT2H
+SUMMARY:Sion Basket vs Citroën Muraltese 69–52 (NLB Women\, Day 1)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 2-BCF-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Sion Basket 44–99 (NLB Women\, Day 2)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 3-RIV-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261010T160000
+DURATION:PT2H
+SUMMARY:Riva Basket vs Sion Basket 78–55 (NLB Women\, Day 3)
+LOCATION:Riva San Vitale
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 4-SIO-LPB
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261017T173000
+DURATION:PT2H
+SUMMARY:Sion Basket vs Lausanne Prilly Basket 71–48 (NLB Women\, Day 4)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 5-SIO-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261024T173000
+DURATION:PT2H
+SUMMARY:Sion Basket vs Villars Basket 65–43 (NLB Women\, Day 5)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 6-NBF-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261101T140000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs Sion Basket 77–63 (NLB Women\, D
+ ay 6)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 8-USY-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261114T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs Sion Basket 58–96 (NLB Women\, Day 8)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 9-SIO-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261129T160000
+DURATION:PT2H
+SUMMARY:Sion Basket vs BC Arlesheim 76–55 (NLB Women\, Day 9)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 10-BCW-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261206T130000
+DURATION:PT2H
+SUMMARY:BC Winterthur vs Sion Basket 31–86 (NLB Women\, Day 10)
+LOCATION:Winterthur
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 11-BEL-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261212T163000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Sion Basket 80–64 (NLB Women\, Day 11)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 7-SIO-LDG
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261216T204500
+DURATION:PT2H
+SUMMARY:Sion Basket vs Lionnes de Genève pwd by Grand-Saconnex (NLB Women
+ \, Day 7)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 12-SIO-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261219T173000
+DURATION:PT2H
+SUMMARY:Sion Basket vs BC Zürich 93 Lions (NLB Women\, Day 12)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 14-ELF-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270117T130000
+DURATION:PT2H
+SUMMARY:Elfic Fribourg Génération vs Sion Basket (NLB Women\, Day 14)
+LOCATION:Fribourg
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 13-SIO-BLO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270121T204500
+DURATION:PT2H
+SUMMARY:Sion Basket vs Blonay Basket (NLB Women\, Day 13)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:SIO-NLB Women-Day 15-SIO-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270131T160000
+DURATION:PT2H
+SUMMARY:Sion Basket vs Martigny Basket (NLB Women\, Day 15)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=sion-basket
+END:VEVENT
+END:VCALENDAR

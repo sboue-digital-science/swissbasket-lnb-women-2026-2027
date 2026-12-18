@@ -1,0 +1,180 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BC Fémina Bern – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 1-NBF-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260927T140000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs BC Fémina Bern 92–37 (NLB Women
+ \, Day 1)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 2-BCF-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Sion Basket 44–99 (NLB Women\, Day 2)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 4-BCF-BLO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261017T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Blonay Basket 64–78 (NLB Women\, Day 4)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 5-BCF-BCW
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261025T130000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs BC Winterthur 49–56 (NLB Women\, Day 5)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 6-MAR-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261031T190000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs BC Fémina Bern 91–37 (NLB Women\, Day 6)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 7-BCF-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Villars Basket 57–65 (NLB Women\, Day 7)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 8-RIV-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261114T160000
+DURATION:PT2H
+SUMMARY:Riva Basket vs BC Fémina Bern 71–44 (NLB Women\, Day 8)
+LOCATION:Riva San Vitale
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 9-BCF-LDG
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261128T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Lionnes de Genève pwd by Grand-Saconnex 68–9
+ 8 (NLB Women\, Day 9)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 10-BCF-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261205T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Bellinzona 55–77 (NLB Women\, Day 10)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 11-ELF-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261213T130000
+DURATION:PT2H
+SUMMARY:Elfic Fribourg Génération vs BC Fémina Bern 80–49 (NLB Women\
+ , Day 11)
+LOCATION:Fribourg
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 12-USY-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261220T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs BC Fémina Bern (NLB Women\, Day 12)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 14-BCA-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270115T203000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs BC Fémina Bern (NLB Women\, Day 14)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 13-BCF-LPB
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270121T203000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Lausanne Prilly Basket (NLB Women\, Day 13)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 3-BCZ-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270122T194500
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs BC Fémina Bern (NLB Women\, Day 3)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+BEGIN:VEVENT
+UID:BCF-NLB Women-Day 15-BCF-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270130T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Citroën Muraltese (NLB Women\, Day 15)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-femina-bern
+END:VEVENT
+END:VCALENDAR

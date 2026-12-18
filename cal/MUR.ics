@@ -1,0 +1,182 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Citroën Muraltese – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 1-SIO-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260927T130000
+DURATION:PT2H
+SUMMARY:Sion Basket vs Citroën Muraltese 69–52 (NLB Women\, Day 1)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 2-MUR-RIV
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Riva Basket 32–62 (NLB Women\, Day 2)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 3-LPB-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261010T140000
+DURATION:PT2H
+SUMMARY:Lausanne Prilly Basket vs Citroën Muraltese 54–63 (NLB Women\, 
+ Day 3)
+LOCATION:Prilly
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 4-MUR-ELF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261017T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Elfic Fribourg Génération 66–62 (NLB Wom
+ en\, Day 4)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 5-MUR-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261024T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Nyon Basket Féminin Espoirs 81–52 (NLB Wo
+ men\, Day 5)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 6-BCW-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261031T143000
+DURATION:PT2H
+SUMMARY:BC Winterthur vs Citroën Muraltese 48–67 (NLB Women\, Day 6)
+LOCATION:Winterthur
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 7-MUR-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Martigny Basket 73–66 (NLB Women\, Day 7)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 8-BCA-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261115T150000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs Citroën Muraltese 58–65 (NLB Women\, Day 8)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 9-MUR-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261128T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Villars Basket 62–42 (NLB Women\, Day 9)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 10-MUR-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261205T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs BC Zürich 93 Lions 61–49 (NLB Women\, Day
+  10)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 11-LDG-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261212T143000
+DURATION:PT2H
+SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Citroën Muraltese 62
+ –53 (NLB Women\, Day 11)
+LOCATION:Grand-Saconnex
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 12-MUR-BLO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261219T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Blonay Basket (NLB Women\, Day 12)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 13-BEL-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270109T173000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Citroën Muraltese (NLB Women\, Day 13)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 14-MUR-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270116T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs USY Bisonnes (NLB Women\, Day 14)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+BEGIN:VEVENT
+UID:MUR-NLB Women-Day 15-BCF-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270130T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Citroën Muraltese (NLB Women\, Day 15)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=citroen-muraltese
+END:VEVENT
+END:VCALENDAR

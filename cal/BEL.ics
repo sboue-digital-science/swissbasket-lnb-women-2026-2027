@@ -1,0 +1,180 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bellinzona – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 1-BEL-ELF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260926T173000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Elfic Fribourg Génération 87–63 (NLB Women\, Day
+  1)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 2-MAR-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T160000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs Bellinzona 74–69 (NLB Women\, Day 2)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 3-BEL-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261010T173000
+DURATION:PT2H
+SUMMARY:Bellinzona vs BC Arlesheim 79–93 (NLB Women\, Day 3)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 4-USY-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261018T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs Bellinzona 79–61 (NLB Women\, Day 4)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 5-BEL-LPB
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261025T150000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Lausanne Prilly Basket 77–72 (NLB Women\, Day 5)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 6-LDG-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261031T143000
+DURATION:PT2H
+SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Bellinzona 96–55 (NL
+ B Women\, Day 6)
+LOCATION:Grand-Saconnex
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 7-BLO-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T140000
+DURATION:PT2H
+SUMMARY:Blonay Basket vs Bellinzona 58–104 (NLB Women\, Day 7)
+LOCATION:Blonay
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 8-BEL-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261114T160000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Nyon Basket Féminin Espoirs 75–68 (NLB Women\, Da
+ y 8)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 9-BEL-BCW
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261129T160000
+DURATION:PT2H
+SUMMARY:Bellinzona vs BC Winterthur 84–50 (NLB Women\, Day 9)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 10-BCF-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261205T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Bellinzona 55–77 (NLB Women\, Day 10)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 11-BEL-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261212T163000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Sion Basket 80–64 (NLB Women\, Day 11)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 12-RIV-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261219T160000
+DURATION:PT2H
+SUMMARY:Riva Basket vs Bellinzona (NLB Women\, Day 12)
+LOCATION:Riva San Vitale
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 13-BEL-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270109T173000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Citroën Muraltese (NLB Women\, Day 13)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 14-BCZ-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270116T170000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs Bellinzona (NLB Women\, Day 14)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+BEGIN:VEVENT
+UID:BEL-NLB Women-Day 15-BEL-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270130T173000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Villars Basket (NLB Women\, Day 15)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bellinzona
+END:VEVENT
+END:VCALENDAR

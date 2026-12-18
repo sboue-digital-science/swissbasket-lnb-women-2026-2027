@@ -206,11 +206,6 @@ footer{color:var(--ink2);font-size:13px}
 .evt{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin:10px 0 2px}.evt i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .pbtn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;text-decoration:underline dotted var(--ink2);text-underline-offset:3px}
 .pbtn:hover{text-decoration:underline solid}.pico{margin-left:4px;vertical-align:-1px;color:var(--ink2)}.pbtn:hover .pico{color:var(--ink)}
-#plzTabs{margin:4px 0 12px}
-.plhd{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.plhd h2{margin:0}.plhd .plinfo,.plhd .sub{grid-column:2}
-.plinfo .lg{margin-right:5px}
-@media(max-width:600px){.plav{width:40px!important;height:40px!important;font-size:15px!important}.plhd .plinfo,.plhd .sub{grid-column:1/-1}.plinfo{font-size:14px;margin-top:8px}}.plav{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;letter-spacing:.5px}
-.plinfo{margin:2px 0 6px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.plinfo .flag{margin-right:3px}
 .szbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 8px}.szbar .seg{margin:0}
 #szP{font:inherit;font-size:14px;height:34px;border-radius:17px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;max-width:100%}
 .szg{display:inline-flex;align-items:center;gap:6px}.szg i{width:120px!important;height:10px!important;border-radius:5px!important;display:inline-block}
@@ -242,6 +237,8 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 .rs{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px;font-variant-numeric:tabular-nums;table-layout:fixed;min-width:680px}
 .rs th{font-weight:600;font-size:12px;color:var(--ink2);padding:2px}
 .rs thead th{text-align:center}.rs thead th.hc{text-align:left;font-weight:400;font-size:12px;color:var(--ink2);white-space:normal;line-height:1.2}
+.rs thead th.hc{width:92px}   /* room for the rank, logo and code (two-digit ranks), so no code runs under the next cell */
+.rs td.up{white-space:normal;line-height:1.15}
 .rs tbody th{text-align:left;white-space:nowrap;width:64px;font-size:12px;color:var(--ink);font-weight:600}
 .rs td{text-align:center;padding:7px 2px;border-radius:5px;white-space:nowrap;cursor:default;transition:opacity .2s}
 /* results: home = light green, away = light orange (cells and team codes) */
@@ -257,12 +254,12 @@ html.teamsel .bar:not([style*="var(--lo)"]){box-shadow:0 0 0 .25px var(--hiLine)
 .rs thead th:not(.hc){border-radius:5px;padding:6px 2px!important}
 .rs .up{color:#1d1d1f;font-size:11.5px;background:light-dark(#d4d6db,#b9bcc3)}
 .rs .wc{font-weight:600}
-.rs .tw{background:var(--hi);color:var(--hiText,#fff);font-weight:600}
-.rs .tl{background:#fff;color:#111214;font-weight:600}.rs .vw{background:var(--vs);color:var(--vsText,#fff);font-weight:600}
+.rs .tw{background:var(--hiCell,var(--hi));color:var(--hiText,#fff);font-weight:600}
+.rs .tl{background:#fff;color:#111214;font-weight:600}.rs .vw{background:var(--vsCell,var(--vs));color:var(--vsText,#fff);font-weight:600}
 .rs tbody th.on2,.rs thead th.on2:not(.hc){font-weight:700;box-shadow:inset 0 0 0 2px var(--vs)}.rs tbody th.on2{box-shadow:inset 0 0 0 2px var(--vs),-4px 0 0 0 var(--bg),4px 0 0 0 var(--bg)}
 .rs td.mg{padding:0;background:none}.rs td.mg>div{padding:6px 2px;border-radius:5px}.rs td.mg>div+div{margin-top:3px}
 .rs td.x{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
-.rs .dim{opacity:.22}.rs tbody th.on,.rs thead th.on:not(.hc){font-weight:700;box-shadow:inset 0 0 0 2px var(--hi)}
+.rs .dim{opacity:1;background:var(--plane)!important;color:var(--ink2)!important;font-weight:400!important;box-shadow:none!important}.rs .dim .gsb,.rs .dim .rtime{color:inherit!important;font-weight:inherit!important}   /* games of other teams in a comparison: plain grey, still readable (was faded to 22%) */.rs tbody th.on,.rs thead th.on:not(.hc){font-weight:700;box-shadow:inset 0 0 0 2px var(--hi)}
 
 .shg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px;margin:0 auto}
 #shPl,#shMin,#shPts{min-height:230px}@media(max-width:600px){#shPl,#shMin,#shPts{min-height:150px}}
@@ -405,15 +402,21 @@ header .tourb{color:#d9a95b}
 #gmzT{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:22px;line-height:1.2}
 .gmt{display:inline-flex;align-items:center;gap:6px}.gmt .lg{width:26px;height:26px;margin:0}.gms{font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:0 0 0 1px var(--line)}
 .gmsub{font-style:normal!important;color:var(--ink2);margin-top:6px}.gmlk{display:inline-flex;vertical-align:middle;margin-left:6px}.gmlk .rgls{display:inline-flex;gap:10px;margin:0}
-#gmzX{font:inherit;font-size:14px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;flex:none}#gmzX:hover{opacity:.85}#gmzX:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+#plzX,#gmzX{font:inherit;font-size:14px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;flex:none}#plzX:hover,#gmzX:hover{opacity:.85}#plzX:focus-visible,#gmzX:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
 .gmhd{font-size:15px;margin:18px 0 8px}
 .gmq{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}.gmq th,.gmq td{padding:6px 10px;text-align:center;border-bottom:1px solid var(--line)}.gmq tbody th{text-align:left;white-space:nowrap}.gmq .lg{width:18px;height:18px;vertical-align:-4px;margin:0 5px}
 .gmq td.gw{font-weight:700}.gmq td.gw2{font-weight:700;border-left:1px solid var(--line)}
+.plhd{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.plhd h2{margin:0}.plhd .plinfo,.plhd .sub{grid-column:2}
+.plav{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;letter-spacing:.5px;grid-row:span 3;box-shadow:0 0 0 1px var(--line)}
+.plinfo{margin:2px 0 6px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.plinfo .lg{width:18px;height:18px;margin-right:5px;vertical-align:-4px}.plinfo .flag{margin-right:3px}.plinfo a{color:inherit}
+#plzTabs{margin:4px 0 12px}.plk{margin:0 0 4px;font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}.plk i{display:inline-block;width:18px;border-top:2px dashed var(--ink)}.plzw{overflow-x:auto}.plzw svg{display:block}.plg{cursor:pointer}.plg:hover rect[fill="transparent"],.plg:focus-visible rect[fill="transparent"]{fill:var(--grid)}.plg:focus{outline:none}
+.pbtn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;text-decoration:underline dotted var(--ink2);text-underline-offset:3px}.pbtn:hover{text-decoration:underline solid}
+@media(max-width:600px){.plav{width:44px;height:44px;font-size:19px;letter-spacing:0;grid-row:auto}.plhd .plinfo,.plhd .sub{grid-column:1/-1}.plinfo{font-size:14px;margin-top:8px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){#gmzT{font-size:18px}.gmq th,.gmq td{padding:5px 6px}}
-@media(min-width:900px) and (hover:hover){#gmz{inset:5vh auto;left:50%;transform:translateX(-50%);width:min(90vw,760px);height:fit-content;max-height:90vh;border-radius:14px;box-shadow:0 0 0 100vmax rgba(10,11,14,.55),0 20px 60px rgba(0,0,0,.35);padding:22px 28px;z-index:82}
-  :root[data-theme=dark] #gmz{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 0 100vmax rgba(255,255,255,.3)}}
-@media(min-width:900px) and (hover:hover) and (prefers-color-scheme:dark){:root:not([data-theme=light]) #gmz{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 0 100vmax rgba(255,255,255,.3)}}
+@media(min-width:900px) and (hover:hover){#plz,#gmz{inset:5vh auto;left:50%;transform:translateX(-50%);width:min(90vw,760px);height:fit-content;max-height:90vh;border-radius:14px;box-shadow:0 0 0 100vmax rgba(10,11,14,.55),0 20px 60px rgba(0,0,0,.35);padding:22px 28px;z-index:82}
+  :root[data-theme=dark] #plz,:root[data-theme=dark] #gmz{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 0 100vmax rgba(255,255,255,.3)}}
+@media(min-width:900px) and (hover:hover) and (prefers-color-scheme:dark){:root:not([data-theme=light]) #plz,:root:not([data-theme=light]) #gmz{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 0 100vmax rgba(255,255,255,.3)}}
 /* what's new: a closable note under the title (as on SBLW) */
 .news{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:8px 10px 8px 12px;border-radius:10px;background:rgba(46,166,255,.14);border:1px solid rgba(46,166,255,.45);color:var(--bandink);font-size:14px;max-width:820px}@media (min-width:900px){.news{width:fit-content;max-width:var(--tw,100%)}}
 .news b{color:#7cc8ff;flex:none}.news span{flex:1}.news button{flex:none;font:inherit;font-size:16px;line-height:1;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--bandink);cursor:pointer}.news button:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
@@ -447,6 +450,17 @@ header .tourb{color:#d9a95b}
 .hirs .hitr .hiv{font-weight:400}.hitr.best .hitn,.hirs .hitr.best .hiv{font-weight:700}   /* two teams: the better one in bold */
 @media(max-width:900px){.hirs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.hig2{grid-template-columns:1fr}.hirs{grid-template-columns:1fr}}
+.nxcal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 12px;font-size:13.5px;color:var(--ink2)}.nxcal a{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:4px 12px}.nxcal a:hover{border-color:var(--ink2)}.nxcal a:focus-visible{outline:2px solid var(--hint);outline-offset:2px}.nxcal svg{flex:none}
+/* tablets and computers: once scrolled down, the filters fold into one line (the Filters button, the active filters as chips,
+   the section links); the button opens them again. Phones already work this way. */
+@media(min-width:701px){
+.fbar.mini{padding-top:6px;padding-bottom:6px}
+.fbar.mini .ftog{display:inline-flex;width:auto;gap:10px;align-items:center;height:34px;padding:0 12px;font:inherit;font-size:14px;font-weight:600;color:var(--bandink);background:#1f2025;border:1px solid #3a3b40;border-radius:8px;cursor:pointer;vertical-align:middle}
+.fbar.mini .ftog .chev{display:flex;transition:transform .2s}.fbar.mini.open .ftog .chev{transform:rotate(180deg)}.fbar.mini .ftog .chev svg{width:18px;height:18px}
+.fbar.mini:not(.open) .filters{display:none}.fbar.mini.open .filters{margin-top:10px;max-height:calc(100vh - 120px);overflow-y:auto}
+.fbar.mini:not(.open) .ftags:not([hidden]){display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:10px;vertical-align:middle}
+.fbar.mini .snav{margin-top:6px;padding-top:6px}}
+.nxday{color:var(--ink);font-weight:700}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
@@ -484,6 +498,7 @@ header .tourb{color:#d9a95b}
   <div class="card" id="nxCard" hidden>
     <h2 id="nxH">Next games</h2>
     <p class="sub" id="nxS"></p>
+    <p class="nxcal" id="nxCal" hidden></p>
     <div class="nxgs" id="nxG"></div>
     <div id="nxMo"></div>
   </div>
@@ -653,7 +668,7 @@ const TSTEPS=[
   {t:'More to explore',x:()=>'Scoring by quarter; form, home and away, close games and the strength of schedule; each roster’s size, age, height and players trained in Switzerland; and the players’ age and height.',
    el:()=>{const n=document.getElementById('snav'),a=['#qCard','#fmCard','#rpCard','#tmCard'].map(h=>n.querySelector(`a[href="${h}"]`)).filter(a=>a&&a.getClientRects().length);return a.length?a:n},
    prep:()=>{const n=document.getElementById('snav'),a=n.querySelector('a[href="#qCard"]');if(a&&n.scrollWidth>n.clientWidth){const x=n.scrollLeft;n.scrollLeft=a.offsetLeft-12;return()=>{n.scrollLeft=x}}}},
-  {t:'Sort the tables',x:()=>`${TAPC()} any column title to sort; the sorted column is highlighted, and the rank shows each player’s place among all the league’s players. A name opens the player’s profile.`,el:()=>{const w=document.querySelector('#plCard .stw').getBoundingClientRect(),th=[...document.querySelectorAll('#plT thead th')].filter(c=>{const r=c.getBoundingClientRect();return r.width&&r.left>=w.left-1&&r.right<=w.right+1});return th.length?th:document.querySelector('#plT thead tr')}},   // the column titles in view
+  {t:'Sort the tables',x:()=>`${TAPC()} any column title to sort; the sorted column is highlighted, and the rank shows each player’s place among all the league’s players. A name opens her points and 3-pointers game by game.`,el:()=>{const w=document.querySelector('#plCard .stw').getBoundingClientRect(),th=[...document.querySelectorAll('#plT thead th')].filter(c=>{const r=c.getBoundingClientRect();return r.width&&r.left>=w.left-1&&r.right<=w.right+1});return th.length?th:document.querySelector('#plT thead tr')}},   // the column titles in view
   {t:'Find a player',x:()=>'Type a name to find a player.',el:()=>document.getElementById('plQ')},
   {t:'Season highs',x:()=>`The best single games of the season: the players’ points and 3-pointers made, and each team’s records. With a team selected, its lines are in its colour; ${tapc()} a name to find her in the Players table, a date for the game details.`,el:()=>document.getElementById('hiCard')},
   // phones only: the tables show a short set of columns
@@ -892,7 +907,7 @@ function results(){
     ix.map(h=>`<tr><th scope="row" class="${hc(h)}" title="${esc(TEAMS[h])}"><span class="rlgc"><b class="rkn">${RKT.get(h)??''}</b>${LOGO(h)}${esc(nm(h))}</span></th>${ix.map(a=>{if(a===h)return`<td class="x${dim(h,a)}"></td>`;
       const gl=(g.get(h+'-'+a)||[]).sort((x,y)=>(x.date||'9').localeCompare(y.date||'9'));if(!gl.length)return`<td class="up${dim(h,a)}">–</td>`;
       const one=f=>{const k=FIX.indexOf(f);
-        if(f.hs==null)return[`up${dim(h,a)}`,'',`${f.date?ddm(pdate(f.date)):'Date tbc'}${lk(f)}`,k];   // links too, as soon as basketplan lists them
+        if(f.hs==null)return[`up${dim(h,a)}`,'',`${f.date?ddm(pdate(f.date)):'Date to be set'}${lk(f)}`,k];   // links too, as soon as basketplan lists them
         // selected team's games: its colour when it won, charcoal when it lost; no team selected: the winner's club colour
         const mine=sel>=0&&(h===sel||a===sel),won=mine&&((h===sel)===(f.hs>f.as)),wi=f.hs>f.as?h:a,wc=TSEL[TCODE[wi]];
         const sb=`<button type="button" class="gsb" data-g="${k}" aria-label="Game details: ${esc(TEAMS[h])} ${f.hs}–${f.as} ${esc(TEAMS[a])}">${f.hs}–${f.as}</button>`;   // the score opens the game details
@@ -912,9 +927,9 @@ function results(){
   T.querySelectorAll('thead th[title]').forEach((th,a)=>{th.style.cursor='pointer';th.onclick=()=>pickTeam(ix[a])});
   // text on the team colour: white or near-black, whichever reads better
   if(sel>=0){const pr=document.createElement('i');pr.style.color='var(--hi)';T.appendChild(pr);const m=getComputedStyle(pr).color.match(/\d+/g).map(Number);pr.remove();
-    const L=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}),lum=.2126*L[0]+.7152*L[1]+.0722*L[2];T.style.setProperty('--hiText',lum>.25?'#111214':'#fff');
+    const L=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}),lum=.2126*L[0]+.7152*L[1]+.0722*L[2];T.style.setProperty('--hiText',lum>.25?'#111214':'#fff');T.style.setProperty('--hiCell',lum<=.25&&lum>.17?'color-mix(in srgb,var(--hi) 80%,#000)':'var(--hi)');   // white text below 4.5:1 on the club colour: the cell a shade darker
     const pv=document.createElement('i');pv.style.color='var(--vs)';T.appendChild(pv);const mv=getComputedStyle(pv).color.match(/\d+/g).map(Number);pv.remove();
-    const Lv=mv.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});T.style.setProperty('--vsText',.2126*Lv[0]+.7152*Lv[1]+.0722*Lv[2]>.25?'#111214':'#fff')}
+    const Lv=mv.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});const lv=.2126*Lv[0]+.7152*Lv[1]+.0722*Lv[2];T.style.setProperty('--vsText',lv>.25?'#111214':'#fff');T.style.setProperty('--vsCell',lv<=.25&&lv>.17?'color-mix(in srgb,var(--vs) 80%,#000)':'var(--vs)')}
   const np=FP.filter(f=>f.hs!=null).length,sw=c=>`<i style="background:color-mix(in srgb,var(--${c}) ${c==='hi'?28:70}%,transparent)"></i>`;
   const fut=`<span><i style="background:light-dark(#d4d6db,#b9bcc3);box-shadow:inset 0 0 0 1px #9a9ca3"></i>Dates: games still to play</span><span>–: no game (each pair meets once)</span>`;
   if(sel>=0)document.getElementById('rsK').innerHTML=`<span><i style="background:var(--hi)"></i>${esc(TEAMS[sel])} won</span>`+(vs>=0?`<span><i style="background:var(--vs)"></i>${esc(TEAMS[vs])} won</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1px #9a9ca3"></i>Lost</span>`:`<span><i style="background:#fff;box-shadow:inset 0 0 0 1px #9a9ca3"></i>${esc(TEAMS[sel])} lost</span>`)+fut;
@@ -941,7 +956,7 @@ function resList(FP,sel,vs=-1){
   const team=(t,side,w)=>`<button type="button" class="rtm ${side}${w?' w':''}" data-t="${t}" title="${esc(TEAMS[t])}">${side==='a'?esc(TCODE[t])+LOGO(t):LOGO(t)+esc(TCODE[t])}</button>`;
   const row=f=>{if(f.hs==null)return`<div class="rsr${mk(f)}">${team(f.h,'h')}<span class="rsc up">${f.date?dd(pdate(f.date))+(f.time?`<b class="rtime">${f.time}</b>`:''):'Date to be set'}</span>${team(f.a,'a')}${GLKS(f)||'<span></span>'}</div>`;
     const wi=f.hs>f.as?f.h:f.a,wc=TSEL[TCODE[wi]]||'var(--hi)';
-    return`<div class="rsr${mk(f)}">${team(f.h,'h',wi===f.h)}<button type="button" class="rsc gsb" data-g="${FIX.indexOf(f)}" style="background:${wc};color:${INK[wi]||'#fff'}" aria-label="Game details: ${esc(TEAMS[f.h])} ${f.hs}–${f.as} ${esc(TEAMS[f.a])}">${f.hs}–${f.as}</button>${team(f.a,'a',wi===f.a)}${GLKS(f)||'<span></span>'}</div>`};
+    return`<div class="rsr${mk(f)}">${team(f.h,'h',wi===f.h)}<button type="button" class="rsc gsb" data-g="${FIX.indexOf(f)}" style="background:${(INK[wi]||'#fff')==='#fff'&&TSEL[TCODE[wi]]&&lumOf(wc)>.17?`color-mix(in srgb,${wc} 80%,#000)`:wc};color:${INK[wi]||'#fff'}" aria-label="Game details: ${esc(TEAMS[f.h])} ${f.hs}–${f.as} ${esc(TEAMS[f.a])}">${f.hs}–${f.as}</button>${team(f.a,'a',wi===f.a)}${GLKS(f)||'<span></span>'}</div>`};
   const head=x=>{const ds=[...new Set(x.fs.filter(f=>f.date).map(f=>f.date))].sort();return`<h3>${esc(x.day)}${ds.length?' · '+ds.map(d=>dd(pdate(d))).join(', ')+' '+fy(pdate(ds[ds.length-1])):''}</h3>`};
   L.innerHTML=`<div class="tabs" role="group" aria-label="Played or still to play"><button type="button" data-k="pl" aria-pressed="${pl}">Played</button><button type="button" data-k="up" aria-pressed="${!pl}">To play</button></div>`+
     (show.length?show.map(x=>head(x)+x.fs.map(row).join('')).join(''):`<p class="empty">${pl?'No games played yet.':'No games left to play.'}</p>`)+
@@ -1117,7 +1132,15 @@ function mapDraw(o){   // o: {col(team) → its dot colour, bold(m) → true for
   return{cl,zoomed:!!MZT,groups:cl.filter(d=>d.grp).length};
 }
 let GEO=null,CITY=null;
+// the map is the slowest chart to draw (about a third of a full redraw on a phone) and sits at the bottom of the page:
+// it is drawn when it comes near the screen, and redrawn after a filter change only then
+let MAPDIRTY=false;
 function map(){
+  const card=document.getElementById('mapCard');card.hidden=!GEO||!CITY;if(card.hidden)return;
+  const c=document.getElementById('mapCard'),r=c.getBoundingClientRect();
+  if(r.top<innerHeight+800&&r.bottom>-800){MAPDIRTY=false;mapNow()}else MAPDIRTY=true}
+addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('mapCard');if(c&&'IntersectionObserver' in window)new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&MAPDIRTY){MAPDIRTY=false;mapNow()}},{rootMargin:'800px 0px'}).observe(c)});
+function mapNow(){
   const card=document.getElementById('mapCard');card.hidden=!GEO||!CITY;if(card.hidden)return;
   const vs=cmpOn()?S.vs:-1,pf=plOn()||S.gp>0,cnt=D.length?d3.rollup(D.filter(inSel),v=>v.length,p=>p.t):new Map(),on=S.team>=0||pf;
   // colours: each team's dot in its club colour; with a team selected, only it (and the compared team) in colour, the others grey;
@@ -1134,6 +1157,7 @@ function map(){
   document.getElementById('mpKey').innerHTML=on?(S.team>=0?`<span><i style="background:var(--hi)"></i>${LOGO(S.team)+esc(TEAMS[S.team])}</span>`:'<span>In club colours: teams with matching players</span>')+`${vs>=0?`<span><i style="background:var(--vs)"></i>${LOGO(vs)}${esc(TEAMS[vs])}</span>`:''}<span><i style="background:var(--lo)"></i>${S.team>=0?'Other teams':'None'}</span>`:'';
 }
 function players(){
+  const DIX=new Map(D.map((p,i)=>[p,i]));
   const txt=(p,k)=>k==='n'?p.fam+' '+p.first:k==='t'?TCODE[p.t]||'~':k==='pos'?p.pos.join('/'):k==='c'?p.c.join(' '):k==='other'?p.other.join('; '):k==='orig'?p.orig||'~':k==='ch'?(p.ch==null?'~':p.ch?'a':'b'):k==='nr'?(p.nr===''?'~':String(p.nr).padStart(3,'0')):'';
   const num=NUMK.has(PL.k),cmp=(a,b)=>{if(num){const x=pv(a,PL.k),y=pv(b,PL.k);if(x==null||y==null)return(x==null)-(y==null);return(x-y)*PL.dir}return txt(a,PL.k).localeCompare(txt(b,PL.k))*PL.dir};
   // rank among ALL players (whatever the filters), for the column the table is sorted by; ties share a rank
@@ -1141,7 +1165,7 @@ function players(){
   const q=S.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const ps=D.filter(p=>(inSel(p)||inVs(p))&&(!q||p.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))).sort((a,b)=>cmp(a,b)||a.n.localeCompare(b.n));
   const f1n=v=>v==null?'–':f1(v);
-  const cell=(p,k)=>k==='rk'?(RK.get(p)??'–'):k==='nr'?esc(p.nr||'–'):k==='n'?`<a class="pn" href="${p.url}" target="_blank" rel="noopener" title="${esc(p.n)}: profile on swiss.basketball"><span class="pfn">${esc(p.n)}</span><span class="psn">${esc(p.fam||p.n)}${p.first?' '+esc([...p.first.trim()][0])+'.':''}</span></a>${p.roster?'':' <small title="Not on the team’s current roster on swiss.basketball">(not on roster)</small>'}`:
+  const cell=(p,k)=>k==='rk'?(RK.get(p)??'–'):k==='nr'?esc(p.nr||'–'):k==='n'?`<button type="button" class="pn pbtn plo" data-i="${DIX.get(p)}" title="${esc(p.n)}: game by game"><span class="pfn">${esc(p.n)}</span><span class="psn">${esc(p.fam||p.n)}${p.first?' '+esc([...p.first.trim()][0])+'.':''}</span></button>${p.roster?'':' <small title="Not on the team’s current roster on swiss.basketball">(not on roster)</small>'}`:
     k==='t'?`<span class="nwr" title="${esc(TEAMS[p.t]||p.team)}">${p.t!=null?LOGO(p.t):''}${esc(p.t!=null?TCODE[p.t]:p.team)}</span>`:
     k==='age'?(p.age??'–'):k==='h'?(p.h||'–'):k==='gp'?p.gp:k==='pos'?`<span title="${p.pos.map(x=>POSL[x]||x).join(', ')}">${p.pos.join('/')||'–'}</span>`:k==='c'?flags(p):
     k==='ch'?(p.ch==null?'–':p.ch?'Yes':'No'):k==='shr'||k==='p3s'?(pv(p,k)==null?'–':Math.round(pv(p,k))+'%'):k==='pts'?p.pts:k==='ppg'?f1n(pv(p,'ppg')):k==='p3'?p.p3:k==='p3g'?f1n(pv(p,'p3g')):k==='ns'?p.seasons:k==='orig'?`<small>${esc(p.orig||'–')}</small>`:`<small>${esc(p.other.join('; '))}</small>`;
@@ -1156,7 +1180,7 @@ function players(){
   const nv=cmpOn()?ps.filter(p=>p.t===S.vs).length:0;
   document.getElementById('plS').textContent=`${ps.length-nv} ${(s=>ps.length-nv===1?s.replace(/^(player|guard|forward|center)s\b/,'$1'):s)(plOn()?flabel().replace(/ at .*/,'')+' ('+who()+')':who())}${S.team>=0?' at '+TEAMS[S.team]:''}`+(cmpOn()?` and ${nv} at ${TEAMS[S.vs]} for comparison (each team marked in its colour next to the name)`:'')+`. `+
     (num?`Rank: each player’s place among all ${D.length} players of the league for “${sl}” (sorted ${PL.dir<0?'highest':'lowest'} first), whatever the filters; players level share a rank. `:'Sort by a number column to see each player’s rank among all the league’s players. ')+
-    `Points and 3-pointers made: the “Statistiques” tab of each team’s page on swiss.basketball (per game: divided by the games listed there); share of team points: her points ÷ all her team’s players’ points; 3-pt share: points from 3-pointers ÷ her points. NLB games: games this season in the player’s profile. #, positions, trained in Switzerland and previous team: the team’s roster. Click a column title to sort, or a name to open the player’s profile.`;
+    `Points and 3-pointers made: the “Statistiques” tab of each team’s page on swiss.basketball (per game: divided by the games listed there); share of team points: her points ÷ all her team’s players’ points; 3-pt share: points from 3-pointers ÷ her points. NLB games: games this season in the player’s profile. #, positions, trained in Switzerland and previous team: the team’s roster. Click a column title to sort, or a name to see her points and 3-pointers game by game.`;
 }
 // ---- team statistics: per game, from the results (points, quarters) and the teams' Statistiques tab (3-pointers) ----
 const TGRP={ppg:'Scoring',qw:'Quarters and situations',l5:'Form and schedule',p3s:'Players'};
@@ -1354,6 +1378,9 @@ function shares(){
 const NXT=t=>{const c=d3.hsl(d3.rgb(...rgbOf(TCOL(TCODE[t])))),dk=themeNow()==='dark';c.l=dk?.15:.94;if(!(c.s>0))c.s=0;if(dk)c.s=Math.min(c.s,.4);return c.formatHex()};
 // the game-day pills of a list, all as wide as the widest (visible ones only)
 const EQP=el=>{const p=[...el.querySelectorAll('.cupb')];p.forEach(x=>x.style.minWidth='');const w=Math.max(0,...p.map(x=>x.offsetWidth));if(w)p.forEach(x=>x.style.minWidth=w+'px')};
+// "Today" / "Tomorrow" for a game's date (the visitor's own clock); the Next games cards are redrawn just after midnight
+const RELDAY=s=>{const f=d3.timeFormat('%Y-%m-%d'),n=new Date();return s===f(n)?'Today':s===f(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1))?'Tomorrow':null};
+(function atMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,5);setTimeout(()=>{try{nextGames()}catch(e){}atMidnight()},m-n)})();
 let NXA=null;   // the team whose full list of coming games is open ("See all")
 const DNUM=f=>parseInt(String(f.day||'').replace(/\D/g,''))||0;
 function nextGames(){
@@ -1373,15 +1400,18 @@ function nextGames(){
   const h2h=f=>{const M=FIX.filter(g=>g.hs!=null&&((g.h===f.h&&g.a===f.a)||(g.h===f.a&&g.a===f.h))).sort((a,b)=>a.date.localeCompare(b.date));
     return M.length?'Meetings so far: '+M.map(g=>{const bw=(t,w)=>w?`<b>${esc(TCODE[t])}</b>`:esc(TCODE[t]);   // the winner in bold
       return`<button type="button" class="nxg" data-k="${FIX.indexOf(g)}">${bw(g.h,g.hs>g.as)} ${g.hs}–${g.as} ${bw(g.a,g.as>g.hs)}</button> (${fdate(pdate(g.date))})`}).join(', '):'First meeting this season.'};
-  document.getElementById('nxMo').innerHTML='';
+  document.getElementById('nxMo').innerHTML='';document.getElementById('nxCal').hidden=true;
   if(!G.length){document.getElementById('nxH').textContent=`Next games: ${TEAMS[sel]}`;document.getElementById('nxS').textContent='No more games scheduled for this team yet.';document.getElementById('nxG').innerHTML='';card.hidden=false;return}
-  const Gd=G.filter(f=>f.date),nT=G.length-Gd.length,ds=[...new Set(Gd.map(f=>dd(pdate(f.date))))];
+  const Gd=G.filter(f=>f.date),nT=G.length-Gd.length,ds=[...new Set(Gd.map(f=>(RELDAY(f.date)||'').toLowerCase()||dd(pdate(f.date))))];
   document.getElementById('nxH').textContent=TM?`Next games: ${TEAMS[sel]}`:'Next games';
   document.getElementById('nxS').textContent=`${G.length} game${G.length>1?'s':''}, ${TM?(Gd.length?`${Gd.length>1?'from':'on'} ${ds[0]}${Gd.length>1?' to '+ds[ds.length-1]:''}`:'')+(nT?`${Gd.length?', and ':''}${nT} with the date to be set`:''):ds.length>1?ds.slice(0,-1).join(', ')+' and '+ds[ds.length-1]:ds[0]}. Rank, record and last five results of each team, its top scorer (points per game) and the teams’ meetings so far.`;
-  document.getElementById('nxG').innerHTML=(TM?G:G.sort((a,b)=>mine(b)-mine(a)||tsort(a,b))).map(f=>`<div class="nxm${mine(f)&&!TM?' on':''}"${TSEL[TCODE[f.h]]?` style="background:${NXT(f.h)}"`:''}><div class="nxw">${f.day?`<span class="cupb">${esc(f.day)}</span> `:''}${f.date?dd(pdate(f.date)):'Date to be set'}${f.time?' · '+f.time:''} · at ${esc(TEAMS[f.h])}${GLKS(f)?' '+GLKS(f):''}</div>
+  document.getElementById('nxG').innerHTML=(TM?G:G.sort((a,b)=>mine(b)-mine(a)||tsort(a,b))).map(f=>`<div class="nxm${mine(f)&&!TM?' on':''}"${TSEL[TCODE[f.h]]?` style="background:${NXT(f.h)}"`:''}><div class="nxw">${f.day?`<span class="cupb">${esc(f.day)}</span> `:''}${f.date?(RELDAY(f.date)?`<b class="nxday">${RELDAY(f.date)}</b>`:dd(pdate(f.date))):'Date to be set'}${f.time?' · '+f.time:''} · at ${esc(TEAMS[f.h])}${GLKS(f)?' '+GLKS(f):''}</div>
     <div class="nxv">${side(f.h)}<span class="nxvs" aria-hidden="true">vs</span>${side(f.a)}</div><div class="nxh">${h2h(f)}</div></div>`).join('');
   card.querySelectorAll('.nxt').forEach(b=>b.onclick=()=>pickTeam(+b.dataset.t));
   card.querySelectorAll('.nxg').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.k));
+  // a team selected: its calendar file (rebuilt by each refresh): subscribe in a calendar app (follows date changes) or download it
+  {const c=document.getElementById('nxCal');c.hidden=!TM;if(TM){const u=new URL('cal/'+TCODE[sel]+'.ics',location.href),ic='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    c.innerHTML=`<span>${esc(TEAMS[sel])}’s games in your calendar:</span><a href="${u.href.replace(/^https?:/,'webcal:')}" title="Your calendar app follows date and time changes">${ic}Subscribe</a><a href="${u.href}" download="${TCODE[sel]}.ics" title="A copy of the games as they are today">${ic}Download (.ics)</a>`}}
   // a team's next 4 games; "See all" opens every game still to play, those without a date at the end
   if(TM&&ALL.length>4){const mo=document.getElementById('nxMo'),op=NXA===sel;mo.innerHTML=`<button type="button" class="rsmore" aria-expanded="${op}">${op?'Show fewer':`See all ${ALL.length} games`}</button>`;
     mo.firstChild.onclick=()=>{NXA=op?null:sel;nextGames();if(op)card.scrollIntoView({block:'nearest'})}}
@@ -1400,6 +1430,40 @@ function gmOpen(k){
   document.getElementById('gmzC').innerHTML=qt?`<h3 class="gmhd">Score by quarter</h3>${qt}`:'<p class="note">No quarter scores for this game.</p>';
   o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;document.getElementById('gmzX').focus({preventScroll:true});toURL();
 }
+// ---- player popup: her points and 3-pointers made game by game (from the score sheets), opened from any player name ----
+let PLZ=null,PLK='pts';
+document.addEventListener('click',e=>{const b=e.target.closest('.plo');if(b){e.preventDefault();plOpen(+b.dataset.i)}});
+function plOpen(i,k){
+  const p=D[i];if(!p)return;PLZ=i;if(k)PLK=k;hideTip();const o=document.getElementById('plz'),t=p.t;
+  const bg=TSEL[TCODE[t]]||'#888',av=document.getElementById('plzA');av.style.background=bg;{const L=lumOf(bg);av.style.color=(1.05/(L+.05))>=((L+.05)/.056)?'#fff':'#111214'}   // the text colour with more contrast
+  av.textContent=p.nr!==''&&p.nr!=null?'#'+p.nr:[p.first,p.fam].filter(Boolean).map(w=>w[0]).join('').toUpperCase();
+  document.getElementById('plzT').textContent=[p.first,p.fam].filter(Boolean).join(' ')||p.n;
+  const PN={PG:'Point guard',SG:'Shooting guard',SF:'Small forward',PF:'Power forward',C:'Center'};
+  document.getElementById('plzI').innerHTML=[t!=null?`<span>${LOGO(t)}${esc(TEAMS[t])}</span>`:'',p.age?`<span>${p.age} years</span>`:'',p.h?`<span>${p.h} cm</span>`:'',p.pos.length?`<span title="${esc(p.pos.map(x=>PN[x]||x).join(', '))}">${esc(p.pos.join('/'))}</span>`:'',p.c.length?`<span>${flags(p)} ${esc(p.c.map(c=>CN[c]||c).join(', '))}</span>`:'',p.url?`<a href="${p.url}" target="_blank" rel="noopener">Profile on swiss.basketball</a>`:''].filter(Boolean).join('');
+  // her team's played games, in date order; her line on the score sheet where she scored
+  const G=FIX.map((f,k)=>({f,k})).filter(({f})=>f.hs!=null&&(f.h===t||f.a===t)).sort((a,b)=>a.f.date.localeCompare(b.f.date)).map(({f,k})=>{const j=f.h===t?0:1,r=f.pb?f.pb[j].find(r=>r[0]===p.id):null;return{f,k,o:j?f.h:f.a,home:!j,v:r?(PLK==='pts'?r[1]:r[2]):null,sheet:!!f.pb}});
+  const avg=p.gp?(PLK==='pts'?p.pts:p.p3)/p.gp:null,lab=PLK==='pts'?'Points':'3-pointers made';
+  document.getElementById('plzS').textContent=`${p.gp} game${p.gp===1?'':'s'} this season · ${f1(p.gp?p.pts/p.gp:0)} points and ${f1(p.gp?p.p3/p.gp:0)} 3-pointers made per game`;
+  document.getElementById('plzTabs').innerHTML=[['pts','Points'],['p3','3-pointers made']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${PLK===k}">${l}</button>`).join('');
+  document.getElementById('plzTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>plOpen(PLZ,b.dataset.k));
+  o.hidden=false;document.body.style.overflow='hidden';   // shown first, so the chart can measure its width
+  const box=document.getElementById('plzC'),W0=Math.max(300,box.clientWidth||600),n=G.length,ph=W0<520,gap=ph?5:8,m={t:24,r:6,b:58,l:ph?26:32},bw=Math.max(20,Math.min(46,(W0-m.l-m.r)/Math.max(n,1)-gap)),W=Math.max(W0,m.l+m.r+n*(bw+gap)),H=262;   // phones: narrower gaps; sideways scroll only past ~12 games
+  const mx=Math.max(1,d3.max(G,g=>g.v||0),avg||0),y=d3.scaleLinear().domain([0,mx]).nice().range([H-m.b,m.t]),x=i=>m.l+i*(bw+gap)+gap/2,dm=d3.timeFormat(ph?'%-d.%-m':'%-d %b'),col=TCOL(TCODE[t]);   // phones: 27.9
+  let s=y.ticks(4).filter(Number.isInteger).map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)}" dy=".32em" text-anchor="end" font-size="11" fill="var(--ink2)">${v}</text>`).join('');
+  s+=G.map((g,i)=>{const X=x(i),tip=`${g.home?'v':'at'} ${TEAMS[g.o]}, ${fdate(pdate(g.f.date))}: ${g.v!=null?g.v+' '+lab.toLowerCase():g.sheet?'no points on the score sheet':'no score sheet yet'}`;
+    return`<a class="plg" data-k="${g.k}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title><rect x="${X-3}" y="${m.t}" width="${bw+6}" height="${H-m.b-m.t+40}" fill="transparent"/>`+
+      (g.v?`<rect x="${X}" y="${y(g.v)}" width="${bw}" height="${y(0)-y(g.v)}" rx="3" fill="${col}" stroke="var(--hiLine,transparent)" stroke-width=".5"/>`:'')+
+      `<text x="${X+bw/2}" y="${(g.v?y(g.v):y(0))-5}" text-anchor="middle" font-size="12" font-weight="${g.v?600:400}" fill="${g.v?'var(--ink)':'var(--ink2)'}">${g.v!=null?g.v:'–'}</text>`+
+      `<text x="${X+bw/2}" y="${H-m.b+16}" text-anchor="middle" font-size="${bw<26?10:11}" fill="var(--ink2)">${esc(TCODE[g.o])}</text><text x="${X+bw/2}" y="${H-m.b+30}" text-anchor="middle" font-size="${bw<26?9.5:10.5}" fill="var(--ink2)">${dm(pdate(g.f.date))}</text><text x="${X+bw/2}" y="${H-m.b+44}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${g.home?(ph?'H':'home'):(ph?'A':'away')}</text></a>`}).join('');
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)"/>`;
+  if(avg!=null)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--ink)" stroke-dasharray="5 4" pointer-events="none"/>`;
+  box.innerHTML=G.length?`${avg!=null?`<p class="plk"><i></i>Her average: <b>${f1(avg)}</b> ${PLK==='pts'?'points':'3-pointers made'} per game</p>`:''}<div class="plzw"><svg width="${W}" height="${H}" role="group" aria-label="${esc(lab)} game by game">${s}</svg></div><p class="note">From the official score sheets (basketplan). “–”: no ${PLK==='pts'?'points':'3-pointers'} on the score sheet for her in that game (she did not score, or did not play). ${ph?'H: home, A: away. ':''}${TAPC()} a game for its details.</p>`:'<p class="note">No games yet.</p>';
+  box.querySelectorAll('.plg').forEach(a=>{const go=()=>{plClose();gmOpen(+a.dataset.k)};a.onclick=go;a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  o.scrollTop=0;document.getElementById('plzX').focus({preventScroll:true});toURL();
+}
+function plClose(){document.getElementById('plz').hidden=true;document.body.style.overflow='';PLZ=null;hideTip();toURL()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PLZ!=null)plClose()});
+addEventListener('click',e=>{const o=document.getElementById('plz');if(PLZ==null||o.hidden||o.contains(e.target)||e.target.closest('.tip,.tour,.plo'))return;e.preventDefault();e.stopPropagation();plClose()},true);
 function gmClose(){document.getElementById('gmz').hidden=true;document.body.style.overflow='';GMZ=null;toURL()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GMZ!=null)gmClose()});
 addEventListener('click',e=>{const o=document.getElementById('gmz');if(GMZ==null||o.hidden||o.contains(e.target)||e.target.closest('.tip,.tour'))return;e.preventDefault();e.stopPropagation();gmClose()},true);
@@ -1416,7 +1480,7 @@ function highs(){
   const G=PB.flatMap(f=>[0,1].flatMap(j=>{const t=j?f.a:f.h,o=j?f.h:f.a;return f.pb[j].map(([id,pts,p3])=>({i:IX.get(id),t,o,home:!j,f,pts,p3}))})).filter(x=>x.i!=null&&tOk(x.t)&&D[x.i].gp>=S.gp&&plOk(D[x.i]));
   const top=k=>G.filter(x=>x[k]>0).sort((a,b)=>b[k]-a[k]||a.f.date.localeCompare(b.f.date)).slice(0,5);
   const nm=p=>esc([p.first,p.fam].filter(Boolean).join(' ')||p.n);
-  const col=(lab,k)=>`<div class="hib"><h3>${lab}</h3><ol>${top(k).map(x=>{const p=D[x.i];return`<li${SELT.length?' class="hit"':''}${tint(x.t)}><b class="hiv">${x[k]}</b><span><button type="button" class="pbtn hipl" data-i="${x.i}" title="Show her in the Players table">${nm(p)}</button> ${LOGO(x.t)}<br><span class="hid">${x.home?'v':'at'} ${esc(TCODE[x.o])}, <button type="button" class="hig" data-k="${FIX.indexOf(x.f)}">${ddm(pdate(x.f.date))}</button></span></span></li>`}).join('')||'<li class="empty">–</li>'}</ol></div>`;
+  const col=(lab,k)=>`<div class="hib"><h3>${lab}</h3><ol>${top(k).map(x=>{const p=D[x.i];return`<li${SELT.length?' class="hit"':''}${tint(x.t)}><b class="hiv">${x[k]}</b><span><button type="button" class="pbtn plo" data-i="${x.i}" title="Game by game">${nm(p)}</button> ${LOGO(x.t)}<br><span class="hid">${x.home?'v':'at'} ${esc(TCODE[x.o])}, <button type="button" class="hig" data-k="${FIX.indexOf(x.f)}">${ddm(pdate(x.f.date))}</button></span></span></li>`}).join('')||'<li class="empty">–</li>'}</ol></div>`;
   let h=`<h3 class="gmhd">Players: best single games</h3><div class="hig2">${col('Points','pts')}${col('3-pointers made','p3')}</div>`;
   if(!plOn()){   // team records: not with player filters (they are about whole teams)
     const F=FIX.filter(f=>f.hs!=null&&(sel<0||[f.h,f.a].some(tOk)));
@@ -1431,24 +1495,23 @@ function highs(){
       st:t=>{const x=streak(t);return x.best?{v:x.best,d:x.best,txt:x.on?'still going':''}:null}};
     const rec=(lab,v,txt)=>`<div class="hirc"><span class="hil">${lab}</span><b class="hiv">${v}</b><span class="hid">${txt}</span></div>`;
     const recT=(lab,fn)=>{const L=SELT.map(t=>({t,...(fn(t)||{v:null})})),bv=d3.max(L,x=>x.v);
-      return`<div class="hirc"><span class="hil">${lab}</span>${L.map(x=>`<div class="hitr${x.v!=null&&x.v===bv?' best':''}"${tint(x.t)}><span class="hitn">${LOGO(x.t)}${esc(TEAMS[x.t])}</span><b class="hiv">${x.v==null?'–':x.d}</b>${x.txt?`<span class="hid">${x.txt}</span>`:''}</div>`).join('')}</div>`};
+      return`<div class="hirc"><span class="hil">${lab}</span>${L.map(x=>`<div class="hitr${x.v!=null&&x.v===bv?' best':''}"${tint(x.t)}><span class="hitn" title="${esc(TEAMS[x.t])}">${LOGO(x.t)}${esc(TCODE[x.t])}</span><b class="hiv">${x.v==null?'–':x.d}</b>${x.txt?`<span class="hid">${x.txt}</span>`:''}</div>`).join('')}</div>`};
     const LAB=[['Biggest win','big'],['Most points in a game','most'],['Best quarter','qs'],['Most 3-pointers in a game','p3'],['Longest winning streak','st']];
     h+=`<h3 class="gmhd">Teams: season records</h3><div class="hirs">`+(SELT.length?LAB.map(([l,k])=>recT(l,perT[k])).join(''):LAB.map(([l,k])=>{
       // league record: the best of all teams (the first reached on a tie)
       const B=TEAMS.map((_,t)=>({t,...(perT[k](t)||{v:null})})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v)[0];if(!B)return'';
-      return rec(l,B.d,`${k==='big'?'':LOGO(B.t)+esc(TEAMS[B.t])+(B.txt?': ':'')}${B.txt||''}`)}).join(''))+'</div>';
+      return rec(l,B.d,`${k==='big'?'':LOGO(B.t)+esc(TCODE[B.t])+(B.txt?': ':'')}${B.txt||''}`)}).join(''))+'</div>';
   }
   document.getElementById('hiS').textContent=`${plOn()?flabel().replace(/^./,c=>c.toUpperCase()):sel>=0?TEAMS[sel]+(vs>=0?' and '+TEAMS[vs]:''):'All teams'}: the best single-game figures so far this season, from the official score sheets (points and 3-pointers made).`;
   document.getElementById('hiC').innerHTML=h;
   card.querySelectorAll('.hig').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.k));
-  card.querySelectorAll('.hipl').forEach(b=>b.onclick=()=>{if(GOPL)GOPL(+b.dataset.i)});
 }
 // ---- team selection (filter, race bars, grid headers) and the page address ----
 function pickTeam(i){S.team=S.team===i?-1:i;if(S.team<0||S.vs===S.team)S.vs=-1;document.getElementById('fTeam').value=S.team;update()}
 function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a;const ch={yes:'y',no:'n'}[q.get('trained-in-ch')];if(ch)S.ch=ch;const nm=(q.get('name')||'').trim();if(nm){S.q=nm;for(const id of ['fQ','plQ'])document.getElementById(id).value=nm}const g=+q.get('games');if(g>0)S.gp=g;const ts=q.get('teamstat');if(TSTAT[ts])S.ts=ts;const vi=TEAMS.findIndex(n=>slug(n)===q.get('vs'));if(vi>=0&&S.team>=0&&vi!==S.team)S.vs=vi;
-  const gm=(q.get('game')||'').toLowerCase();if(gm){const k=FIX.findIndex(f=>f.hs!=null&&`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase()===gm);if(k>=0)URLGM=k}}
-let URLGM=null;   // a game from a shared link, opened once the page is drawn
-function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(cmpOn())q.set('vs',slug(TEAMS[S.vs]));if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);if(S.ch)q.set('trained-in-ch',S.ch==='y'?'yes':'no');if(S.gp)q.set('games',S.gp);if(S.q.trim())q.set('name',S.q.trim());if(S.ts!=='ppg')q.set('teamstat',S.ts);if(GMZ!=null&&FIX[GMZ]){const f=FIX[GMZ];q.set('game',`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase())}
+  const gm=(q.get('game')||'').toLowerCase();if(gm){const k=FIX.findIndex(f=>f.hs!=null&&`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase()===gm);if(k>=0)URLGM=k}const pi=+q.get('player');if(pi){const k=D.findIndex(p=>p.id===pi);if(k>=0)URLPL=k}}
+let URLGM=null,URLPL=null;   // URLPL: a player popup from a shared link   // a game from a shared link, opened once the page is drawn
+function toURL(){const q=new URLSearchParams();if(S.team>=0)q.set('team',slug(TEAMS[S.team]));if(cmpOn())q.set('vs',slug(TEAMS[S.vs]));if(S.cit)q.set('citizenship',S.cit.toLowerCase());if(S.pos!=='A')q.set('position',{G:'guards',F:'forwards',C:'centers'}[S.pos]);if(S.age)q.set('age',S.age);if(S.ch)q.set('trained-in-ch',S.ch==='y'?'yes':'no');if(S.gp)q.set('games',S.gp);if(S.q.trim())q.set('name',S.q.trim());if(S.ts!=='ppg')q.set('teamstat',S.ts);if(PLZ!=null&&D[PLZ])q.set('player',D[PLZ].id);if(GMZ!=null&&FIX[GMZ]){const f=FIX[GMZ];q.set('game',`${f.date}-${TCODE[f.h]}-${TCODE[f.a]}`.toLowerCase())}
   const u=location.pathname+(q.toString()?'?'+q.toString():'')+location.hash;if(u!==location.pathname+location.search+location.hash)try{history.replaceState(null,'',u)}catch(e){}}
 let VTEAM=null;   // team at the last update: a change of main team resets the comparison (not on first load, so shared links keep it)
 function update(){
@@ -1462,7 +1525,8 @@ function update(){
   const na=(S.team>=0)+cmpOn()+!!S.cit+(S.pos!=='A')+!!S.age+!!S.ch+(S.gp>0)+!!S.q.trim();
   for(const [id,on] of [['fQ',!!S.q.trim()],['fCh',!!S.ch],['fCit',!!S.cit],['fPos',S.pos!=='A'],['fAge',!!S.age]])document.getElementById(id).classList.toggle('act',on);
   document.getElementById('fClr').disabled=!na;document.getElementById('fTogL').textContent='Filters'+(na?` · ${na} active`:'');
-  document.getElementById('title').textContent=plOn()?`See how ${flabel()} are doing in NLB Women 2026-27`:cmpOn()?`See how ${TEAMS[S.team]} compares with ${TEAMS[S.vs]} in NLB Women 2026-27`:S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:'NLB Women 2026‑27 · season to date';
+  const one=S.q.trim()?D.filter(p=>inSel(p)):[];   // the name filter leaves one player: her name
+  document.getElementById('title').textContent=one.length===1?`See how ${[one[0].first,one[0].fam].filter(Boolean).join(' ')||one[0].n} is doing in NLB Women 2026-27`:plOn()?`See how ${flabel()} are doing in NLB Women 2026-27`:cmpOn()?`See how ${TEAMS[S.team]} compares with ${TEAMS[S.vs]} in NLB Women 2026-27`:S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:'NLB Women 2026‑27 · season to date';
   // team-level sections (standings race, results) are hidden while a player filter (citizenship, position, age) is on
   const tOff=plOn();for(const id of ['raceCard','resCard','tsCard','qCard','fmCard','rpCard'])document.getElementById(id).hidden=tOff;if(tOff)stopRace();
   if(!tOff){race(0);results();teamStats();quarters();form();if(D.length)roster()}compare();nextGames();shares();if(D.length){byTeam();players()}highs();map();document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
@@ -1502,9 +1566,7 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
         show(true)},
       pick=GOPL=i=>{const p=D[i];if(!p)return;show(false);S.q=p.n;for(const id of ['fQ','plQ'])document.getElementById(id).value=p.n;clearTimeout(QT);
         const fb=document.getElementById('fbar');if(fb.classList.contains('open')){fb.classList.remove('open');document.getElementById('fTog').setAttribute('aria-expanded',false)}   // phones: fold the filters away
-        update();v.blur();
-        requestAnimationFrame(()=>{const c=document.getElementById('plCard');if(!c||c.hidden)return;const y=c.getBoundingClientRect().top+scrollY-fb.offsetHeight-12;
-          scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})};
+        update();v.blur();plOpen(i)};
     v.oninput=()=>{setQ(v.value);draw()};
     v.onfocus=()=>{if(v.value.trim())draw()};
     v.onblur=()=>show(false);
@@ -1521,16 +1583,28 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
       scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})};
   document.getElementById('fVsF').onchange=e=>{S.vs=+e.target.value;update();if(S.vs>=0)toH2H()};
   document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0,q:''});for(const id of ['fQ','plQ'])document.getElementById(id).value='';sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
+  // tablets and computers: the filter bar folds to one line once the page is scrolled past the top (hysteresis: no flicker)
+  {const fb=document.getElementById('fbar'),tg=document.getElementById('fTog');let top0=null;
+    const chk=()=>{if(innerWidth<=700||TOUR){if(fb.classList.contains('mini'))fb.classList.remove('mini');return}
+      top0=fb.previousElementSibling.getBoundingClientRect().bottom+scrollY;   // where the bar starts, before it sticks
+      const y=scrollY,on=fb.classList.contains('mini');
+      if(!on&&y>top0+260){fb.classList.add('mini')}
+      else if(on&&y<top0+40){fb.classList.remove('mini','open');tg.setAttribute('aria-expanded',false)}};
+    addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk()}
+  document.querySelectorAll('.stw').forEach(e=>{e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label',(e.closest('.card')?.querySelector('h2')?.textContent||'Table')+', scrollable table')});   // keyboard users can scroll the wide tables
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
-  fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();if(URLGM!=null)gmOpen(URLGM);
+  fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();if(URLPL!=null)plOpen(URLPL);else if(URLGM!=null)gmOpen(URLGM);
   {const tw=()=>document.getElementById('news').style.setProperty('--tw',document.getElementById('title').getBoundingClientRect().width+'px');tw();addEventListener('resize',tw);}   // the note: at most the title's width
-  {const n=document.getElementById('news'),K='nlb-news-2026-12-18b';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
+  // the "New" note: switched off for now (NEWS=false); set it to true, with a new key K and new text, to show it again
+  const NEWS=false;
+  if(NEWS){const n=document.getElementById('news'),K='nlb-news-2026-12-18b';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
     if(!seen){n.hidden=false;n.querySelector('button').onclick=()=>{n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}}}   // what's new: until closed
   document.getElementById('tourB').onclick=tourStart;document.getElementById('instB').onclick=instOpen;instSync();tourInvite();
   let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats();form()}if(D.length){byTeam();players()}map();shares();howtoSync()}});
 });
 }
 </script>
+<div class="evz" id="plz" hidden role="dialog" aria-modal="true" aria-labelledby="plzT"><div class="evzh"><div class="plhd"><span class="plav" id="plzA" aria-hidden="true"></span><h2 id="plzT"></h2><p class="plinfo" id="plzI"></p><p class="sub" id="plzS"></p></div><button type="button" id="plzX" onclick="plClose()" title="Close (Esc)" aria-keyshortcuts="Escape">✕ Close</button></div><div class="tabs" id="plzTabs" role="group" aria-label="Statistic"></div><div id="plzC"></div></div>
 <div class="evz" id="gmz" hidden role="dialog" aria-modal="true" aria-labelledby="gmzT"><div class="evzh"><div><h2 id="gmzT"></h2><p class="sub gmsub" id="gmzS"></p></div><button type="button" id="gmzX" onclick="gmClose()" title="Close (Esc)" aria-keyshortcuts="Escape">✕ Close</button></div><div id="gmzC"></div></div>
 </body>
 </html>

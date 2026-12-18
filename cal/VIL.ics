@@ -1,0 +1,181 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Villars Basket – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 1-VIL-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260927T150000
+DURATION:PT2H
+SUMMARY:Villars Basket vs BC Arlesheim 51–59 (NLB Women\, Day 1)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 2-VIL-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs USY Bisonnes 53–62 (NLB Women\, Day 2)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 3-BCW-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261011T160000
+DURATION:PT2H
+SUMMARY:BC Winterthur vs Villars Basket 49–71 (NLB Women\, Day 3)
+LOCATION:Winterthur
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 4-VIL-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261017T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs Martigny Basket 37–60 (NLB Women\, Day 4)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 5-SIO-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261024T173000
+DURATION:PT2H
+SUMMARY:Sion Basket vs Villars Basket 65–43 (NLB Women\, Day 5)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 6-VIL-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261101T130000
+DURATION:PT2H
+SUMMARY:Villars Basket vs BC Zürich 93 Lions 67–62 (NLB Women\, Day 6)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 7-BCF-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T173000
+DURATION:PT2H
+SUMMARY:BC Fémina Bern vs Villars Basket 57–65 (NLB Women\, Day 7)
+LOCATION:Bern
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 8-VIL-ELF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261114T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs Elfic Fribourg Génération 34–48 (NLB Women\,
+  Day 8)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 9-MUR-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261128T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Villars Basket 62–42 (NLB Women\, Day 9)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 10-VIL-LPB
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261204T203000
+DURATION:PT2H
+SUMMARY:Villars Basket vs Lausanne Prilly Basket 50–74 (NLB Women\, Day 
+ 10)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 11-BLO-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261212T140000
+DURATION:PT2H
+SUMMARY:Blonay Basket vs Villars Basket 48–56 (NLB Women\, Day 11)
+LOCATION:Blonay
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 12-LDG-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261220T130000
+DURATION:PT2H
+SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Villars Basket (NLB Wo
+ men\, Day 12)
+LOCATION:Grand-Saconnex
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 13-VIL-RIV
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270109T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs Riva Basket (NLB Women\, Day 13)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 14-VIL-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270116T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs Nyon Basket Féminin Espoirs (NLB Women\, Day 14
+ )
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:VIL-NLB Women-Day 15-BEL-VIL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270130T173000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Villars Basket (NLB Women\, Day 15)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=villars-basket
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,191 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nyon Basket Féminin Espoirs – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 1-NBF-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260927T140000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs BC Fémina Bern 92–37 (NLB Women
+ \, Day 1)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 2-LPB-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261004T150000
+DURATION:PT2H
+SUMMARY:Lausanne Prilly Basket vs Nyon Basket Féminin Espoirs 70–67 (NL
+ B Women\, Day 2)
+LOCATION:Prilly
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 3-MAR-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261010T160000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs Nyon Basket Féminin Espoirs 73–43 (NLB Women
+ \, Day 3)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 4-NBF-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261018T130000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs BC Zürich 93 Lions 78–50 (NLB W
+ omen\, Day 4)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 5-MUR-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261024T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Nyon Basket Féminin Espoirs 81–52 (NLB Wo
+ men\, Day 5)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 6-NBF-SIO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261101T140000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs Sion Basket 77–63 (NLB Women\, D
+ ay 6)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 7-NBF-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T180000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs USY Bisonnes 70–61 (NLB Women\, 
+ Day 7)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 8-BEL-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261114T160000
+DURATION:PT2H
+SUMMARY:Bellinzona vs Nyon Basket Féminin Espoirs 75–68 (NLB Women\, Da
+ y 8)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 9-NBF-RIV
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261128T143000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs Riva Basket 55–66 (NLB Women\, D
+ ay 9)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 10-BLO-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261205T140000
+DURATION:PT2H
+SUMMARY:Blonay Basket vs Nyon Basket Féminin Espoirs 58–84 (NLB Women\,
+  Day 10)
+LOCATION:Blonay
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 11-NBF-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261212T143000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs BC Arlesheim 58–79 (NLB Women\, 
+ Day 11)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 12-BCW-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261220T130000
+DURATION:PT2H
+SUMMARY:BC Winterthur vs Nyon Basket Féminin Espoirs (NLB Women\, Day 12)
+LOCATION:Winterthur
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 14-VIL-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270116T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs Nyon Basket Féminin Espoirs (NLB Women\, Day 14
+ )
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 13-NBF-LDG
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270120T203000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs Lionnes de Genève pwd by Grand-Sa
+ connex (NLB Women\, Day 13)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+BEGIN:VEVENT
+UID:NBF-NLB Women-Day 15-NBF-ELF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270130T143000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs Elfic Fribourg Génération (NLB W
+ omen\, Day 15)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=nyon-basket-feminin-espoirs
+END:VEVENT
+END:VCALENDAR

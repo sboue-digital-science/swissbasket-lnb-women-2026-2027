@@ -1,0 +1,180 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BC Arlesheim – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 1-VIL-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260927T150000
+DURATION:PT2H
+SUMMARY:Villars Basket vs BC Arlesheim 51–59 (NLB Women\, Day 1)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 2-BCA-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T150000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs BC Zürich 93 Lions 71–34 (NLB Women\, Day 2)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 3-BEL-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261010T173000
+DURATION:PT2H
+SUMMARY:Bellinzona vs BC Arlesheim 79–93 (NLB Women\, Day 3)
+LOCATION:Bellinzona
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 4-BCA-RIV
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261018T140000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs Riva Basket 53–71 (NLB Women\, Day 4)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 5-ELF-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261025T130000
+DURATION:PT2H
+SUMMARY:Elfic Fribourg Génération vs BC Arlesheim 63–51 (NLB Women\, D
+ ay 5)
+LOCATION:Fribourg
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 6-USY-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261101T140000
+DURATION:PT2H
+SUMMARY:USY Bisonnes vs BC Arlesheim 73–56 (NLB Women\, Day 6)
+LOCATION:Yverdon-les-Bains
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 7-BCA-LPB
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T160000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs Lausanne Prilly Basket 54–60 (NLB Women\, Day 7)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 8-BCA-MUR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261115T150000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs Citroën Muraltese 58–65 (NLB Women\, Day 8)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 9-SIO-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261129T160000
+DURATION:PT2H
+SUMMARY:Sion Basket vs BC Arlesheim 76–55 (NLB Women\, Day 9)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 10-BCA-LDG
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261205T143000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs Lionnes de Genève pwd by Grand-Saconnex 65–66 (
+ NLB Women\, Day 10)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 11-NBF-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261212T143000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs BC Arlesheim 58–79 (NLB Women\, 
+ Day 11)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 12-BCA-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261219T150000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs Martigny Basket (NLB Women\, Day 12)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 14-BCA-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270115T203000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs BC Fémina Bern (NLB Women\, Day 14)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 13-BCW-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270122T200000
+DURATION:PT2H
+SUMMARY:BC Winterthur vs BC Arlesheim (NLB Women\, Day 13)
+LOCATION:Winterthur
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+BEGIN:VEVENT
+UID:BCA-NLB Women-Day 15-BLO-BCA
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270130T140000
+DURATION:PT2H
+SUMMARY:Blonay Basket vs BC Arlesheim (NLB Women\, Day 15)
+LOCATION:Blonay
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-arlesheim
+END:VEVENT
+END:VCALENDAR

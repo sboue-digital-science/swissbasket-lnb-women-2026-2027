@@ -1,0 +1,170 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Martigny Basket – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 1-BLO-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260926T140000
+DURATION:PT2H
+SUMMARY:Blonay Basket vs Martigny Basket 45–64 (NLB Women\, Day 1)
+LOCATION:Blonay
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 2-MAR-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T160000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs Bellinzona 74–69 (NLB Women\, Day 2)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 3-MAR-NBF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261010T160000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs Nyon Basket Féminin Espoirs 73–43 (NLB Women
+ \, Day 3)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 4-VIL-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261017T143000
+DURATION:PT2H
+SUMMARY:Villars Basket vs Martigny Basket 37–60 (NLB Women\, Day 4)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 5-BCZ-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261024T170000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs Martigny Basket 48–86 (NLB Women\, Day 5)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 6-MAR-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261031T190000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs BC Fémina Bern 91–37 (NLB Women\, Day 6)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 7-MUR-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs Martigny Basket 73–66 (NLB Women\, Day 7)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 8-MAR-BCW
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261115T160000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs BC Winterthur 94–41 (NLB Women\, Day 8)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 9-LPB-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261128T160000
+DURATION:PT2H
+SUMMARY:Lausanne Prilly Basket vs Martigny Basket 46–76 (NLB Women\, Day
+  9)
+LOCATION:Prilly
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 11-MAR-RIV
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261212T160000
+DURATION:PT2H
+SUMMARY:Martigny Basket vs Riva Basket 55–63 (NLB Women\, Day 11)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 12-BCA-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261219T150000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs Martigny Basket (NLB Women\, Day 12)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 14-LDG-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270117T163000
+DURATION:PT2H
+SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Martigny Basket (NLB W
+ omen\, Day 14)
+LOCATION:Grand-Saconnex
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 13-MAR-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270122T204500
+DURATION:PT2H
+SUMMARY:Martigny Basket vs USY Bisonnes (NLB Women\, Day 13)
+LOCATION:Martigny
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+BEGIN:VEVENT
+UID:MAR-NLB Women-Day 15-SIO-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270131T160000
+DURATION:PT2H
+SUMMARY:Sion Basket vs Martigny Basket (NLB Women\, Day 15)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=martigny-basket
+END:VEVENT
+END:VCALENDAR

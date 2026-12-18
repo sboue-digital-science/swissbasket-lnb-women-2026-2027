@@ -1,0 +1,171 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sboue-digital-science//basketball dashboards//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BC Zürich 93 Lions – NLB Women 2026-27
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 1-BCZ-USY
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20260926T140000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs USY Bisonnes 53–62 (NLB Women\, Day 1)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 2-BCA-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261003T150000
+DURATION:PT2H
+SUMMARY:BC Arlesheim vs BC Zürich 93 Lions 71–34 (NLB Women\, Day 2)
+LOCATION:Arlesheim
+DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 4-NBF-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261018T130000
+DURATION:PT2H
+SUMMARY:Nyon Basket Féminin Espoirs vs BC Zürich 93 Lions 78–50 (NLB W
+ omen\, Day 4)
+LOCATION:Nyon
+DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 5-BCZ-MAR
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261024T170000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs Martigny Basket 48–86 (NLB Women\, Day 5)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 6-VIL-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261101T130000
+DURATION:PT2H
+SUMMARY:Villars Basket vs BC Zürich 93 Lions 67–62 (NLB Women\, Day 6)
+LOCATION:Villars-sur-Glâne
+DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 7-BCZ-RIV
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261107T140000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs Riva Basket 24–78 (NLB Women\, Day 7)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 9-BCZ-BLO
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261129T153000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs Blonay Basket 72–50 (NLB Women\, Day 9)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 10-MUR-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261205T170000
+DURATION:PT2H
+SUMMARY:Citroën Muraltese vs BC Zürich 93 Lions 61–49 (NLB Women\, Day
+  10)
+LOCATION:Muralto
+DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 11-BCZ-BCW
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261213T123000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs BC Winterthur 67–43 (NLB Women\, Day 11)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 12-SIO-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20261219T173000
+DURATION:PT2H
+SUMMARY:Sion Basket vs BC Zürich 93 Lions (NLB Women\, Day 12)
+LOCATION:Sion
+DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 13-ELF-BCZ
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270110T130000
+DURATION:PT2H
+SUMMARY:Elfic Fribourg Génération vs BC Zürich 93 Lions (NLB Women\, Da
+ y 13)
+LOCATION:Fribourg
+DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 14-BCZ-BEL
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270116T170000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs Bellinzona (NLB Women\, Day 14)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 3-BCZ-BCF
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270122T194500
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs BC Fémina Bern (NLB Women\, Day 3)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
+ .io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+BEGIN:VEVENT
+UID:BCZ-NLB Women-Day 15-BCZ-LDG
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Zurich:20270130T140000
+DURATION:PT2H
+SUMMARY:BC Zürich 93 Lions vs Lionnes de Genève pwd by Grand-Saconnex (N
+ LB Women\, Day 15)
+LOCATION:Zürich
+DESCRIPTION:NLB Women\, Day 15\nStats: https://sboue-digital-science.githu
+ b.io/swissbasket-lnb-women-2026-2027/?team=bc-zurich-93-lions
+END:VEVENT
+END:VCALENDAR
