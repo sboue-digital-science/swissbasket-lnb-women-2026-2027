@@ -1,13 +1,13 @@
 // NLB Women 2026-27: schedule and results from basketplan.ch (Node 18+, no dependencies).
-// basketplan has no box scores for this league (no FIBA LiveStats links yet), so the dashboard shows
-// the standings race and the results grid only.
+// basketplan has no FIBA LiveStats box scores for this league; each game's page gives the players' points and 3-pointers made
+// (from the score sheet), used for the season highs.
 //
 // 1. Reads the season schedule: the default page shows the first phase; every other phase listed in its
 //    competition menu (e.g. play-offs, once basketplan adds them) is fetched too.
 // 2. Writes dash.json (teams, every fixture with date, score and video link, the played games) and games.csv.
 //
 // Env: LNB_SCHEDULE=url1,url2 to read given schedule pages instead.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 
 const SCHED_URL = h => `https://basketplan.ch/showLeagueSchedule.do?federationId=12&seasonId=31&cateCode=L9&sex=F&leagueHoldingId=${h}&runde=&matchDays=`;
 const UA = { 'User-Agent': 'Mozilla/5.0 (sboue-digital-science NLB Women stats)' };
@@ -182,10 +182,43 @@ const CITY = {
   787: ['Bellinzona', 46.192, 9.017, 44],
 };
 const ti = new Map(ids.map((t, i) => [t.id, i]));
+
+// ---- player points and 3-pointers of each played game (for the season highs) ----
+// basketplan's game page lists each team's players with the figures of the score sheet: points and 3-pointers made are
+// filled in; the other columns (2-pointers, free throws, rebounds…) stay empty for this league. One table per team, home first.
+// A game is kept only if each team's points add up to its score. Games already read are taken from the last dash.json.
+function parseBox(html) {
+  const G = new Map();
+  for (const m of html.matchAll(/showPersonStatisticOverView\.do\?personId=(\d+)/g)) {
+    const p = m.index, rs = html.lastIndexOf('<tr', p), re = html.indexOf('</tr>', p), ts = html.lastIndexOf('<table', p);
+    if (rs < 0 || re < 0) continue;
+    const c = [...html.slice(rs, re).matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(x => txt(x[1]));
+    if (c.length < 26) continue;   // columns: … 8 = 3-pointers made … 25 = points
+    if (!G.has(ts)) G.set(ts, []);
+    G.get(ts).push([+m[1], +c[25] || 0, +c[8] || 0]);
+  }
+  return [...G.values()].map(side => side.filter(r => r[1] || r[2]));   // [personId, points, 3-pointers made], players who scored
+}
+const OLD = new Map();
+try { const o = JSON.parse(readFileSync('dash.json', 'utf8')); for (const f of o.fixtures || []) if (f.pb) OLD.set(`${f.date} ${o.tid[f.h]} ${o.tid[f.a]} ${f.hs}-${f.as}`, f.pb); } catch (e) { }
+const BOX = new Map();
+let boxNew = 0, boxBad = 0;
+for (const g of sched.filter(g => g.hs != null)) {
+  const k = `${g.date} ${g.home.id} ${g.away.id} ${g.hs}-${g.as}`;
+  if (OLD.has(k)) { BOX.set(g.bp, OLD.get(k)); continue; }
+  try {
+    const b = parseBox(await get(`https://basketplan.ch/showGameOverview.do?gameId=${g.bp}`));
+    const sum = side => side.reduce((t, r) => t + r[1], 0);
+    if (b.length === 2 && sum(b[0]) === g.hs && sum(b[1]) === g.as) { BOX.set(g.bp, b); boxNew++; }
+    else { boxBad++; console.log(`  ! game ${g.no} (${g.date}): player points do not add up to the score yet; skipped`); }
+    await sleep(300);
+  } catch (e) { boxBad++; console.log(`  ! game ${g.no}: ${e.message}`); }
+}
+console.log(`Player points: ${BOX.size} games (${boxNew} read now${boxBad ? `, ${boxBad} skipped` : ''}).`);
 const isPO = g => /play-?off/i.test(g.phase);
 
 const fixtures = sched.map(g => ({ date: g.date, time: g.time, day: g.day, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as,
-  ls: g.ls, yt: g.yt, ...(QS.has(g.bp) && g.hs != null ? { q: QS.get(g.bp) } : {}), ...(isPO(g) ? { po: 1 } : {}) }));
+  ls: g.ls, yt: g.yt, ...(QS.has(g.bp) && g.hs != null ? { q: QS.get(g.bp) } : {}), ...(BOX.has(g.bp) ? { pb: BOX.get(g.bp) } : {}), ...(isPO(g) ? { po: 1 } : {}) }));
 const games = sched.filter(g => g.hs != null).map(g => ({ date: g.date, day: g.day, phase: g.phase, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as }))
   .sort((a, b) => a.date.localeCompare(b.date));
 

@@ -436,6 +436,17 @@ header .tourb{color:#d9a95b}
 #fQS .fqc3{display:inline-block;width:3.1em;text-align:left}   /* room for the widest 3-letter code, so the logos line up */
 #fQS .fqn{padding:8px 10px;font-size:13px;color:var(--bandink2)}
 @media(max-width:700px){.fgh{grid-column:1/-1;line-height:1.2;padding-top:4px}#fghP{padding-top:10px;border-top:1px solid rgba(255,255,255,.12);margin-top:4px}}
+/* season highs */
+.hig2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;max-width:900px}.hib.hibp li{grid-template-columns:76px minmax(0,1fr)}.hibp .hiv small{display:block;font-size:11px;font-weight:400;color:var(--ink2)}.hib h3 small{font-weight:400;color:var(--ink2)}.hib h3{font-size:14px;margin:0 0 6px}.hib ol{margin:0;padding:0;list-style:none}
+.hib li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.hib li .lg{width:16px;height:16px;vertical-align:-3px}
+.hiv{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.hid{color:var(--ink2);font-size:12.5px}
+.hig{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline dotted;cursor:pointer}.hig:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+.hirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.hirc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:3px}.hil{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}.hirc .lg{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.hib li.hit{padding:6px 8px 6px 10px;border-bottom:0;border-radius:8px;margin-bottom:4px}   /* a team selected: lines in its colour */
+.hitr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 9px 7px 11px;border-radius:8px;margin-top:4px}.hitr .hid{grid-column:1/-1}.hitn{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hirs .hitr .hiv{font-weight:400}.hitr.best .hitn,.hirs .hitr.best .hiv{font-weight:700}   /* two teams: the better one in bold */
+@media(max-width:900px){.hirs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.hig2{grid-template-columns:1fr}.hirs{grid-template-columns:1fr}}
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
@@ -447,7 +458,7 @@ header .tourb{color:#d9a95b}
     <a role="menuitem" data-s="email">Email</a><a role="menuitem" data-s="wa" target="_blank" rel="noopener">WhatsApp</a><a role="menuitem" data-s="fb" target="_blank" rel="noopener">Facebook</a><a role="menuitem" data-s="li" target="_blank" rel="noopener">LinkedIn</a><button role="menuitem" data-s="copy">Copy link</button>
   </div>
   <button class="shb thb" id="thB" type="button"></button></div></div>
-  <p class="news" id="news" hidden><b>New</b><span>Next games at the top · Click any score for the game details · Head-to-head record as cards · Filters in two groups.</span><button type="button" aria-label="Close this note">×</button></p>
+  <p class="news" id="news" hidden><b>New</b><span>Next games at the top · Click any score for the game details · Head-to-head record as cards · Filters in two groups · Season highs.</span><button type="button" aria-label="Close this note">×</button></p>
   <p id="lede"><span id="upd">Last updated</span> · <span class="hint-in"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.28.28L8 13"/></svg>Pick a team or player characteristics to browse the data.</span> · <button type="button" class="tourb" id="tourB">Take the tour</button><span id="instS" hidden> · </span><button type="button" class="tourb" id="instB" hidden>Install as an app</button></p>
 </div></header>
 <div class="fbar" id="fbar"><button id="fTog" class="ftog" type="button" aria-expanded="false" aria-controls="fgrid"><span id="fTogL">Filters</span><span class="chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button><div class="wrap filters lnbf" id="fgrid">
@@ -462,7 +473,7 @@ header .tourb{color:#d9a95b}
     <label>Age range<select id="fAge"><option value="0">All ages</option><option value="1">Under 20</option><option value="20">20–24</option><option value="25">25–29</option><option value="30">30–34</option><option value="35">35 and over</option></select></label>
     <label class="gpl"><span>Minimum NLB games: <b id="fGpV">0</b></span><input type="range" id="fGp" min="0" max="10" step="1" value="0" aria-label="Minimum number of NLB games played"></label>
     <button id="fClr" class="clr" type="button">Clear filters</button>
-</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#nxCard">Next games</a><a href="#shCard">Shares</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a><a href="#mapCard">Map</a></nav></div>
+</div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#nxCard">Next games</a><a href="#shCard">Shares</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a><a href="#hiCard">Highs</a><a href="#mapCard">Map</a></nav></div>
 
 <main class="band"><div class="wrap" style="display:grid;gap:20px">
   <div class="card" id="cmpCard" hidden>
@@ -529,6 +540,11 @@ header .tourb{color:#d9a95b}
     <div class="stbar"><input type="search" id="plQ" placeholder="Find a player" aria-label="Find a player by name" autocomplete="off"></div>
     <div class="stw"><table class="st" id="plT"></table></div>
   </div>
+  <div class="card" id="hiCard" hidden>
+    <h2>Season highs</h2>
+    <p class="sub" id="hiS"></p>
+    <div id="hiC"></div>
+  </div>
   <div class="card" id="mapCard" hidden>
     <h2>Where the teams play</h2>
     <p class="sub" id="mpS"></p>
@@ -556,6 +572,7 @@ const onHover=(el,fn,key)=>{
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('#scHit,.ab,.mh'))hideTip()},true);
 addEventListener('scroll',()=>{if(TIPKEY)hideTip()},{passive:true});
 const S={team:-1,vs:-1,gp:0,ch:'',ts:'ppg',q:'',cit:'',pos:'A',age:0};
+let GOPL=null;   // filter the page to one player and go to her line in the Players table (set up with the name filter)
 let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,ASOF='',D=[],CN={},FL={},YEAR=new Date().getFullYear(),PL={k:'ppg',dir:-1};
 // club colours, picked from the logos (second logo colour where the first would clash with another club)
 const TSEL={BCA:'#1A1A1A',BEL:'#A86A1E',BLO:'#F2C500',ELF:'#1B3266',BCF:'#8A8A8A',LPB:'#00C8D2',LDG:'#B5121B',MAR:'#D2461E',
@@ -638,6 +655,7 @@ const TSTEPS=[
    prep:()=>{const n=document.getElementById('snav'),a=n.querySelector('a[href="#qCard"]');if(a&&n.scrollWidth>n.clientWidth){const x=n.scrollLeft;n.scrollLeft=a.offsetLeft-12;return()=>{n.scrollLeft=x}}}},
   {t:'Sort the tables',x:()=>`${TAPC()} any column title to sort; the sorted column is highlighted, and the rank shows each player’s place among all the league’s players. A name opens the player’s profile.`,el:()=>{const w=document.querySelector('#plCard .stw').getBoundingClientRect(),th=[...document.querySelectorAll('#plT thead th')].filter(c=>{const r=c.getBoundingClientRect();return r.width&&r.left>=w.left-1&&r.right<=w.right+1});return th.length?th:document.querySelector('#plT thead tr')}},   // the column titles in view
   {t:'Find a player',x:()=>'Type a name to find a player.',el:()=>document.getElementById('plQ')},
+  {t:'Season highs',x:()=>`The best single games of the season: the players’ points and 3-pointers made, and each team’s records. With a team selected, its lines are in its colour; ${tapc()} a name to find her in the Players table, a date for the game details.`,el:()=>document.getElementById('hiCard')},
   // phones only: the tables show a short set of columns
   {t:'Show all columns',on:()=>EVPH(),x:()=>'On a phone, tables show the main columns only. “Show all columns” brings back every column; swipe the table sideways to see them.',
    el:()=>document.querySelector('#plCard .morec:not([hidden])')},
@@ -1385,6 +1403,46 @@ function gmOpen(k){
 function gmClose(){document.getElementById('gmz').hidden=true;document.body.style.overflow='';GMZ=null;toURL()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GMZ!=null)gmClose()});
 addEventListener('click',e=>{const o=document.getElementById('gmz');if(GMZ==null||o.hidden||o.contains(e.target)||e.target.closest('.tip,.tour'))return;e.preventDefault();e.stopPropagation();gmClose()},true);
+// ---- season highs: the players' best single games (points, 3-pointers made) and the teams' season records ----
+// Player figures come from the score sheets on basketplan (points and 3-pointers made only; no free throws for this league).
+// A team (or two) selected: its lines in its colour; the team records one line per team, the better one in bold.
+function highs(){
+  const card=document.getElementById('hiCard');if(!card)return;
+  const PB=FIX.filter(f=>f.hs!=null&&f.pb);if(!PB.length){card.hidden=true;return}card.hidden=false;
+  const sel=S.team,vs=cmpOn()?S.vs:-1,SELT=[sel,vs].filter(t=>t>=0),tOk=t=>sel<0||t===sel||t===vs,ddm=d3.timeFormat('%-d %b');
+  const tint=t=>SELT.length&&TSEL[TCODE[t]]?` style="background:${NXT(t)};box-shadow:inset 3px 0 0 ${t===sel?'var(--hi)':'var(--vs)'}"`:'';
+  const IX=new Map(D.map((p,i)=>[p.id,i]));
+  // every player line of every game: player, her team in that game, the opponent, home or away, the fixture
+  const G=PB.flatMap(f=>[0,1].flatMap(j=>{const t=j?f.a:f.h,o=j?f.h:f.a;return f.pb[j].map(([id,pts,p3])=>({i:IX.get(id),t,o,home:!j,f,pts,p3}))})).filter(x=>x.i!=null&&tOk(x.t)&&D[x.i].gp>=S.gp&&plOk(D[x.i]));
+  const top=k=>G.filter(x=>x[k]>0).sort((a,b)=>b[k]-a[k]||a.f.date.localeCompare(b.f.date)).slice(0,5);
+  const nm=p=>esc([p.first,p.fam].filter(Boolean).join(' ')||p.n);
+  const col=(lab,k)=>`<div class="hib"><h3>${lab}</h3><ol>${top(k).map(x=>{const p=D[x.i];return`<li${SELT.length?' class="hit"':''}${tint(x.t)}><b class="hiv">${x[k]}</b><span><button type="button" class="pbtn hipl" data-i="${x.i}" title="Show her in the Players table">${nm(p)}</button> ${LOGO(x.t)}<br><span class="hid">${x.home?'v':'at'} ${esc(TCODE[x.o])}, <button type="button" class="hig" data-k="${FIX.indexOf(x.f)}">${ddm(pdate(x.f.date))}</button></span></span></li>`}).join('')||'<li class="empty">–</li>'}</ol></div>`;
+  let h=`<h3 class="gmhd">Players: best single games</h3><div class="hig2">${col('Points','pts')}${col('3-pointers made','p3')}</div>`;
+  if(!plOn()){   // team records: not with player filters (they are about whole teams)
+    const F=FIX.filter(f=>f.hs!=null&&(sel<0||[f.h,f.a].some(tOk)));
+    const gl=f=>`<button type="button" class="hig" data-k="${FIX.indexOf(f)}">${esc(TCODE[f.h])} ${f.hs}–${f.as} ${esc(TCODE[f.a])}</button>, ${ddm(pdate(f.date))}`;
+    const won=(f,t)=>(f.h===t)===(f.hs>f.as),mine=t=>F.filter(f=>f.h===t||f.a===t),own=(f,t)=>f.h===t?f.hs:f.as,thr=(f,t)=>f.pb?d3.sum(f.pb[f.h===t?0:1],r=>r[2]):null;
+    const streak=t=>{const P2=FIX.filter(f=>f.hs!=null&&(f.h===t||f.a===t)).sort((a,b)=>a.date.localeCompare(b.date));let cur=0,best=0,end=-1;P2.forEach((f,i)=>{cur=won(f,t)?cur+1:0;if(cur>best){best=cur;end=i}});return{best,on:best>0&&end===P2.length-1&&cur===best}};
+    const perT={
+      big:t=>{const f=mine(t).filter(f=>won(f,t)).sort((a,b)=>Math.abs(b.hs-b.as)-Math.abs(a.hs-a.as))[0];return f&&{v:Math.abs(f.hs-f.as),d:'+'+Math.abs(f.hs-f.as),txt:gl(f)}},
+      most:t=>{const f=mine(t).sort((a,b)=>own(b,t)-own(a,t))[0];return f&&{v:own(f,t),d:own(f,t),txt:gl(f)}},
+      qs:t=>{const x=mine(t).filter(f=>f.q&&f.q.length===2).flatMap(f=>f.q[f.h===t?0:1].map((v,i)=>({f,v,i}))).sort((a,b)=>b.v-a.v)[0];return x&&{v:x.v,d:x.v,txt:`Q${x.i+1}: ${gl(x.f)}`}},
+      p3:t=>{const f=mine(t).filter(f=>f.pb).sort((a,b)=>thr(b,t)-thr(a,t))[0];return f&&{v:thr(f,t),d:thr(f,t),txt:gl(f)}},
+      st:t=>{const x=streak(t);return x.best?{v:x.best,d:x.best,txt:x.on?'still going':''}:null}};
+    const rec=(lab,v,txt)=>`<div class="hirc"><span class="hil">${lab}</span><b class="hiv">${v}</b><span class="hid">${txt}</span></div>`;
+    const recT=(lab,fn)=>{const L=SELT.map(t=>({t,...(fn(t)||{v:null})})),bv=d3.max(L,x=>x.v);
+      return`<div class="hirc"><span class="hil">${lab}</span>${L.map(x=>`<div class="hitr${x.v!=null&&x.v===bv?' best':''}"${tint(x.t)}><span class="hitn">${LOGO(x.t)}${esc(TEAMS[x.t])}</span><b class="hiv">${x.v==null?'–':x.d}</b>${x.txt?`<span class="hid">${x.txt}</span>`:''}</div>`).join('')}</div>`};
+    const LAB=[['Biggest win','big'],['Most points in a game','most'],['Best quarter','qs'],['Most 3-pointers in a game','p3'],['Longest winning streak','st']];
+    h+=`<h3 class="gmhd">Teams: season records</h3><div class="hirs">`+(SELT.length?LAB.map(([l,k])=>recT(l,perT[k])).join(''):LAB.map(([l,k])=>{
+      // league record: the best of all teams (the first reached on a tie)
+      const B=TEAMS.map((_,t)=>({t,...(perT[k](t)||{v:null})})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v)[0];if(!B)return'';
+      return rec(l,B.d,`${k==='big'?'':LOGO(B.t)+esc(TEAMS[B.t])+(B.txt?': ':'')}${B.txt||''}`)}).join(''))+'</div>';
+  }
+  document.getElementById('hiS').textContent=`${plOn()?flabel().replace(/^./,c=>c.toUpperCase()):sel>=0?TEAMS[sel]+(vs>=0?' and '+TEAMS[vs]:''):'All teams'}: the best single-game figures so far this season, from the official score sheets (points and 3-pointers made).`;
+  document.getElementById('hiC').innerHTML=h;
+  card.querySelectorAll('.hig').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.k));
+  card.querySelectorAll('.hipl').forEach(b=>b.onclick=()=>{if(GOPL)GOPL(+b.dataset.i)});
+}
 // ---- team selection (filter, race bars, grid headers) and the page address ----
 function pickTeam(i){S.team=S.team===i?-1:i;if(S.team<0||S.vs===S.team)S.vs=-1;document.getElementById('fTeam').value=S.team;update()}
 function fromURL(){const q=new URLSearchParams(location.search),t=q.get('team');if(t){const i=TEAMS.findIndex(n=>slug(n)===t);if(i>=0)S.team=i}const c=q.get('citizenship');if(c)S.cit=c.toUpperCase();const ps={guards:'G',forwards:'F',centers:'C'}[q.get('position')];if(ps)S.pos=ps;const a=+q.get('age');if(AGEL[a])S.age=a;const ch={yes:'y',no:'n'}[q.get('trained-in-ch')];if(ch)S.ch=ch;const nm=(q.get('name')||'').trim();if(nm){S.q=nm;for(const id of ['fQ','plQ'])document.getElementById(id).value=nm}const g=+q.get('games');if(g>0)S.gp=g;const ts=q.get('teamstat');if(TSTAT[ts])S.ts=ts;const vi=TEAMS.findIndex(n=>slug(n)===q.get('vs'));if(vi>=0&&S.team>=0&&vi!==S.team)S.vs=vi;
@@ -1407,7 +1465,7 @@ function update(){
   document.getElementById('title').textContent=plOn()?`See how ${flabel()} are doing in NLB Women 2026-27`:cmpOn()?`See how ${TEAMS[S.team]} compares with ${TEAMS[S.vs]} in NLB Women 2026-27`:S.team>=0?`See how ${TEAMS[S.team]} is doing in NLB Women 2026-27`:'NLB Women 2026‑27 · season to date';
   // team-level sections (standings race, results) are hidden while a player filter (citizenship, position, age) is on
   const tOff=plOn();for(const id of ['raceCard','resCard','tsCard','qCard','fmCard','rpCard'])document.getElementById(id).hidden=tOff;if(tOff)stopRace();
-  if(!tOff){race(0);results();teamStats();quarters();form();if(D.length)roster()}compare();nextGames();shares();if(D.length){byTeam();players()}map();document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
+  if(!tOff){race(0);results();teamStats();quarters();form();if(D.length)roster()}compare();nextGames();shares();if(D.length){byTeam();players()}highs();map();document.getElementById('tmCard').hidden=document.getElementById('plCard').hidden=!D.length;toURL();snavSync();howtoSync();
 }
 Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('players.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('flags.json').then(r=>r.json()).catch(()=>({})),fetch('europe.json').then(r=>r.json()).catch(()=>null)]).then(([d,pj,fl,geo])=>{FL=fl;GEO=geo;CITY=d.city||null;
   TEAMS=d.teams;TCODE=d.tcode;FIX=d.fixtures||[];GAMES=d.games||[];RGAMES=GAMES.filter(g=>!/play-?off/i.test(g.phase||''));
@@ -1442,7 +1500,7 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
         opts=[...L.querySelectorAll('[role=option]')];act=-1;
         opts.forEach((o,k)=>{o.onmousedown=e=>e.preventDefault();o.onclick=e=>{e.preventDefault();pick(+o.dataset.v)};o.onmousemove=()=>{if(act!==k)mark(k)}});
         show(true)},
-      pick=i=>{const p=D[i];if(!p)return;show(false);S.q=p.n;for(const id of ['fQ','plQ'])document.getElementById(id).value=p.n;clearTimeout(QT);
+      pick=GOPL=i=>{const p=D[i];if(!p)return;show(false);S.q=p.n;for(const id of ['fQ','plQ'])document.getElementById(id).value=p.n;clearTimeout(QT);
         const fb=document.getElementById('fbar');if(fb.classList.contains('open')){fb.classList.remove('open');document.getElementById('fTog').setAttribute('aria-expanded',false)}   // phones: fold the filters away
         update();v.blur();
         requestAnimationFrame(()=>{const c=document.getElementById('plCard');if(!c||c.hidden)return;const y=c.getBoundingClientRect().top+scrollY-fb.offsetHeight-12;
@@ -1466,7 +1524,7 @@ Promise.all([fetch('dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch('play
   const tg=document.getElementById('fTog');tg.onclick=()=>{const o=document.getElementById('fbar').classList.toggle('open');tg.setAttribute('aria-expanded',o)};
   fromURL();if(S.cit&&!cc.some(c=>c[0]===S.cit))S.cit='';sel.value=S.team;fh.value=S.ch;S.gp=Math.min(S.gp,+gs.max);gs.value=S.gp;gv.textContent=S.gp;fc.value=S.cit;fp.value=S.pos;fa.value=S.age;initRace();initShare();howtoInit();update();if(URLGM!=null)gmOpen(URLGM);
   {const tw=()=>document.getElementById('news').style.setProperty('--tw',document.getElementById('title').getBoundingClientRect().width+'px');tw();addEventListener('resize',tw);}   // the note: at most the title's width
-  {const n=document.getElementById('news'),K='nlb-news-2026-12-18';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
+  {const n=document.getElementById('news'),K='nlb-news-2026-12-18b';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
     if(!seen){n.hidden=false;n.querySelector('button').onclick=()=>{n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}}}   // what's new: until closed
   document.getElementById('tourB').onclick=tourStart;document.getElementById('instB').onclick=instOpen;instSync();tourInvite();
   let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(!plOn()){race(0);results();teamStats();form()}if(D.length){byTeam();players()}map();shares();howtoSync()}});
