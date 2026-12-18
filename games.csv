@@ -82,19 +82,19 @@ game,date,time,phase,round,home,away,home_score,away_score,video
 26-01197,2026-12-13,12:30,NLB Women Preliminary phase,Day 11,BC Zürich 93 Lions,BC Winterthur,67,43,https://www.youtube.com/watch?v=IrNuaf2fyjY
 26-01236,2026-12-13,13:00,NLB Women Preliminary phase,Day 11,Elfic Fribourg Génération,BC Fémina Bern,80,49,https://www.youtube.com/watch?v=esHn7bneJqE
 26-01199,2026-12-13,17:30,NLB Women Preliminary phase,Day 11,USY Bisonnes,Lausanne Prilly Basket,70,64,https://www.youtube.com/watch?v=Ij0WDa5gmYo
-26-01171,2026-12-16,20:45,NLB Women Preliminary phase,Day 7,Sion Basket,Lionnes de Genève pwd by Grand-Saconnex,,,
-26-01207,2026-12-18,20:30,NLB Women Preliminary phase,Day 12,Lausanne Prilly Basket,Elfic Fribourg Génération,,,
-26-01205,2026-12-19,15:00,NLB Women Preliminary phase,Day 12,BC Arlesheim,Martigny Basket,,,
-26-01204,2026-12-19,16:00,NLB Women Preliminary phase,Day 12,Riva Basket,Bellinzona,,,
+26-01171,2026-12-16,20:45,NLB Women Preliminary phase,Day 7,Sion Basket,Lionnes de Genève pwd by Grand-Saconnex,68,53,
+26-01207,2026-12-18,20:30,NLB Women Preliminary phase,Day 12,Lausanne Prilly Basket,Elfic Fribourg Génération,,,https://www.youtube.com/watch?v=PuCDjjjTm7c
+26-01205,2026-12-19,15:00,NLB Women Preliminary phase,Day 12,BC Arlesheim,Martigny Basket,,,https://www.youtube.com/watch?v=Ku6JzXek1_w
+26-01204,2026-12-19,16:00,NLB Women Preliminary phase,Day 12,Riva Basket,Bellinzona,,,https://www.youtube.com/watch?v=5PoCJIV_K7Y
 26-01203,2026-12-19,17:00,NLB Women Preliminary phase,Day 12,Citroën Muraltese,Blonay Basket,,,
 26-01209,2026-12-19,17:30,NLB Women Preliminary phase,Day 12,Sion Basket,BC Zürich 93 Lions,,,
-26-01206,2026-12-20,13:00,NLB Women Preliminary phase,Day 12,BC Winterthur,Nyon Basket Féminin Espoirs,,,
-26-01210,2026-12-20,13:00,NLB Women Preliminary phase,Day 12,Lionnes de Genève pwd by Grand-Saconnex,Villars Basket,,,
-26-01208,2026-12-20,14:00,NLB Women Preliminary phase,Day 12,USY Bisonnes,BC Fémina Bern,,,
+26-01206,2026-12-20,13:00,NLB Women Preliminary phase,Day 12,BC Winterthur,Nyon Basket Féminin Espoirs,,,https://www.youtube.com/watch?v=2lj4mkuXvGA
+26-01210,2026-12-20,13:00,NLB Women Preliminary phase,Day 12,Lionnes de Genève pwd by Grand-Saconnex,Villars Basket,,,https://www.youtube.com/watch?v=PTBCKcsSrRI
+26-01208,2026-12-20,14:00,NLB Women Preliminary phase,Day 12,USY Bisonnes,BC Fémina Bern,,,https://www.youtube.com/watch?v=IM3MHE_gB2k
 26-01214,2027-01-09,14:30,NLB Women Preliminary phase,Day 13,Villars Basket,Riva Basket,,,
 26-01211,2027-01-09,17:30,NLB Women Preliminary phase,Day 13,Bellinzona,Citroën Muraltese,,,https://www.youtube.com/watch?v=Gp61VbCED6Y
+26-01179,2027-01-10,13:00,NLB Women Preliminary phase,Day 8,Lionnes de Genève pwd by Grand-Saconnex,Blonay Basket,,,
 26-01215,2027-01-10,13:00,NLB Women Preliminary phase,Day 13,Elfic Fribourg Génération,BC Zürich 93 Lions,,,
-26-01179,2027-01-10,14:30,NLB Women Preliminary phase,Day 8,Lionnes de Genève pwd by Grand-Saconnex,Blonay Basket,,,
 26-01220,2027-01-15,20:30,NLB Women Preliminary phase,Day 14,BC Arlesheim,BC Fémina Bern,,,
 26-01225,2027-01-16,14:00,NLB Women Preliminary phase,Day 14,Blonay Basket,Riva Basket,,,
 26-01222,2027-01-16,14:30,NLB Women Preliminary phase,Day 14,Villars Basket,Nyon Basket Féminin Espoirs,,,
@@ -110,8 +110,8 @@ game,date,time,phase,round,home,away,home_score,away_score,video
 26-01212,2027-01-22,20:00,NLB Women Preliminary phase,Day 13,BC Winterthur,BC Arlesheim,,,
 26-01217,2027-01-22,20:45,NLB Women Preliminary phase,Day 13,Martigny Basket,USY Bisonnes,,,
 26-01230,2027-01-30,14:00,NLB Women Preliminary phase,Day 15,BC Zürich 93 Lions,Lionnes de Genève pwd by Grand-Saconnex,,,
+26-01232,2027-01-30,14:00,NLB Women Preliminary phase,Day 15,Nyon Basket Féminin Espoirs,Elfic Fribourg Génération,,,
 26-01234,2027-01-30,14:00,NLB Women Preliminary phase,Day 15,Blonay Basket,BC Arlesheim,,,
-26-01232,2027-01-30,14:30,NLB Women Preliminary phase,Day 15,Nyon Basket Féminin Espoirs,Elfic Fribourg Génération,,,
 26-01227,2027-01-30,17:30,NLB Women Preliminary phase,Day 15,Bellinzona,Villars Basket,,,https://www.youtube.com/watch?v=ZAMYInvBtXU
 26-01231,2027-01-30,17:30,NLB Women Preliminary phase,Day 15,BC Fémina Bern,Citroën Muraltese,,,
 26-01233,2027-01-31,14:00,NLB Women Preliminary phase,Day 15,USY Bisonnes,BC Winterthur,,,
