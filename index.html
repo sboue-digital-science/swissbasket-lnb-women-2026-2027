@@ -1330,7 +1330,7 @@ function nextGames(){
   const card=document.getElementById('nxCard');if(!card)return;
   const tsort=(a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''));
   const today=d3.timeFormat('%Y-%m-%d')(new Date()),up=FIX.filter(f=>f.hs==null&&f.date&&f.date>=today).sort(tsort);   // from today on (a game played but not yet in the data drops off the next day)
-  if(!up.length||plOn()){card.hidden=true;return}
+  if(!up.length||plOn()||cmpOn()){card.hidden=true;return}   // hidden in the team comparison too
   const sel=S.team,mine=f=>sel>=0&&(f.h===sel||f.a===sel),TM=sel>=0;
   const day=up[0].day,G=TM?up.filter(mine).slice(0,4):up.filter(f=>f.day===day),dd=d3.timeFormat('%a %-d %b'),LST=RF.length?RF[RF.length-1].st:[],RKT=new Map(LST.map(t=>[t.i,t.rk+1]));
   const played=t=>FIX.filter(f=>f.hs!=null&&(f.h===t||f.a===t)).sort((a,b)=>a.date.localeCompare(b.date)),won=(f,t)=>(f.h===t)===(f.hs>f.as);
