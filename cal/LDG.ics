@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 1-LDG-LPB
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20260926T143000
 DURATION:PT2H
 SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Lausanne Prilly Basket
@@ -39,7 +39,7 @@ DESCRIPTION:NLB Women\, Day 1\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 2-ELF-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261003T170000
 DURATION:PT2H
 SUMMARY:Elfic Fribourg Génération vs Lionnes de Genève pwd by Grand-Sac
@@ -51,7 +51,7 @@ DESCRIPTION:NLB Women\, Day 2\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 3-USY-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261011T140000
 DURATION:PT2H
 SUMMARY:USY Bisonnes vs Lionnes de Genève pwd by Grand-Saconnex 59–68 (
@@ -63,7 +63,7 @@ DESCRIPTION:NLB Women\, Day 3\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 4-LDG-BCW
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261018T130000
 DURATION:PT2H
 SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs BC Winterthur 107–40
@@ -75,7 +75,7 @@ DESCRIPTION:NLB Women\, Day 4\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 5-RIV-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261024T160000
 DURATION:PT2H
 SUMMARY:Riva Basket vs Lionnes de Genève pwd by Grand-Saconnex 72–41 (N
@@ -87,7 +87,7 @@ DESCRIPTION:NLB Women\, Day 5\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 6-LDG-BEL
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261031T143000
 DURATION:PT2H
 SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Bellinzona 96–55 (NL
@@ -99,7 +99,7 @@ DESCRIPTION:NLB Women\, Day 6\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 9-BCF-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261128T173000
 DURATION:PT2H
 SUMMARY:BC Fémina Bern vs Lionnes de Genève pwd by Grand-Saconnex 68–9
@@ -111,7 +111,7 @@ DESCRIPTION:NLB Women\, Day 9\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 10-BCA-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261205T143000
 DURATION:PT2H
 SUMMARY:BC Arlesheim vs Lionnes de Genève pwd by Grand-Saconnex 65–66 (
@@ -123,7 +123,7 @@ DESCRIPTION:NLB Women\, Day 10\nStats: https://sboue-digital-science.githu
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 11-LDG-MUR
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261212T143000
 DURATION:PT2H
 SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Citroën Muraltese 62
@@ -135,7 +135,7 @@ DESCRIPTION:NLB Women\, Day 11\nStats: https://sboue-digital-science.githu
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 7-SIO-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261216T204500
 DURATION:PT2H
 SUMMARY:Sion Basket vs Lionnes de Genève pwd by Grand-Saconnex 68–53 (N
@@ -147,7 +147,7 @@ DESCRIPTION:NLB Women\, Day 7\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 12-LDG-VIL
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20261220T130000
 DURATION:PT2H
 SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Villars Basket (NLB Wo
@@ -159,7 +159,7 @@ DESCRIPTION:NLB Women\, Day 12\nStats: https://sboue-digital-science.githu
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 8-LDG-BLO
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20270110T130000
 DURATION:PT2H
 SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Blonay Basket (NLB Wom
@@ -171,7 +171,7 @@ DESCRIPTION:NLB Women\, Day 8\nStats: https://sboue-digital-science.github
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 14-LDG-MAR
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20270117T163000
 DURATION:PT2H
 SUMMARY:Lionnes de Genève pwd by Grand-Saconnex vs Martigny Basket (NLB W
@@ -183,7 +183,7 @@ DESCRIPTION:NLB Women\, Day 14\nStats: https://sboue-digital-science.githu
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 13-NBF-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20270120T203000
 DURATION:PT2H
 SUMMARY:Nyon Basket Féminin Espoirs vs Lionnes de Genève pwd by Grand-Sa
@@ -195,7 +195,7 @@ DESCRIPTION:NLB Women\, Day 13\nStats: https://sboue-digital-science.githu
 END:VEVENT
 BEGIN:VEVENT
 UID:LDG-NLB Women-Day 15-BCZ-LDG
-DTSTAMP:20261218T000000Z
+DTSTAMP:20261219T000000Z
 DTSTART;TZID=Europe/Zurich:20270130T140000
 DURATION:PT2H
 SUMMARY:BC Zürich 93 Lions vs Lionnes de Genève pwd by Grand-Saconnex (N
