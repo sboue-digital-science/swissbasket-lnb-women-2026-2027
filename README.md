@@ -17,7 +17,7 @@ https://sboue-digital-science.github.io/swissbasket-lnb-women-2026-2027/
 
 `refresh-lnb.mjs` reads the [basketplan.ch schedule](https://basketplan.ch/showLeagueSchedule.do?federationId=12&seasonId=31&cateCode=L9&sex=F&leagueHoldingId=0&runde=&matchDays=) (every phase listed in its competition menu) and writes `dash.json` and `games.csv`. `players-lnb.mjs` reads the [player list](https://swiss.basketball/national-competitions/nlb/women/players) and each player's profile from swiss.basketball (league 7) and writes `players.json` and `players.csv`. No box scores are published for this league yet, so there are no game statistics for teams or players.
 
-The GitHub Actions workflow `refresh-lnb.yml` runs every **Friday, Saturday and Sunday at 22:00 CET** (and on demand from the Actions tab → *Run workflow*).
+The GitHub Actions workflow `refresh-lnb.yml` runs every evening: **Friday, Saturday and Sunday at 22:00 CET, Monday to Thursday at 23:00 CET** (and on demand from the Actions tab → *Run workflow*).
 
 ## Copyright
 
