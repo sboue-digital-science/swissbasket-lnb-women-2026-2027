@@ -533,7 +533,7 @@ header .tourb{color:#d9a95b}
     <label>Trained in Switzerland<select id="fCh"><option value="">All players</option><option value="y">Trained in Switzerland</option><option value="n">Not trained in Switzerland</option></select></label>
     <label>Age range<select id="fAge"><option value="0">All ages</option><option value="1">Under 20</option><option value="20">20–24</option><option value="25">25–29</option><option value="30">30–34</option><option value="35">35 and over</option></select></label>
     <label class="gpl"><span>Minimum NLB games: <b id="fGpV">0</b></span><input type="range" id="fGp" min="0" max="10" step="1" value="0" aria-label="Minimum number of NLB games played"></label>
-    <button id="fClr" class="clr" type="button">Clear filters</button>
+    <button id="fClr" class="clr" type="button">Reset filters</button>
 </div><nav class="wrap snav" id="snav" aria-label="Sections"><a href="#cmpCard">Head-to-head</a><a href="#nxCard">Next games</a><a href="#shCard">Shares</a><a href="#poCard">Play-offs</a><a href="#raceCard">Standings</a><a href="#resCard">Results</a><a href="#tsCard">Team stats</a><a href="#qCard">Quarters</a><a href="#fmCard">Form</a><a href="#rpCard">Rosters</a><a href="#tmCard">Age and height</a><a href="#plCard">Players</a><a href="#hiCard">Highs</a><a href="#mapCard">Map</a></nav></div>
 
 <main class="band"><div class="wrap" style="display:grid;gap:20px">
@@ -1011,7 +1011,7 @@ function results(){
   document.querySelector('#resCard .rsw').hidden=narrow;document.getElementById('rsL').hidden=!narrow;
   if(narrow){resList(FP,sel,vs);
     document.getElementById('rsK').innerHTML=(vs>=0?`<span><i style="background:var(--hi)"></i>${esc(TCODE[sel])}’s games</span><span><i style="background:var(--vs)"></i>${esc(TCODE[vs])}’s games</span>`:'')+'<span>Scores in the winning club’s colour; the winner in bold</span>';
-    const tg=FP.filter(f=>f.h===sel||f.a===sel||(vs>=0&&(f.h===vs||f.a===vs)));document.getElementById('rsS').textContent=(vs>=0?`${TCODE[sel]} and ${TCODE[vs]}: ${tg.length} games${HASPO?' of the preliminary phase':''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:sel>=0?`${TEAMS[sel]}’s ${tg.length} games${HASPO?' of the preliminary phase':''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:(HASPO?`The ${FP.length} games of the preliminary phase`:`All ${FP.length} games of the season`)+`, ${np} played, by game day.`)+(HASPO&&poIn()?' Play-off games are in the bracket above.':'')+(sel>=0?` Click another team to see its games, or clear the filters to see all games.`:' Click a team to see only its games.')+' The icons open the box score (FIBA LiveStats) and the game video, when available.'}
+    const tg=FP.filter(f=>f.h===sel||f.a===sel||(vs>=0&&(f.h===vs||f.a===vs)));document.getElementById('rsS').textContent=(vs>=0?`${TCODE[sel]} and ${TCODE[vs]}: ${tg.length} games${HASPO?' of the preliminary phase':''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:sel>=0?`${TEAMS[sel]}’s ${tg.length} games${HASPO?' of the preliminary phase':''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:(HASPO?`The ${FP.length} games of the preliminary phase`:`All ${FP.length} games of the season`)+`, ${np} played, by game day.`)+(HASPO&&poIn()?' Play-off games are in the bracket above.':'')+(sel>=0?` Click another team to see its games, or choose “All teams” to see all games.`:' Click a team to see only its games.')+' The icons open the box score (FIBA LiveStats) and the game video, when available.'}
 }
 // ---- results on phones: a list of games grouped by game day; played (newest first) or still to play (soonest first) ----
 const RL={tab:'pl',n:3};
@@ -1691,7 +1691,7 @@ function update(){
   document.getElementById('fTeam').classList.toggle('act',S.team>=0);document.documentElement.classList.toggle('teamsel',S.team>=0);
   const na=(S.team>=0)+cmpOn()+!!S.cit+(S.pos!=='A')+!!S.age+!!S.ch+(S.gp>0)+!!S.q.trim();
   for(const [id,on] of [['fQ',!!S.q.trim()],['fCh',!!S.ch],['fCit',!!S.cit],['fPos',S.pos!=='A'],['fAge',!!S.age]])document.getElementById(id).classList.toggle('act',on);
-  document.getElementById('fClr').disabled=!na;document.getElementById('fTogL').textContent='Filters'+(PAST?'':' · '+SEAS)+(na+PAST?` · ${na+PAST} active`:'');fTags();
+  document.getElementById('fClr').disabled=!na&&!PAST;document.getElementById('fTogL').textContent='Filters'+(PAST?'':' · '+SEAS)+(na+PAST?` · ${na+PAST} active`:'');fTags();
   const one=S.q.trim()?D.filter(p=>inSel(p)):[];   // the name filter leaves one player: her name
   document.getElementById('title').textContent=one.length===1?`See how ${[one[0].first,one[0].fam].filter(Boolean).join(' ')||one[0].n}${PAST?' did':' is doing'} in NLB Women ${SEAS}`:plOn()?`See how ${flabel()}${PAST?' did':' are doing'} in NLB Women ${SEAS}`:cmpOn()?`See how ${TEAMS[S.team]}${PAST?' compared':' compares'} with ${TEAMS[S.vs]} in NLB Women ${SEAS}`:S.team>=0?`See how ${TEAMS[S.team]}${PAST?' did':' is doing'} in NLB Women ${SEAS}`:`NLB Women ${SEAN}${PAST?'':' · season to date'}`;
   // team-level sections (standings race, results) are hidden while a player filter (citizenship, position, age) is on
@@ -1752,7 +1752,8 @@ Promise.all([fetch(DIR+'dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch(D
     requestAnimationFrame(()=>{const c=document.getElementById('cmpCard');if(!c||c.hidden)return;const y=c.getBoundingClientRect().top+scrollY-fb.offsetHeight-12;
       scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})};
   document.getElementById('fVsF').onchange=e=>{S.vs=+e.target.value;update();if(S.vs>=0)toH2H()};
-  document.getElementById('fClr').onclick=()=>{Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0,q:''});for(const id of ['fQ','plQ'])document.getElementById(id).value='';sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
+  document.getElementById('fClr').onclick=()=>{if(PAST){location.href=location.pathname;return}   // back to the current season, without any filter
+    Object.assign(S,{team:-1,vs:-1,cit:'',pos:'A',age:0,ch:'',gp:0,q:''});for(const id of ['fQ','plQ'])document.getElementById(id).value='';sel.value='-1';fh.value='';gs.value=0;gv.textContent=0;fc.value='';fp.value='A';fa.value='0';update()};
   // tablets and computers: the filter bar folds to one line once the page is scrolled past the top (hysteresis: no flicker)
   {const fb=document.getElementById('fbar'),tg=document.getElementById('fTog');let top0=null;
     const chk=()=>{if(innerWidth<=700||TOUR){if(fb.classList.contains('mini'))fb.classList.remove('mini');return}
