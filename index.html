@@ -1163,7 +1163,7 @@ function byTeam(){
 const POSL={PG:'Point guard',SG:'Shooting guard',SF:'Small forward',PF:'Power forward',C:'Center'};
 // columns: key, title, numeric (sortable with a rank), higher first by default
 const PLC=[['rk','Rank'],['n','Player'],['t','Team'],['nr','#'],['age','Age',1],['h','Height<br>(cm)',1],['pos','Positions'],['c','Citizenships'],['ch','Trained<br>in CH'],
-  ['gp','NLB<br>games',1],['pts','Points',1],['ppg','Points<br>per game',1],['shr','Share of<br>team points',1],['p3','3-pt<br>made',1],['p3g','3-pt made<br>per game',1],['p3s','3-pt share<br>of her points',1],['ns','NLB<br>seasons',1],['orig','Previous team'],['other','Other competitions '+TSN]];
+  ['gp','NLB<br>games',1],['pts','Points',1],['ppg','Points<br>per game',1],['shr','Share of<br>team points',1],['p3','3-pt<br>made',1],['p3g','3-pt made<br>per game',1],['p3s','3-pt share<br>of her points',1],['ns','NLB<br>seasons',1],['orig','Previous team'],['other','Other competitions '+TSN]].filter(c=>!PAST||c[0]!=='orig');
 const NUMK=new Set(PLC.filter(c=>c[2]).map(c=>c[0]));
 const TPTS=new Map();
 const pv=(p,k)=>k==='shr'?(p.t!=null&&TPTS.get(p.t)?p.pts/TPTS.get(p.t)*100:null):k==='p3s'?(p.pts?p.p3*3/p.pts*100:null):k==='ppg'?(p.sg?p.pts/p.sg:null):k==='p3g'?(p.sg?p.p3/p.sg:null):k==='ns'?p.seasons:k==='h'?(p.h||null):k==='age'?p.age:p[k];
@@ -1296,7 +1296,7 @@ function players(){
   const nv=cmpOn()?ps.filter(p=>p.t===S.vs).length:0;
   document.getElementById('plS').textContent=`${ps.length-nv} ${(s=>ps.length-nv===1?s.replace(/^(player|guard|forward|center)s\b/,'$1'):s)(plOn()?flabel().replace(/ at .*/,'')+' ('+who()+')':who())}${S.team>=0?' at '+TEAMS[S.team]:''}`+(cmpOn()?` and ${nv} at ${TEAMS[S.vs]} for comparison (each team marked in its colour next to the name)`:'')+`. `+
     (num?`Rank: each player’s place among all ${D.length} players of the league for “${sl}” (sorted ${PL.dir<0?'highest':'lowest'} first), whatever the filters; players level share a rank. `:'Sort by a number column to see each player’s rank among all the league’s players. ')+
-    `Points and 3-pointers made: the “Statistiques” tab of each team’s page on swiss.basketball (per game: divided by the games listed there); share of team points: her points ÷ all her team’s players’ points; 3-pt share: points from 3-pointers ÷ her points. NLB games: games ${TSN} in the player’s profile. #, positions, trained in Switzerland and previous team: the team’s roster. Click a column title to sort, or a name to see her points and 3-pointers game by game.`;
+    `Points and 3-pointers made: the “Statistiques” tab of each team’s page on swiss.basketball (per game: divided by the games listed there); share of team points: her points ÷ all her team’s players’ points; 3-pt share: points from 3-pointers ÷ her points. NLB games: games ${TSN} in the player’s profile. #, positions${PAST?' and trained in Switzerland':', trained in Switzerland and previous team'}: the team’s roster. Click a column title to sort, or a name to see her points and 3-pointers game by game.`;
 }
 // ---- team statistics: per game, from the results (points, quarters) and the teams' Statistiques tab (3-pointers) ----
 const TGRP={ppg:'Scoring',qw:'Quarters and situations',l5:'Form and schedule',p3s:'Players'};
