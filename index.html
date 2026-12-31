@@ -1529,12 +1529,12 @@ function nextGames(){
   const sel=S.team,mine=f=>sel>=0&&(f.h===sel||f.a===sel),TM=sel>=0;
   // no team chosen: every game from the next one to the Sunday of its week, by date (a postponed game keeps its old "Day" number, so the number is not used)
   const ALL=TM?[...up.filter(mine),...tbc.filter(mine)]:[],d0=pdate(up[0].date),wkEnd=d3.timeFormat('%Y-%m-%d')(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+(7-d0.getDay())%7)),G=TM?(NXA===sel?ALL:ALL.slice(0,4)):up.filter(f=>f.date<=wkEnd),dd=d3.timeFormat('%a %-d %b'),LST=RF.length?RF[RF.length-1].st:[],RKT=new Map(LST.map(t=>[t.i,t.rk+1]));
-  const played=t=>FIX.filter(f=>f.hs!=null&&(f.h===t||f.a===t)).sort((a,b)=>a.date.localeCompare(b.date)),won=(f,t)=>(f.h===t)===(f.hs>f.as);
+  const played=t=>FIX.filter(f=>f.hs!=null&&(f.h===t||f.a===t)).sort((a,b)=>a.date.localeCompare(b.date)),won=(f,t)=>!isTie(f)&&(f.h===t)===(f.hs>f.as);
   // top scorer: points per game, among the team's players with at least half its games
   const side=t=>{const P=played(t),w=P.filter(f=>won(f,t)).length,l5=P.slice(-5);
     const tops=D.filter(p=>p.t===t&&p.gp>=Math.max(1,Math.ceil(P.length/2))).sort((a,b)=>b.pts/b.gp-a.pts/a.gp)[0];
     return`<div class="nxs"><button type="button" class="nxt" data-t="${t}">${RKT.get(t)?`<b class="nxr">${RKT.get(t)}.</b>`:''}${LOGO(t)}<span>${esc(TEAMS[t])}</span></button>
-      <div class="nxl">${w}–${P.length-w}<span class="nxf" aria-label="Last five games: ${l5.map(f=>won(f,t)?'won':'lost').join(', ')}">${l5.map(f=>`<i class="${won(f,t)?'w':'l'}" title="${esc(won(f,t)?'Won':'Lost')} ${f.h===t?f.hs+'–'+f.as+' v '+TEAMS[f.a]:f.as+'–'+f.hs+' at '+TEAMS[f.h]} (${fdate(pdate(f.date))})">${won(f,t)?'W':'L'}</i>`).join('')}</span></div>
+      <div class="nxl">${w}–${P.filter(f=>!isTie(f)).length-w}<span class="nxf" aria-label="Last five games: ${l5.map(f=>isTie(f)?'level':won(f,t)?'won':'lost').join(', ')}">${l5.map(f=>`<i class="${won(f,t)?'w':'l'}" title="${isTie(f)?'Level':won(f,t)?'Won':'Lost'} ${f.h===t?f.hs+'–'+f.as+' v '+TEAMS[f.a]:f.as+'–'+f.hs+' at '+TEAMS[f.h]} (${fdate(pdate(f.date))})">${isTie(f)?'D':won(f,t)?'W':'L'}</i>`).join('')}</span></div>
       ${tops?`<div class="nxp">Top scorer: ${esc([tops.first,tops.fam].filter(Boolean).join(' ')||tops.n)} ${f1(tops.pts/tops.gp)} pts</div>`:''}</div>`};
   const h2h=f=>{const M=FIX.filter(g=>g.hs!=null&&((g.h===f.h&&g.a===f.a)||(g.h===f.a&&g.a===f.h))).sort((a,b)=>a.date.localeCompare(b.date));
     return M.length?'Meetings so far: '+M.map(g=>{const bw=(t,w)=>w?`<b>${esc(TCODE[t])}</b>`:esc(TCODE[t]);   // the winner in bold
