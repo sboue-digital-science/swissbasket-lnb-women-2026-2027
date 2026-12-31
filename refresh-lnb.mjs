@@ -7,9 +7,12 @@
 // 2. Writes dash.json (teams, every fixture with date, score and video link, the played games) and games.csv.
 //
 // Env: LNB_SCHEDULE=url1,url2 to read given schedule pages instead.
+//      LNB_SEASON=28|29|30 (2023/2024 … 2025/2026): a finished season, run inside seasons/<season>/ (see build-season.yml);
+//      no club videos are searched then, and the data's date is the last game's.
 import { writeFileSync, readFileSync } from 'node:fs';
 
-const SCHED_URL = h => `https://basketplan.ch/showLeagueSchedule.do?federationId=12&seasonId=31&cateCode=L9&sex=F&leagueHoldingId=${h}&runde=&matchDays=`;
+const SEASON = process.env.LNB_SEASON || '31', PAST = SEASON !== '31';
+const SCHED_URL = h => `https://basketplan.ch/showLeagueSchedule.do?federationId=12&seasonId=${SEASON}&cateCode=L9&sex=F&leagueHoldingId=${h}&runde=&matchDays=`;
 const UA = { 'User-Agent': 'Mozilla/5.0 (sboue-digital-science NLB Women stats)' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const txt = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
@@ -69,7 +72,7 @@ if (!sched.length) throw new Error('No games found on the schedule page(s).');
 const QS = new Map();
 for (const h of holdings) {
   try {
-    const x = await get(`https://swiss.basketball/basketplan/showLeagueSchedule.do?lang=fr&xmlView=rss&leagueId=7&seasonId=31&daysBack=500&daysFuture=500&totalGames=2000&resultType=big&leagueHoldingId=${h.id}`);
+    const x = await get(`https://swiss.basketball/basketplan/showLeagueSchedule.do?lang=fr&xmlView=rss&leagueId=7&seasonId=${SEASON}&daysBack=2000&daysFuture=500&totalGames=2000&resultType=big&leagueHoldingId=${h.id}`);
     for (const m of x.matchAll(/<GameRSS [^>]*\bid="(\d+)"[^>]*>([\s\S]*?)<\/GameRSS>/g)) {
       const q = side => { const t = (m[2].match(new RegExp(`<${side}Team [^>]*>`)) || [''])[0]; return [1, 2, 3, 4].map(i => +((t.match(new RegExp(`resultQ${i}="(\\d+)"`)) || [])[1] ?? NaN)); };
       const hq = q('home'), aq = q('guest');
@@ -88,7 +91,8 @@ for (const g of sched) for (const t of [g.home, g.away]) {
 const ids = [...names.keys()].map(id => ({ id, name: [...names.get(id)].sort((a, b) => b[1] - a[1])[0][0] })).sort((a, b) => a.name.localeCompare(b.name));
 // 3-letter codes for the results grid (no FIBA codes for this league); unknown teams: first three letters
 const CODE = { 1269: 'ELF', 398: 'RIV', 406: 'MUR', 407: 'LPB', 4110: 'MAR', 4112: 'BCW', 4658: 'BCF', 515: 'BCA', 5527: 'VIL',
-  5645: 'LDG', 5646: 'NBF', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'BCZ', 787: 'BEL' };
+  5645: 'LDG', 5646: 'NBF', 6524: 'USY', 681: 'SIO', 692: 'BLO', 7485: 'BCZ', 787: 'BEL',
+  445: 'LAN', 6847: 'GCW', 7462: 'GCZ' };   // former teams: Lancy PLO and Goldcoast Wallabies (2023-24), GC Zürich (2025-26)
 const used3 = new Set(Object.values(CODE));
 const code = t => CODE[t.id] || (() => { let c = t.name.replace(/^(BC|BBC|USY)\s+/i, '').normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); while (used3.has(c)) c = c.slice(0, 2) + String.fromCharCode(c.charCodeAt(2) + 1); used3.add(c); return c; })();
 // Game videos that basketplan does not link, found by hand on the clubs' own YouTube channels (live streams of their home games):
@@ -109,7 +113,7 @@ const CLUB_VIDEOS = {
   '2026-11-07 MUR-MAR': '-Hq0oznjx14',
   '2026-11-28 MUR-VIL': '0wwbQZLaoG0',
 };
-for (const g of sched) if (!g.yt) { const k = `${g.date} ${CODE[g.home.id]}-${CODE[g.away.id]}`; if (CLUB_VIDEOS[k]) g.yt = CLUB_VIDEOS[k]; }
+if (!PAST) for (const g of sched) if (!g.yt) { const k = `${g.date} ${CODE[g.home.id]}-${CODE[g.away.id]}`; if (CLUB_VIDEOS[k]) g.yt = CLUB_VIDEOS[k]; }
 // Game videos the clubs stream on their own YouTube channels, found automatically from the channel's Live tab (stream ids, titles,
 // how long ago each was streamed and its length; the streams' own pages show GitHub's servers a bot check, so they are not opened).
 // - Bellinzona writes the date in each title ("LNBF Bellinzona vs. Sion (12.12.2026)"): a league stream with a home game's date is that game's.
@@ -160,7 +164,7 @@ async function clubVideos() {
     } catch (e) { console.log(`${ch.team} channel not read (${e.message}); no new videos from it.`); }
   }
 }
-await clubVideos();
+if (!PAST) await clubVideos();
 // Home towns (name, latitude, longitude, population in thousands: only used to name a dot that groups several nearby towns on the map),
 // from each team's home hall; keyed by basketplan team id. A new team gets no dot until it is added here.
 const CITY = {
@@ -179,6 +183,9 @@ const CITY = {
   681: ['Sion', 46.233, 7.360, 35],
   692: ['Blonay', 46.466, 6.896, 13],
   7485: ['Zürich', 47.377, 8.540, 427],
+  7462: ['Zürich', 47.377, 8.540, 427],
+  445: ['Lancy', 46.190, 6.115, 34],
+  6847: ['Küsnacht', 47.318, 8.583, 15],
   787: ['Bellinzona', 46.192, 9.017, 44],
 };
 const ti = new Map(ids.map((t, i) => [t.id, i]));
@@ -223,7 +230,7 @@ const games = sched.filter(g => g.hs != null).map(g => ({ date: g.date, day: g.d
   .sort((a, b) => a.date.localeCompare(b.date));
 
 writeFileSync('dash.json', JSON.stringify({
-  asof: new Date().toISOString().slice(0, 10), schedule: used, holdings,
+  asof: PAST ? games.at(-1).date : new Date().toISOString().slice(0, 10), schedule: used, holdings,
   teams: ids.map(t => t.name), tcode: ids.map(code), tid: ids.map(t => t.id), city: ids.map(t => CITY[t.id] || null),
   total: fixtures.filter(f => !f.po).length, games, fixtures,
 }));

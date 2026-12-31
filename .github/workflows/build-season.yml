@@ -1,0 +1,40 @@
+name: Build a past season (run by hand)
+
+# Rebuilds seasons/<season>/ (dash.json and players.json) for the Season menu. Finished seasons do not change: no schedule,
+# started by hand only, and only needed after a change to the scripts.
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: 'Season to rebuild'
+        type: choice
+        options: ['2023-24', '2024-25', '2025-26']
+        default: '2025-26'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Schedule, results, players
+        env:
+          SEASON: ${{ github.event.inputs.season }}
+        run: |
+          case "$SEASON" in 2023-24) export LNB_SEASON=28;; 2024-25) export LNB_SEASON=29;; 2025-26) export LNB_SEASON=30;; *) exit 1;; esac
+          mkdir -p "seasons/$SEASON" && cd "seasons/$SEASON"
+          node ../../refresh-lnb.mjs && node ../../players-lnb.mjs
+          cd ../.. && node past-players.mjs   # averages and best games for the player popup
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add seasons
+          if git diff --cached --quiet; then echo "No change."; else git commit -m "Season ${{ github.event.inputs.season }} rebuilt" && git pull --rebase && git push; fi

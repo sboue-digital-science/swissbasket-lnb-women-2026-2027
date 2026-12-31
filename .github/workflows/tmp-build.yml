@@ -1,0 +1,26 @@
+name: tmp build past seasons (side branch only)
+on:
+  push:
+    branches: [past-seasons]
+    paths: ['.github/workflows/tmp-build.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          for x in 2023-24:28 2024-25:29 2025-26:30; do s=${x%%:*}; mkdir -p seasons/$s; (cd seasons/$s && LNB_SEASON=${x##*:} node ../../refresh-lnb.mjs && LNB_SEASON=${x##*:} node ../../players-lnb.mjs); done
+          node past-players.mjs
+          node players-lnb.mjs
+          mkdir -p rawlogos; B=https://www.basketplan.ch/uploadedImages
+          curl -fsS -A Mozilla/5.0 -o rawlogos/LAN.png $B/89973__LOGO_FOR_TEAM__445__Geneve-LPLO-Logo-transparent.png || true
+          curl -fsS -A Mozilla/5.0 -o rawlogos/GCW.png $B/61236__LOGO_FOR_TEAM__6847__30050_LOGO_FOR_TEAM_509_Logo_Goldcoast_Wallabies-ConvertImage.png || true
+          curl -fsS -A Mozilla/5.0 -o rawlogos/GCZ.png $B/91902__LOGO_FOR_TEAM__7462__LOGO_GCZ_1000x1000.png || true
+          file rawlogos/*
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A seasons rawlogos players.json players.csv; git commit -m "Past seasons data"; git push
