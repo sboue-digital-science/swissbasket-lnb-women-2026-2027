@@ -28,3 +28,9 @@ The GitHub Actions workflow `refresh-lnb.yml` runs every evening: **Friday, Satu
 The Season menu shows 2025-26, 2024-25 and 2023-24 (`?season=2025-26`), from `seasons/<season>/` (`dash.json`, `players.json`). They are finished and not
 part of the evening refresh. After a change to the scripts, rebuild one with the workflow "Build a past season" (run by hand); it also rewrites
 `seasons/dash-players.json`, the averages and best games shown in the player popup.
+
+## Competition format 2026-27
+
+Preliminary phase (one round), then an intermediate phase in two groups of 8 (places 1 to 8 and 9 to 16, results kept), then play-offs for the top 12:
+round of 16 (8–9, 5–12, 7–10, 6–11), quarter-finals (with the teams ranked 1, 4, 2 and 3), both over two games, then the final four in one game each.
+`refresh-lnb.mjs` marks the intermediate games `im: 1` or `im: 2` and the play-off games `po: 1`, from the names of the phases on basketplan.

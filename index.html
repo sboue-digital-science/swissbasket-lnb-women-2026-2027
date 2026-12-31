@@ -475,6 +475,8 @@ header .tourb{color:#d9a95b}
 .bk .cd{display:none}
 .bkcol{position:relative}.bkg .nxg{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;font-variant-numeric:tabular-nums;justify-self:start}.bkg .nxg:hover{text-decoration-style:solid}.bkg .nxg:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
 .bkct.hi{border-color:var(--hi)}.bkct.vs{border-color:var(--vs)}
+.bkw{padding:5px 6px 5px 20px;font-size:13px}.bke .bkt{color:var(--ink)}
+@media(min-width:901px){.bk5{gap:0 28px}.bk5 .bkout .bkm::after{right:-15px;width:14px}.bk5 .bkout .bkpair::after{right:-15px}.bk5 .bkin .bkm::before{left:-15px;width:14px}}@media(min-width:901px){.bk5 .bkg .gn{display:none}.bk5 .bkg li{grid-template-columns:auto 1fr auto}.bk5 .bkg .gs,.bk5 .bkg .nxg{white-space:nowrap}}@media(min-width:901px) and (max-width:1250px){.bk5 .bkm .fn{display:none}.bk5 .bkm .cd{display:inline}.bk5 .bkt{gap:4px;padding:5px 3px;font-size:13px}.bk5 .bkt b{font-size:14px}.bk5 .bkt .nm{text-overflow:clip}.bk5 .bkg li{grid-template-columns:1fr auto;gap:1px 6px}.bk5 .bkg .gd{grid-column:1/-1}}   /* five columns: tighter; codes instead of names on smaller screens */
 .bk3{position:absolute;left:0;right:0;bottom:0}.bk3 .bkm::before,.bk3 .bkm::after{display:none!important}@media(max-width:900px){.bk3{position:static;margin-top:18px}}   /* the 3rd-place game: under the final, outside the lines */
 .bkout .bkm::after{content:'';position:absolute;right:-21px;top:50%;width:20px;border-top:1.5px solid var(--line)}
 .bkout .bkpair::after{content:'';position:absolute;right:-21px;top:25%;bottom:25%;border-right:1.5px solid var(--line)}
@@ -654,7 +656,7 @@ document.title=`NLB Women ${SEAS}: standings and results`;
   addEventListener('pageshow',()=>{f.value=SEAS})}   // back button: the menu shows the season on screen
 const S={team:-1,vs:-1,gp:0,ch:'',ts:'ppg',q:'',cit:'',pos:'A',age:0};
 let GOPL=null;   // filter the page to one player and go to her line in the Players table (set up with the name filter)
-let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,ASOF='',D=[],CN={},FL={},YEAR=PAST?+SEAS.slice(0,4):new Date().getFullYear(),PL={k:'ppg',dir:-1};
+let TEAMS=[],TCODE=[],FIX=[],GAMES=[],RGAMES=[],HASPO=false,HASIM=false,GRP=null,ASOF='',D=[],CN={},FL={},YEAR=PAST?+SEAS.slice(0,4):new Date().getFullYear(),PL={k:'ppg',dir:-1};
 // club colours, picked from the logos (second logo colour where the first would clash with another club)
 const TSEL={BCA:'#1A1A1A',BEL:'#A86A1E',BLO:'#F2C500',ELF:'#1B3266',BCF:'#8A8A8A',LPB:'#00C8D2',LDG:'#B5121B',MAR:'#D2461E',
   MUR:'#7D0A0A',NBF:'#00ACEE',RIV:'#0A3296',SIO:'#4D4D4D',USY:'#5A3412',VIL:'#F07A00',BCW:'#E00000',BCZ:'#3D6FC4',
@@ -717,7 +719,7 @@ const TSTEPS=[
   {t:'Jump to a section',x:()=>`The bar under the filters takes you straight to any part of the page: standings, results, team statistics, players, map…${EVPH()?' Swipe it sideways to see all the sections.':''}`,el:()=>document.getElementById('snav')},
   {t:'Next games',x:()=>`The coming games: each team’s rank, record, last five results and top scorer, and their meetings so far (${tapc()} a score for the game details). Choose a team to see its next four games.`,
    el:()=>document.querySelector('#nxCard .nxm')||document.getElementById('nxCard')},
-  {t:'The play-offs',on:()=>!document.getElementById('poCard').hidden,x:()=>`The play-off bracket: quarter-finals on the total points of two games, then semi-finals and the final. ${TAPC()} a team to select it, a score for the game details.`,el:()=>document.getElementById('poCard')},
+  {t:'The play-offs',on:()=>!document.getElementById('poCard').hidden,x:()=>`The play-off bracket: the first rounds on the total points of two games, then semi-finals and the final. ${TAPC()} a team to select it, a score for the game details.`,el:()=>document.getElementById('poCard')},
   {t:'The standings race',x:()=>'Press Play to watch the standings change game day by game day, or drag the slider to any date.',el:()=>document.querySelector('#raceCard .rctl')},
   {t:'Results and calendar',x:()=>{const L=!document.getElementById('rsL').hidden;return L?`Every game, with the winner’s score in its colour. The icons open the box score (FIBA LiveStats) and the game video, when there is one. ${TAPC()} a score for the game details (score by quarter). Switch between Played and To play (with the start times), and use “Show earlier game days” to go further back.`:`Every game: home team down the side, away team across the top, the winner’s score in its colour. ${TAPC()} a score for the game details (score by quarter), a team to select it.`},
    el:()=>{const L=document.getElementById('rsL');if(!L.hidden)return L.querySelector('.rgls a')?.closest('.rsr')||L;const T=document.getElementById('rsT');return T.rows.length>6?[...T.rows].slice(0,6):T}},   // the grid: its header and first rows
@@ -888,16 +890,19 @@ function rankTies(T,games){
   for(const c of crit){const grp=d3.groups(T,c);if(grp.length>1)return grp.sort((a,b)=>b[0]-a[0]).flatMap(([,sub])=>rankTies(sub,games))}
   return T.slice().sort((a,b)=>a.n.localeCompare(b.n));   // still level on everything: alphabetical
 }
+const REGN=()=>HASIM?'preliminary and intermediate phases':'preliminary phase';
 let RF=[],RK=0,RT=null;
 const fdate=d3.timeFormat('%-d %b %Y'),pdate=s=>new Date(s+'T12:00:00');
 function initRace(){
-  const GAMES=RGAMES,dates=[...new Set(GAMES.map(g=>g.date))].sort();
+  const GAMES=RGAMES,dates=[...new Set(GAMES.map(g=>g.date))].sort(),gk=g=>g.date+'|'+g.h+'|'+g.a,IMK=new Set(FIX.filter(f=>f.im&&f.hs!=null).map(gk)),NPRE=FIX.filter(f=>!f.po&&!f.im).length;
   RF=dates.map(dt=>{const st=TEAMS.map((n,i)=>({i,n,w:0,l:0,pf:0,pa:0,gp:0,hw:0,hl:0,aw:0,al:0}));
     for(const g of GAMES){if(g.date>dt)continue;const h=st[g.h],a=st[g.a];h.gp++;a.gp++;h.pf+=g.hs;h.pa+=g.as;a.pf+=g.as;a.pa+=g.hs;if(g.hs>g.as){h.w++;a.l++;h.hw++;a.al++}else{a.w++;h.l++;a.aw++;h.hl++}}
     // ranked by win percentage; teams level on it are separated by the FIBA tie-breakers (rankTies)
     st.forEach(t=>t.wp=t.gp?t.w/t.gp:0);
     const played=GAMES.filter(g=>g.date<=dt),ord=[];
     d3.groups(st,t=>t.wp).sort((a,b)=>b[0]-a[0]).forEach(([,grp])=>ord.push(...rankTies(grp,played)));
+    // intermediate phase: the first group stays above the second (from the end of the preliminary phase)
+    if(HASIM&&(played.length>=NPRE||played.some(g=>IMK.has(gk(g)))))ord.sort((a,b)=>(GRP.get(a.i)||9)-(GRP.get(b.i)||9));
     st.length=0;st.push(...ord);st.forEach((t,k)=>t.rk=k);
     const today=GAMES.filter(g=>g.date===dt);
     return{dt,st,n:GAMES.filter(g=>g.date<=dt).length,days:[...new Set(today.map(g=>g.day))],today}});
@@ -959,7 +964,7 @@ function race(anim){
   const today=F.today.map(g=>`${TEAMS[g.h]} ${g.hs}–${g.as} ${TEAMS[g.a]}`);
   document.getElementById('rcD').innerHTML=`After ${fdate(pdate(F.dt))}<small>${esc(F.days.join(', '))} · ${F.n} of ${FIX.filter(f=>!f.po).length||'all'} games played</small>`;
   document.getElementById('rcD').title=today.join('\n');
-  document.getElementById('rcS').textContent=`The table after each game date, ranked by win percentage (wins ÷ games played); teams level on it are separated by the FIBA tie-breakers: head-to-head record, then head-to-head points difference, head-to-head points scored, overall points difference and overall points scored. Next to each bar: games played (GP) – wins/losses (win %) – points per game (PPG) – opponents’ points per game (OPPG). Press Play to watch the season unfold, or drag the slider to any date.`+(sel>=0?` ${TEAMS[sel]}${S.vs>=0?' and '+TEAMS[S.vs]:''} highlighted in ${S.vs>=0?'their':'its'} club colour${S.vs>=0?'s':''}, the other teams in grey.`:' Each bar is in its club’s colour; click a team to select it.');
+  document.getElementById('rcS').textContent=`The table after each game date, ranked by win percentage (wins ÷ games played); teams level on it are separated by the FIBA tie-breakers: head-to-head record, then head-to-head points difference, head-to-head points scored, overall points difference and overall points scored.${HASIM?' After the preliminary phase, the teams ranked 1 to 8 and those ranked 9 to 16 play on in two groups, keeping their results: the first group stays above the second.':''} Next to each bar: games played (GP) – wins/losses (win %) – points per game (PPG) – opponents’ points per game (OPPG). Press Play to watch the season unfold, or drag the slider to any date.`+(sel>=0?` ${TEAMS[sel]}${S.vs>=0?' and '+TEAMS[S.vs]:''} highlighted in ${S.vs>=0?'their':'its'} club colour${S.vs>=0?'s':''}, the other teams in grey.`:' Each bar is in its club’s colour; click a team to select it.');
 }
 // ---- results grid: home teams down the side, away teams across ----
 const lumOf=c=>{const pr=document.createElement('i');pr.style.color=c;document.body.appendChild(pr);const m=getComputedStyle(pr).color.match(/[\d.]+/g).map(Number);pr.remove();
@@ -1004,16 +1009,16 @@ function results(){
     const pv=document.createElement('i');pv.style.color='var(--vs)';T.appendChild(pv);const mv=getComputedStyle(pv).color.match(/\d+/g).map(Number);pv.remove();
     const Lv=mv.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});const lv=.2126*Lv[0]+.7152*Lv[1]+.0722*Lv[2];T.style.setProperty('--vsText',lv>.25?'#111214':'#fff');T.style.setProperty('--vsCell',lv<=.25&&lv>.17?'color-mix(in srgb,var(--vs) 80%,#000)':'var(--vs)')}
   const np=FP.filter(f=>f.hs!=null).length,sw=c=>`<i style="background:color-mix(in srgb,var(--${c}) ${c==='hi'?28:70}%,transparent)"></i>`;
-  const fut=PAST?'':`<span><i style="background:light-dark(#d4d6db,#b9bcc3);box-shadow:inset 0 0 0 1px #9a9ca3"></i>Dates: games still to play</span><span>–: no game (each pair meets once)</span>`;
+  const fut=PAST?'':`<span><i style="background:light-dark(#d4d6db,#b9bcc3);box-shadow:inset 0 0 0 1px #9a9ca3"></i>Dates: games still to play</span><span>–: no game (${HASIM?'the pair does not meet, or only at the other team’s home':'each pair meets once'})</span>`;
   if(sel>=0)document.getElementById('rsK').innerHTML=`<span><i style="background:var(--hi)"></i>${esc(TEAMS[sel])} won</span>`+(vs>=0?`<span><i style="background:var(--vs)"></i>${esc(TEAMS[vs])} won</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1px #9a9ca3"></i>Lost</span>`:`<span><i style="background:#fff;box-shadow:inset 0 0 0 1px #9a9ca3"></i>${esc(TEAMS[sel])} lost</span>`)+fut;
   else document.getElementById('rsK').innerHTML=`<span>Scores in the winning club’s colour</span>${fut}`;
   const rounds=Math.round(d3.max(d3.rollups(FP,v=>v.length,f=>[f.h,f.a].sort((a,b)=>a-b).join('-')),r=>r[1])||0),RW={1:'one',2:'two',3:'three',4:'four'},twice=[...g.values()].some(v=>v.length>1);
-  document.getElementById('rsS').textContent=(HASPO?`The ${FP.length} games of the preliminary phase`:`All ${FP.length} games of the season`)+(HASPO&&RW[rounds]?` (${RW[rounds]} round${rounds>1?'s':''})`:'')+`, ${np} played: home team down the side, away team across the top`+(twice?'; where a team hosted the same opponent twice, both games are shown, oldest first':'')+'.'+(HASPO&&poIn()?' Play-off games are in the bracket above.':'')+(sel>=0?(vs>=0?` ${TEAMS[sel]}’s and ${TEAMS[vs]}’s games are highlighted, each in its colour when it won.`:` ${TEAMS[sel]}’s games are highlighted.`):' Click a team to select it.');
+  document.getElementById('rsS').textContent=(HASPO?`The ${FP.length} games of the ${REGN()}`:`All ${FP.length} games of the season`)+(HASPO&&!HASIM&&RW[rounds]?` (${RW[rounds]} round${rounds>1?'s':''})`:'')+`, ${np} played: home team down the side, away team across the top`+(twice?'; where a team hosted the same opponent twice, both games are shown, oldest first':'')+'.'+(HASPO&&poIn()?' Play-off games are in the bracket above.':'')+(sel>=0?(vs>=0?` ${TEAMS[sel]}’s and ${TEAMS[vs]}’s games are highlighted, each in its colour when it won.`:` ${TEAMS[sel]}’s games are highlighted.`):' Click a team to select it.');
   // phones: the list replaces the grid (which needed scrolling both ways and had no room for the links)
   document.querySelector('#resCard .rsw').hidden=narrow;document.getElementById('rsL').hidden=!narrow;
   if(narrow){resList(FP,sel,vs);
     document.getElementById('rsK').innerHTML=(vs>=0?`<span><i style="background:var(--hi)"></i>${esc(TCODE[sel])}’s games</span><span><i style="background:var(--vs)"></i>${esc(TCODE[vs])}’s games</span>`:'')+'<span>Scores in the winning club’s colour; the winner in bold</span>';
-    const tg=FP.filter(f=>f.h===sel||f.a===sel||(vs>=0&&(f.h===vs||f.a===vs)));document.getElementById('rsS').textContent=(vs>=0?`${TCODE[sel]} and ${TCODE[vs]}: ${tg.length} games${HASPO?' of the preliminary phase':''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:sel>=0?`${TEAMS[sel]}’s ${tg.length} games${HASPO?' of the preliminary phase':''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:(HASPO?`The ${FP.length} games of the preliminary phase`:`All ${FP.length} games of the season`)+`, ${np} played, by game day.`)+(HASPO&&poIn()?' Play-off games are in the bracket above.':'')+(sel>=0?` Click another team to see its games, or choose “All teams” to see all games.`:' Click a team to see only its games.')+' The icons open the box score (FIBA LiveStats) and the game video, when available.'}
+    const tg=FP.filter(f=>f.h===sel||f.a===sel||(vs>=0&&(f.h===vs||f.a===vs)));document.getElementById('rsS').textContent=(vs>=0?`${TCODE[sel]} and ${TCODE[vs]}: ${tg.length} games${HASPO?' of the '+REGN():''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:sel>=0?`${TEAMS[sel]}’s ${tg.length} games${HASPO?' of the '+REGN():''}, ${tg.filter(f=>f.hs!=null).length} played, by game day.`:(HASPO?`The ${FP.length} games of the ${REGN()}`:`All ${FP.length} games of the season`)+`, ${np} played, by game day.`)+(HASPO&&poIn()?' Play-off games are in the bracket above.':'')+(sel>=0?` Click another team to see its games, or choose “All teams” to see all games.`:' Click a team to see only its games.')+' The icons open the box score (FIBA LiveStats) and the game video, when available.'}
 }
 // ---- results on phones: a list of games grouped by game day; played (newest first) or still to play (soonest first) ----
 const RL={tab:'pl',n:3};
@@ -1041,7 +1046,9 @@ function resList(FP,sel,vs=-1){
   const m=L.querySelector('.rsmore');if(m)m.onclick=()=>{RL.n+=3;resList(FP,sel,vs)};
 }
 
-// ---- play-offs as a bracket: quarter-finals → semi-finals → final → champions; seeds = preliminary-phase ranks ----
+// ---- play-offs as a bracket: (round of 16 from 2026-27 →) quarter-finals → semi-finals → final → champions; seeds = final ranks ----
+// 2026-27: the teams ranked 5 to 12 play a first round (8–9, 5–12, 7–10, 6–11; the document calls it 1/8 finals); its winners meet
+// the teams ranked 1, 4, 2 and 3 in the quarter-finals. Both rounds: two games, the higher-ranked team at home in the second.
 const POMQ=matchMedia('(max-width:900px)');POMQ.addEventListener('change',()=>{if(HASPO&&!document.getElementById('poCard').hidden)playoffs()});
 // brackets in one column (phones): the most recent results first (champions, final, semi-finals…), then the rounds still to be played, next one first
 const rdOrder=(n,played)=>{const o=d3.range(n);return POMQ.matches?[...o.filter(played).reverse(),...o.filter(c=>!played(c))]:o};
@@ -1050,41 +1057,48 @@ const poIn=()=>S.team<0||FIX.some(f=>f.po&&[f.h,f.a].some(t=>t===S.team||t===S.v
 function playoffs(){
   const po=FIX.filter(f=>f.po).sort((x,y)=>(x.date||'9').localeCompare(y.date||'9'));if(!po.length)return;
   const last=RF.length?RF[RF.length-1].st:[],seed=t=>{const r=last.find(x=>x.i===t);return r?r.rk+1:null},sd=t=>seed(t)||99;
-  const rnd=d=>/3rd|third/i.test(d)?'third':/quart|viertel/i.test(d)?'quarter':/semi|demi|halb/i.test(d)?'semi':/final/i.test(d)?'final':'other';
+  const rnd=d=>/3rd|third/i.test(d)?'third':/1\s*\/\s*8|eighth|8th|achtel|huiti|round of 16/i.test(d)?'eighth':/quart|viertel/i.test(d)?'quarter':/semi|demi|halb/i.test(d)?'semi':/final/i.test(d)?'final':'other';
+  const TWO=new Set(['eighth','quarter']);
   const ser=d3.groups(po,f=>rnd(f.day||'')+'|'+[f.h,f.a].sort((a,b)=>a-b).join('-')).map(([k,gs])=>{
     const ts=[gs[0].h,gs[0].a].sort((a,b)=>sd(a)-sd(b)),r=k.split('|')[0],w=t=>d3.sum(gs.filter(f=>f.hs!=null),f=>f.h===t?f.hs:f.as);
-    const wins=ts.map(w),done=gs.every(f=>f.hs!=null)&&(r!=='quarter'||gs.length>1);   // wins: total points; a quarter-final is won over its two games
+    const wins=ts.map(w),done=gs.every(f=>f.hs!=null)&&(!TWO.has(r)||gs.length>1);   // wins: total points; the first rounds are won over two games
     return{r,ts,wins,gs,win:done&&wins[0]!==wins[1]?ts[wins[0]>wins[1]?0:1]:null}});
-  const R=['quarter','semi','final'].filter((r,i,a)=>ser.some(x=>x.r===r)||a.slice(0,i).some(q=>ser.some(x=>x.r===q)));   // rounds from the first one played on
+  const R=['eighth','quarter','semi','final'].filter((r,i,a)=>ser.some(x=>x.r===r)||a.slice(0,i).some(q=>ser.some(x=>x.r===q)));   // rounds from the first one played on
   // order: the final's teams, then the semi-finals leading to them, then the quarter-finals leading to those (top seed first otherwise)
   const by=r=>ser.filter(x=>x.r===r).sort((a,b)=>sd(a.ts[0])-sd(b.ts[0]));
   const cols=R.map(by),n=R.length;
   for(let c=n-2;c>=0;c--){const next=cols[c+1];if(!next.length){if(R[c]==='quarter'&&cols[c].length===4)cols[c]=[0,3,1,2].map(i=>cols[c][i]);continue}
     const pos=x=>{const k=next.flatMap(y=>y.ts).findIndex(t=>x.ts.includes(t));return k<0?99:k};cols[c].sort((a,b)=>pos(a)-pos(b))}
   // empty boxes for rounds still to come: half as many as the round before
-  for(let c=1;c<n;c++){const need=Math.max(1,Math.ceil(cols[c-1].length/2));while(cols[c].length<need)cols[c].push(null)}
-  const NAME={quarter:['Quarter-finals','Quarter-final'],semi:['Semi-finals','Semi-final'],final:['Final','Final']};
+  for(let c=1;c<n;c++){const need=R[c-1]==='eighth'?4:Math.max(1,Math.ceil(cols[c-1].length/2));while(cols[c].length<need)cols[c].push(null)}
+  // with a round of 16: each game in its place of the draw (by seed), and the teams already waiting in the quarter-finals
+  if(R[0]==='eighth'){const at=(c,sds)=>{const xs=cols[c].filter(Boolean),o=sds.map(s=>xs.find(x=>x.ts.some(t=>seed(t)===s))||null);if(xs.every(x=>o.includes(x)))cols[c]=o};
+    at(0,[8,5,7,6]);at(1,[1,4,2,3]);
+    cols[1]=cols[1].map((x,k)=>x||{wait:last.find(t=>t.rk+1===[1,4,2,3][k])?.i,from:k+1,won:cols[0][k]&&cols[0][k].win})}
+  const NAME={eighth:['Round of 16','Round of 16, tie'],quarter:['Quarter-finals','Quarter-final'],semi:['Semi-finals','Semi-final'],final:['Final','Final']};
   const dm=d3.timeFormat('%-d %b'),cls=t=>t===S.team?' hi':t===S.vs?' vs':'';
   // as in the cups: the winner in a tint of its club colour; with teams selected, those teams only
   const PSEL=[S.team,S.team>=0?S.vs:-1].filter(t=>t>=0);
   const team=(x,k)=>{const t=x.ts[k],tint=PSEL.length?PSEL.includes(t):x.win===t;return`<div class="bkt${x.win===t?' w':''}${cls(t)}" data-t="${t}"${tint&&TSEL[TCODE[t]]?` style="background:${NXT(t)}"`:''}><span class="sd">${seed(t)??''}</span>${LOGO(t)}<span class="nm" title="${esc(TEAMS[t])}"><span class="fn">${esc(TEAMS[t])}</span><span class="cd">${esc(TCODE[t])}</span></span><b>${x.gs.some(f=>f.hs!=null)?x.wins[k]:''}</b></div>`};
   const games=x=>`<ol class="bkg">${x.gs.map((f,i)=>`<li><span class="gn">${x.gs.length>1?`Game ${i+1}`:'Played'}</span><span class="gd">${f.date?dm(pdate(f.date)):''}</span>${f.hs!=null?`<button type="button" class="nxg" data-k="${FIX.indexOf(f)}" title="Game details">${esc(TCODE[f.h])} ${f.hs}–${f.as} ${esc(TCODE[f.a])}</button>`:`<span class="gs">${esc(TCODE[f.h])} vs ${esc(TCODE[f.a])}</span>`}${GLKS(f)}</li>`).join('')}</ol>`;
-  const box=(x,lab)=>x?`<div class="bkm"><div class="bkl">${lab}</div>${team(x,0)}${team(x,1)}${games(x)}</div>`:`<div class="bkm bke"><div class="bkl">${lab}</div>To be played</div>`;
+  const wt=t=>`<div class="bkt${cls(t)}" data-t="${t}"><span class="sd">${seed(t)}</span>${LOGO(t)}<span class="nm" title="${esc(TEAMS[t])}"><span class="fn">${esc(TEAMS[t])}</span><span class="cd">${esc(TCODE[t])}</span></span></div>`;   // a team known before the game is scheduled
+  const box=(x,lab)=>x&&x.wait!=null?`<div class="bkm bke"><div class="bkl">${lab}</div>${wt(x.wait)}${x.won!=null?wt(x.won):`<div class="bkw">Winner of tie ${x.from}</div>`}</div>`:x&&x.ts?`<div class="bkm"><div class="bkl">${lab}</div>${team(x,0)}${team(x,1)}${games(x)}</div>`:`<div class="bkm bke"><div class="bkl">${lab}</div>To be played</div>`;
   const third=ser.find(x=>x.r==='third');
   const fin=cols[n-1]&&R[n-1]==='final'?cols[n-1][0]:null;
   const champ=fin&&fin.win!=null?`<div class="bkcol"><div class="bkh">&nbsp;</div><div class="bkrd"><div class="bkc"><div class="bkl">Champions</div><div class="bkct${cls(fin.win)}">${LOGO(fin.win)}<span>${esc(TEAMS[fin.win])}</span></div></div></div></div>`:'';
   // matches in pairs (the two feeding the same next match) so the connectors can join them
-  const col=(c)=>{const xs=cols[c],lab=k=>NAME[R[c]][1]+(xs.length>1?' '+(k+1):''),last=c===n-1&&!champ;
+  const col=(c)=>{const xs=cols[c],lab=k=>NAME[R[c]][1]+(xs.length>1?' '+(k+1):''),last=c===n-1&&!champ,solo=cols[c+1]&&cols[c+1].length===xs.length;   // solo: each game feeds its own next game (round of 16)
     const items=xs.map((x,k)=>box(x,lab(k)));
     return`<div class="bkcol${c?' bkin':''}${last?'':' bkout'}"><div class="bkh">${NAME[R[c]][0]}</div><div class="bkrd">`+
-      (c===n-1?items.join(''):d3.range(0,items.length,2).map(i=>`<div class="bkpair">${items.slice(i,i+2).join('')}</div>`).join(''))+`</div>${R[c]==='final'&&third?`<div class="bk3">${box(third,'3rd place')}</div>`:''}</div>`};
+      (c===n-1?items.join(''):solo?items.map(x=>`<div class="bkpair">${x}</div>`).join(''):d3.range(0,items.length,2).map(i=>`<div class="bkpair">${items.slice(i,i+2).join('')}</div>`).join(''))+`</div>${R[c]==='final'&&third?`<div class="bk3">${box(third,'3rd place')}</div>`:''}</div>`};
   const el=document.getElementById('poL');
-  const one=POMQ.matches,ord=rdOrder(n,c=>cols[c].some(x=>x&&x.gs.some(f=>f.hs!=null)));
-  el.innerHTML=`<div class="bk${PSEL.length?' bksel':''}${one?' bk1':''}" style="--bkn:${n+(champ?1:0)}">${one?champ:''}${ord.map(col).join('')}${one?'':champ}</div>`;
+  const one=POMQ.matches,ord=rdOrder(n,c=>cols[c].some(x=>x&&x.gs&&x.gs.some(f=>f.hs!=null)));
+  el.innerHTML=`<div class="bk${PSEL.length?' bksel':''}${one?' bk1':''}${R[0]==='eighth'?' bk5':''}" style="--bkn:${n+(champ?1:0)}">${one?champ:''}${ord.map(col).join('')}${one?'':champ}</div>`;
   el.querySelectorAll('.bkt').forEach(r=>{r.style.cursor='pointer';r.onclick=()=>pickTeam(+r.dataset.t)});
   el.querySelectorAll('.nxg').forEach(b=>b.onclick=()=>gmOpen(+b.dataset.k));
   const nt=new Set(po.flatMap(f=>[f.h,f.a])).size;
-  document.getElementById('poS').textContent=`The top ${nt} of the preliminary phase (seed = final rank, in grey): quarter-finals over two games, then the semi-finals and the final in one game each. The number next to each team is its points; in the quarter-finals the points of both games are added up, and the higher total goes through, even with one win each. Under each pair: its games, home team first, with the video icon when there is one. Click a team to select it, or a score for the game details.`;
+  const E8=R[0]==='eighth';
+  document.getElementById('poS').textContent=`The top ${E8?12:nt} of the ${HASIM?'intermediate':'preliminary'} phase (seed = final rank, in grey): ${E8?'round of 16 and quarter-finals':'quarter-finals'} over two games, then the semi-finals and the final in one game each. ${E8?'The teams ranked 1 to 4 enter in the quarter-finals. ':''}The number next to each team is its points; ${E8?'in the first two rounds':'in the quarter-finals'} the points of both games are added up, and the higher total goes through, even with one win each. Under each pair: its games, home team first, with the video icon when there is one. Click a team to select it, or a score for the game details.`;
 }
 // ---- share: phone share sheet on touch devices, otherwise a small menu; always shares the current view ----
 function initShare(){
@@ -1434,7 +1448,7 @@ function form(){
   Tb.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;FM.dir=FM.k===k?-FM.dir:(k==='n'?1:-1);FM.k=k;form()});
   Tb.querySelectorAll('tbody tr').forEach((tr,j)=>{tr.style.cursor='pointer';tr.onclick=e=>{if(!e.target.closest('th'))pickTeam(T[j].i)}});
   document.getElementById('fmS').textContent='Record and last five results (oldest to newest), current streak, and point difference per game over the last five; home and away records with points scored–conceded per game; close games: decided by 5 points or less; '+
-    'leading or trailing at half-time: how many of those games the team won (from the quarter scores); 4th quarter won: share of games, and in close games; opponents’ win %: their '+(PAST?'win % without their games against this team, averaged over the games':'current win % without their games against this team, averaged over the games already played and over the games still to play (number of games in brackets)')+'.'+(GAMES.some(isTie)?' D: a level score, possible in the first of the two quarter-final games, which are decided on total points; it counts neither as a win nor as a loss.':'')+' Click a column title to sort, a team to select it.';
+    'leading or trailing at half-time: how many of those games the team won (from the quarter scores); 4th quarter won: share of games, and in close games; opponents’ win %: their '+(PAST?'win % without their games against this team, averaged over the games':'current win % without their games against this team, averaged over the games already played and over the games still to play (number of games in brackets)')+'.'+(GAMES.some(isTie)?' D: a level score, possible in a play-off round of two games, decided on total points; it counts neither as a win nor as a loss.':'')+' Click a column title to sort, a team to select it.';
 }
 // ---- roster profile: per team, size and age by position, trained in Switzerland, other competitions (from the player list) ----
 // phones: the form and player tables show a short set of columns; a button above each table shows them all
@@ -1548,7 +1562,7 @@ function gmOpen(k){
   const f=FIX[k];if(!f||f.hs==null)return;GMZ=k;hideTip();const o=document.getElementById('gmz'),H=f.h,A=f.a,w=f.hs>f.as?H:A;
   const wc=isTie(f)?null:TSEL[TCODE[w]];if(!INK.length)INK=TEAMS.map((n,i)=>TSEL[TCODE[i]]&&lumOf(TSEL[TCODE[i]])>.25?'#111214':'#fff');
   document.getElementById('gmzT').innerHTML=`<span class="gmt">${LOGO(H)}${esc(TEAMS[H])}</span> <span class="gms"${wc?` style="background:${wc};color:${INK[w]}"`:''}>${f.hs}–${f.as}</span> <span class="gmt">${esc(TEAMS[A])}${LOGO(A)}</span>`;
-  document.getElementById('gmzS').innerHTML=[f.day?`<span class="cupb">${esc(f.day)}</span>`:'',fdate(pdate(f.date))+(f.time?' · '+f.time:''),isTie(f)?'Level score: the quarter-final is decided on the total points of its two games':`${esc(TEAMS[w])} won${/semi|final 1|final 3/i.test(f.po?f.day:'')?'':f.hs>f.as?' at home':' away'}`].filter(Boolean).join(' · ')+(GLKS(f)?` <span class="gmlk">${GLKS(f)}</span>`:'');
+  document.getElementById('gmzS').innerHTML=[f.day?`<span class="cupb">${esc(f.day)}</span>`:'',fdate(pdate(f.date))+(f.time?' · '+f.time:''),isTie(f)?'Level score: this round is decided on the total points of its two games':`${esc(TEAMS[w])} won${/semi|final 1|final 3/i.test(f.po?f.day:'')?'':f.hs>f.as?' at home':' away'}`].filter(Boolean).join(' · ')+(GLKS(f)?` <span class="gmlk">${GLKS(f)}</span>`:'');
   // score by quarter (overtime, when the quarters do not add up to the final score)
   const q=f.q&&f.q.length===2?f.q:null,ot=q?[f.hs-d3.sum(q[0]),f.as-d3.sum(q[1])]:[0,0],hasOT=q&&(ot[0]||ot[1]),nq=q?q[0].length:0;
   const qt=q?`<table class="gmq"><caption class="vh">Score by quarter</caption><thead><tr><th scope="col"></th>${d3.range(nq).map(i=>`<th scope="col">Q${i+1}</th>`).join('')}${hasOT?'<th scope="col">OT</th>':''}<th scope="col">Total</th></tr></thead><tbody>${[[H,0,f.hs],[A,1,f.as]].map(([t,j,tot])=>`<tr><th scope="row">${LOGO(t)}${esc(TCODE[t])}</th>${d3.range(nq).map(i=>{const a=q[j][i],b=q[1-j][i];return`<td class="${a>b?'gw':''}">${a??'–'}</td>`}).join('')}${hasOT?`<td class="${ot[j]>ot[1-j]?'gw':''}">${ot[j]}</td>`:''}<td class="gw2">${tot}</td></tr>`).join('')}</tbody></table>`:'';
@@ -1719,9 +1733,11 @@ function update(){
 }
 Promise.all([fetch(DIR+'dash.json',{cache:'no-cache'}).then(r=>r.json()),fetch(DIR+'players.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('flags.json').then(r=>r.json()).catch(()=>({})),fetch('europe.json').then(r=>r.json()).catch(()=>null)]).then(([d,pj,fl,geo])=>{FL=fl;GEO=geo;CITY=d.city||null;
   TEAMS=d.teams;TCODE=d.tcode;FIX=d.fixtures||[];GAMES=d.games||[];RGAMES=GAMES.filter(g=>!/play-?off/i.test(g.phase||''));HASPO=FIX.some(f=>f.po&&f.hs!=null);
+  // intermediate phase (from 2026-27): two groups, places 1 to 8 and 9 to 16, results kept (GRP: each team's group)
+  HASIM=FIX.some(f=>f.im);if(HASIM){GRP=new Map();FIX.forEach(f=>{if(f.im){GRP.set(f.h,f.im);GRP.set(f.a,f.im)}})}
   ASOF=d3.timeFormat('%-d %b %Y')(new Date(d.asof+'T12:00:00'));document.getElementById('upd').textContent=(PAST?'Season finished on ':'Last updated ')+ASOF;document.getElementById('asof2').textContent=ASOF;
   if(PAST){document.getElementById('asofT').textContent='season finished: last game on '+ASOF+(PASTN[SEAS]?'. '+PASTN[SEAS]:'');for(const a of document.querySelectorAll('a.fbkb'))a.href=a.href.replace('2026-27',SEAS)}
-  if(HASPO){document.getElementById('rcH').textContent='Standings race, preliminary phase';document.getElementById('rsH').textContent=(PAST?'Results':'Results and calendar')+', preliminary phase'}
+  if(HASPO){document.getElementById('rcH').textContent='Standings race, '+REGN();document.getElementById('rsH').textContent=(PAST?'Results':'Results and calendar')+', '+REGN()}
   // players: team index from the basketplan team id (dash.json tid); age from the year of birth
   if(pj){CN=pj.cn||{};const tix=new Map((d.tid||[]).map((id,i)=>[id,i]));D=pj.players.map(p=>({...p,t:tix.has(p.tid)?tix.get(p.tid):null,age:p.by?YEAR-p.by:null}));
     for(const p of D)if(p.t!=null)TPTS.set(p.t,(TPTS.get(p.t)||0)+(p.pts||0));}

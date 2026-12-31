@@ -222,10 +222,14 @@ for (const g of sched.filter(g => g.hs != null)) {
   } catch (e) { boxBad++; console.log(`  ! game ${g.no}: ${e.message}`); }
 }
 console.log(`Player points: ${BOX.size} games (${boxNew} read now${boxBad ? `, ${boxBad} skipped` : ''}).`);
-const isPO = g => /play-?off/i.test(g.phase);
+const isPO = g => /play-?off|final/i.test(g.phase);
+// 2026-27: after the preliminary phase, an intermediate phase in two groups of 8 (places 1 to 8, and 9 to 16), results kept.
+// Its games are marked im: 1 or 2 (from the places in the phase's name), and their game days, which start again at 1, "Int. day 1".
+const imGroup = g => !g.phase || isPO(g) || /pr[ée]lim|vorrunde|first phase/i.test(g.phase) ? 0 : /\b(9|10|16)\b/.test(g.phase) ? 2 : 1;
+for (const g of sched) if (imGroup(g) && /^day/i.test(g.day)) g.day = 'Int. ' + g.day.toLowerCase();
 
 const fixtures = sched.map(g => ({ date: g.date, time: g.time, day: g.day, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as,
-  ls: g.ls, yt: g.yt, ...(QS.has(g.bp) && g.hs != null ? { q: QS.get(g.bp) } : {}), ...(BOX.has(g.bp) ? { pb: BOX.get(g.bp) } : {}), ...(isPO(g) ? { po: 1 } : {}) }));
+  ls: g.ls, yt: g.yt, ...(QS.has(g.bp) && g.hs != null ? { q: QS.get(g.bp) } : {}), ...(BOX.has(g.bp) ? { pb: BOX.get(g.bp) } : {}), ...(isPO(g) ? { po: 1 } : {}), ...(imGroup(g) ? { im: imGroup(g) } : {}) }));
 const games = sched.filter(g => g.hs != null).map(g => ({ date: g.date, day: g.day, phase: g.phase, h: ti.get(g.home.id), a: ti.get(g.away.id), hs: g.hs, as: g.as }))
   .sort((a, b) => a.date.localeCompare(b.date));
 
