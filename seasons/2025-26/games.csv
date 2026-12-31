@@ -1,0 +1,195 @@
+game,date,time,phase,round,home,away,home_score,away_score,video
+25-01508,2025-09-27,14:30,NLB Women Preliminary phase,Day 1,Elfic Fribourg Génération,BC Fémina Bern,64,56,
+25-01511,2025-09-27,14:30,NLB Women Preliminary phase,Day 1,Lionnes de Genève pwd by Grand-Saconnex,BC Arlesheim,83,49,https://www.youtube.com/watch?v=dVACBLB6Vd0
+25-01513,2025-09-27,16:00,NLB Women Preliminary phase,Day 1,Riva Basket,Lausanne-Ville/Prilly Basket,66,48,https://www.youtube.com/watch?v=rgQtojnYbUI
+25-01512,2025-09-27,17:30,NLB Women Preliminary phase,Day 1,Bellinzona,Blonay Basket,75,33,
+25-01514,2025-09-27,17:30,NLB Women Preliminary phase,Day 1,GC Zürich,Muraltese Basket,85,42,https://www.youtube.com/watch?v=k9ka30rDJzU
+25-01509,2025-09-28,13:00,NLB Women Preliminary phase,Day 1,Villars Basket,Sion Basket,45,63,
+25-01510,2025-09-28,14:30,NLB Women Preliminary phase,Day 1,USY Bisons,BC Winterthur,77,52,https://www.youtube.com/watch?v=0oU3gHYg6ag
+25-01515,2025-10-04,14:00,NLB Women Preliminary phase,Day 2,Blonay Basket,Villars Basket,61,57,https://www.youtube.com/watch?v=jmexx7oPIj0
+25-01517,2025-10-04,14:30,NLB Women Preliminary phase,Day 2,Lionnes de Genève pwd by Grand-Saconnex,Riva Basket,95,90,https://www.youtube.com/watch?v=ddKz3s4ZeYM
+25-01516,2025-10-04,16:00,NLB Women Preliminary phase,Day 2,Lausanne-Ville/Prilly Basket,Bellinzona,49,69,
+25-01519,2025-10-04,17:00,NLB Women Preliminary phase,Day 2,Muraltese Basket,BC Fémina Bern,70,50,
+25-01688,2025-10-05,13:00,NLB Women Preliminary phase,Day 2,BC Winterthur,Elfic Fribourg Génération,42,65,https://www.youtube.com/watch?v=kcCyVKPmJJ4
+25-01520,2025-10-05,16:00,NLB Women Preliminary phase,Day 2,GC Zürich,USY Bisons,75,27,https://www.youtube.com/watch?v=Yqkj4b20lRU
+25-01523,2025-10-11,14:00,NLB Women Preliminary phase,Day 3,Blonay Basket,BC Winterthur,60,63,https://www.youtube.com/watch?v=LNWKmobJ7M8
+25-01525,2025-10-11,14:30,NLB Women Preliminary phase,Day 3,USY Bisons,Riva Basket,55,82,
+25-01524,2025-10-11,16:00,NLB Women Preliminary phase,Day 3,Lausanne-Ville/Prilly Basket,Villars Basket,48,35,
+25-01527,2025-10-11,17:00,NLB Women Preliminary phase,Day 3,Muraltese Basket,Elfic Fribourg Génération,76,64,
+25-01522,2025-10-11,17:30,NLB Women Preliminary phase,Day 3,BC Fémina Bern,Lionnes de Genève pwd by Grand-Saconnex,65,74,
+25-01526,2025-10-11,17:30,NLB Women Preliminary phase,Day 3,Sion Basket,GC Zürich,44,67,
+25-01528,2025-10-12,15:30,NLB Women Preliminary phase,Day 3,BC Arlesheim,Bellinzona,60,83,https://www.youtube.com/watch?v=6w0aUi8TPDo
+25-01530,2025-10-18,14:30,NLB Women Preliminary phase,Day 4,Villars Basket,Muraltese Basket,42,67,
+25-01535,2025-10-18,14:30,NLB Women Preliminary phase,Day 4,BC Winterthur,Sion Basket,79,86,https://www.youtube.com/watch?v=wgKU4PCaYdA
+25-01533,2025-10-18,16:00,NLB Women Preliminary phase,Day 4,Riva Basket,Blonay Basket,63,42,https://www.youtube.com/watch?v=h9iKWRDN4Hg
+25-01532,2025-10-18,17:00,NLB Women Preliminary phase,Day 4,Bellinzona,Lionnes de Genève pwd by Grand-Saconnex,87,61,
+25-01531,2025-10-18,17:30,NLB Women Preliminary phase,Day 4,BC Fémina Bern,USY Bisons,61,41,
+25-01529,2025-10-19,13:00,NLB Women Preliminary phase,Day 4,Elfic Fribourg Génération,GC Zürich,46,82,https://www.youtube.com/watch?v=xLj50ttwUqI
+25-01534,2025-10-19,13:30,NLB Women Preliminary phase,Day 4,BC Arlesheim,Lausanne-Ville/Prilly Basket,60,49,https://www.youtube.com/watch?v=ikxiTKEHE9M
+25-01537,2025-10-25,14:30,NLB Women Preliminary phase,Day 5,Villars Basket,BC Fémina Bern,49,39,
+25-01539,2025-10-25,15:00,NLB Women Preliminary phase,Day 5,Muraltese Basket,Lausanne-Ville/Prilly Basket,78,58,
+25-01540,2025-10-25,16:00,NLB Women Preliminary phase,Day 5,Riva Basket,BC Arlesheim,65,47,https://www.youtube.com/watch?v=HOLhCly9GFU
+25-01538,2025-10-25,17:30,NLB Women Preliminary phase,Day 5,Lionnes de Genève pwd by Grand-Saconnex,Sion Basket,66,57,https://www.youtube.com/watch?v=lGBF7QVvBRY
+25-01536,2025-10-26,13:00,NLB Women Preliminary phase,Day 5,Elfic Fribourg Génération,USY Bisons,72,35,https://www.youtube.com/watch?v=a7P5itMeALw
+25-01542,2025-10-26,13:00,NLB Women Preliminary phase,Day 5,BC Winterthur,Bellinzona,56,86,https://www.youtube.com/watch?v=PvKDX2tGwek
+25-01541,2025-10-26,16:00,NLB Women Preliminary phase,Day 5,GC Zürich,Blonay Basket,76,30,https://www.youtube.com/watch?v=kUyKg3SAGOg
+25-01546,2025-10-31,20:45,NLB Women Preliminary phase,Day 6,USY Bisons,Lionnes de Genève pwd by Grand-Saconnex,34,99,
+25-01544,2025-11-01,14:00,NLB Women Preliminary phase,Day 6,Blonay Basket,Muraltese Basket,50,55,https://www.youtube.com/watch?v=EtXMbQeG0n8
+25-01545,2025-11-01,16:00,NLB Women Preliminary phase,Day 6,Lausanne-Ville/Prilly Basket,GC Zürich,52,93,
+25-01547,2025-11-01,17:30,NLB Women Preliminary phase,Day 6,Sion Basket,Riva Basket,44,65,
+25-01548,2025-11-01,17:30,NLB Women Preliminary phase,Day 6,Bellinzona,Elfic Fribourg Génération,75,49,
+25-01549,2025-11-02,14:00,NLB Women Preliminary phase,Day 6,BC Arlesheim,Villars Basket,68,55,https://www.youtube.com/watch?v=dQZ7pxMHbm0
+25-01543,2025-11-02,16:00,NLB Women Preliminary phase,Day 6,BC Fémina Bern,BC Winterthur,74,51,https://www.youtube.com/watch?v=7ALT2PNjvCM
+25-01550,2025-11-06,20:30,NLB Women Preliminary phase,Day 7,Elfic Fribourg Génération,Villars Basket,66,44,
+25-01554,2025-11-08,15:00,NLB Women Preliminary phase,Day 7,Bellinzona,USY Bisons,75,42,
+25-01553,2025-11-08,17:00,NLB Women Preliminary phase,Day 7,Muraltese Basket,Sion Basket,64,47,
+25-01556,2025-11-09,13:00,NLB Women Preliminary phase,Day 7,BC Winterthur,Riva Basket,81,89,https://www.youtube.com/watch?v=qlcBtcSbEhA
+25-01551,2025-11-09,15:00,NLB Women Preliminary phase,Day 7,Blonay Basket,BC Arlesheim,52,69,https://www.youtube.com/watch?v=O0iB5N00S4g
+25-01552,2025-11-09,16:00,NLB Women Preliminary phase,Day 7,Lionnes de Genève pwd by Grand-Saconnex,Lausanne-Ville/Prilly Basket,79,68,https://www.youtube.com/watch?v=RJGg3womYFU
+25-01555,2025-11-09,16:00,NLB Women Preliminary phase,Day 7,GC Zürich,BC Fémina Bern,75,33,https://www.youtube.com/watch?v=0QRdzp5PuuA
+25-01562,2025-11-11,20:45,NLB Women Preliminary phase,Day 8,Sion Basket,Elfic Fribourg Génération,55,45,
+25-01566,2025-11-13,20:30,NLB Women Preliminary phase,Day 9,BC Fémina Bern,Blonay Basket,58,53,https://www.youtube.com/watch?v=YQxd-Y0vXEo
+25-01559,2025-11-15,16:00,NLB Women Preliminary phase,Day 8,Lausanne-Ville/Prilly Basket,BC Winterthur,68,75,
+25-01563,2025-11-15,16:00,NLB Women Preliminary phase,Day 8,Riva Basket,Muraltese Basket,48,49,https://www.youtube.com/watch?v=bVS0sYbIfOs
+25-01518,2025-11-15,17:30,NLB Women Preliminary phase,Day 2,Sion Basket,BC Arlesheim,58,61,
+25-01557,2025-11-16,16:00,NLB Women Preliminary phase,Day 8,Villars Basket,GC Zürich,57,67,https://www.youtube.com/watch?v=AWvY8aTvQpM
+25-01558,2025-11-16,16:00,NLB Women Preliminary phase,Day 8,BC Fémina Bern,Bellinzona,60,92,https://www.youtube.com/watch?v=PLjBYky6ccU
+25-01561,2025-11-16,16:00,NLB Women Preliminary phase,Day 8,Lionnes de Genève pwd by Grand-Saconnex,Blonay Basket,56,42,https://www.youtube.com/watch?v=3UM1J3J_QDA
+25-01567,2025-11-19,20:45,NLB Women Preliminary phase,Day 9,USY Bisons,Sion Basket,37,76,https://www.youtube.com/watch?v=x01v524wDcs
+25-01564,2025-11-20,20:30,NLB Women Preliminary phase,Day 9,Elfic Fribourg Génération,Lausanne-Ville/Prilly Basket,83,60,https://www.youtube.com/watch?v=1og9S5_E2q0
+25-01630,2025-11-22,16:30,NLB Women Preliminary phase,Day 18,BC Arlesheim,USY Bisons,67,49,https://www.youtube.com/watch?v=wm22MA2HQ4E
+25-01569,2025-11-26,20:00,NLB Women Preliminary phase,Day 9,BC Winterthur,GC Zürich,67,76,https://www.youtube.com/watch?v=Ne1qcGKj268
+25-01565,2025-11-26,20:30,NLB Women Preliminary phase,Day 9,Villars Basket,Lionnes de Genève pwd by Grand-Saconnex,52,66,
+25-01689,2025-11-26,20:30,NLB Women Preliminary phase,Day 9,Bellinzona,Riva Basket,80,51,https://www.youtube.com/watch?v=Z6AmHvqEW-8
+25-01571,2025-11-27,20:30,NLB Women Preliminary phase,Day 10,Lausanne-Ville/Prilly Basket,USY Bisons,66,40,
+25-01570,2025-11-29,14:00,NLB Women Preliminary phase,Day 10,Blonay Basket,Elfic Fribourg Génération,53,59,https://www.youtube.com/watch?v=lasaqBSzMfM
+25-01572,2025-11-29,14:30,NLB Women Preliminary phase,Day 10,Sion Basket,Bellinzona,69,63,
+25-01576,2025-11-29,14:30,NLB Women Preliminary phase,Day 10,BC Winterthur,Villars Basket,64,87,https://www.youtube.com/watch?v=dVIQQNrSo8I
+25-01574,2025-11-29,16:00,NLB Women Preliminary phase,Day 10,Riva Basket,BC Fémina Bern,53,68,
+25-01573,2025-11-29,17:00,NLB Women Preliminary phase,Day 10,Muraltese Basket,Lionnes de Genève pwd by Grand-Saconnex,77,65,
+25-01575,2025-11-30,13:00,NLB Women Preliminary phase,Day 10,GC Zürich,BC Arlesheim,78,51,https://www.youtube.com/watch?v=KNShTYdjQlU
+25-01578,2025-12-06,14:00,NLB Women Preliminary phase,Day 11,Lausanne-Ville/Prilly Basket,Blonay Basket,77,80,
+25-01582,2025-12-06,16:00,NLB Women Preliminary phase,Day 11,Riva Basket,Villars Basket,62,54,https://www.youtube.com/watch?v=47HjaKMa_G4
+25-01678,2025-12-06,17:00,NLB Women Preliminary phase,Day 11,Muraltese Basket,USY Bisons,84,55,
+25-01577,2025-12-06,17:30,NLB Women Preliminary phase,Day 11,BC Fémina Bern,Sion Basket,31,64,https://www.youtube.com/watch?v=xQzRdFLCxj8
+25-01581,2025-12-06,17:30,NLB Women Preliminary phase,Day 11,Bellinzona,GC Zürich,41,82,
+25-01583,2025-12-07,15:30,NLB Women Preliminary phase,Day 11,BC Arlesheim,Elfic Fribourg Génération,61,66,https://www.youtube.com/watch?v=WZybCLxwOhY
+25-01580,2025-12-07,16:00,NLB Women Preliminary phase,Day 11,Lionnes de Genève pwd by Grand-Saconnex,BC Winterthur,89,53,https://www.youtube.com/watch?v=yzqnYpzmIfw
+25-01587,2025-12-09,20:45,NLB Women Preliminary phase,Day 12,Sion Basket,Lausanne-Ville/Prilly Basket,68,53,
+25-01586,2025-12-13,14:00,NLB Women Preliminary phase,Day 12,Blonay Basket,USY Bisons,80,52,https://www.youtube.com/watch?v=0RiaDmBPfI4
+25-01585,2025-12-13,14:30,NLB Women Preliminary phase,Day 12,Villars Basket,Bellinzona,67,66,
+25-01589,2025-12-13,15:00,NLB Women Preliminary phase,Day 12,BC Arlesheim,BC Fémina Bern,80,61,https://www.youtube.com/watch?v=djEvIGHbUvI
+25-01584,2025-12-13,15:30,NLB Women Preliminary phase,Day 12,Elfic Fribourg Génération,Riva Basket,52,49,https://www.youtube.com/watch?v=p7W4YpErcU8
+25-01588,2025-12-13,17:00,NLB Women Preliminary phase,Day 12,Muraltese Basket,BC Winterthur,99,74,
+25-01590,2025-12-14,13:00,NLB Women Preliminary phase,Day 12,GC Zürich,Lionnes de Genève pwd by Grand-Saconnex,87,65,https://www.youtube.com/watch?v=wIlH17Js8nc
+25-01591,2025-12-18,20:30,NLB Women Preliminary phase,Day 13,Lausanne-Ville/Prilly Basket,BC Fémina Bern,53,65,
+25-01596,2025-12-19,20:00,NLB Women Preliminary phase,Day 13,BC Winterthur,BC Arlesheim,67,79,https://www.youtube.com/watch?v=I85ipqNe7ic
+25-01592,2025-12-19,20:45,NLB Women Preliminary phase,Day 13,USY Bisons,Villars Basket,48,60,https://www.youtube.com/watch?v=KB831ebTPAY
+25-01690,2025-12-19,20:45,NLB Women Preliminary phase,Day 13,Sion Basket,Blonay Basket,74,58,
+25-01595,2025-12-20,16:00,NLB Women Preliminary phase,Day 13,Riva Basket,GC Zürich,60,68,https://www.youtube.com/watch?v=vr9ctmkeagI
+25-01594,2025-12-20,17:00,NLB Women Preliminary phase,Day 13,Muraltese Basket,Bellinzona,51,61,
+25-01593,2025-12-20,17:30,NLB Women Preliminary phase,Day 13,Lionnes de Genève pwd by Grand-Saconnex,Elfic Fribourg Génération,73,79,https://www.youtube.com/watch?v=-C9n_lNXscE
+25-01600,2026-01-10,14:00,NLB Women Preliminary phase,Day 14,Blonay Basket,Lausanne-Ville/Prilly Basket,56,44,
+25-01601,2026-01-10,14:30,NLB Women Preliminary phase,Day 14,USY Bisons,GC Zürich,34,86,https://www.youtube.com/watch?v=Xrl3w34FI44
+25-01599,2026-01-10,15:30,NLB Women Preliminary phase,Day 14,BC Fémina Bern,Riva Basket,54,62,
+25-01602,2026-01-10,17:30,NLB Women Preliminary phase,Day 14,Lionnes de Genève pwd by Grand-Saconnex,Muraltese Basket,70,65,https://www.youtube.com/watch?v=vIdBCFSEyjA
+25-01598,2026-01-11,13:00,NLB Women Preliminary phase,Day 14,Villars Basket,BC Winterthur,69,54,
+25-01604,2026-01-17,14:00,NLB Women Preliminary phase,Day 15,Blonay Basket,BC Fémina Bern,66,45,https://www.youtube.com/watch?v=mNP__wqZyzk
+25-01610,2026-01-17,14:30,NLB Women Preliminary phase,Day 15,BC Winterthur,USY Bisons,71,68,https://www.youtube.com/watch?v=jVlm9R7adVU
+25-01608,2026-01-17,15:00,NLB Women Preliminary phase,Day 15,BC Arlesheim,Lionnes de Genève pwd by Grand-Saconnex,56,73,https://www.youtube.com/watch?v=r-O0WmYG5cg
+25-01605,2026-01-17,16:00,NLB Women Preliminary phase,Day 15,Lausanne-Ville/Prilly Basket,Muraltese Basket,58,69,
+25-01606,2026-01-17,16:00,NLB Women Preliminary phase,Day 15,Bellinzona,Sion Basket,63,48,
+25-01607,2026-01-17,16:00,NLB Women Preliminary phase,Day 15,Riva Basket,Elfic Fribourg Génération,58,62,https://www.youtube.com/watch?v=so976WdwZLc
+25-01609,2026-01-18,16:00,NLB Women Preliminary phase,Day 15,GC Zürich,Villars Basket,76,53,https://www.youtube.com/watch?v=5YfcNSU8TN8
+25-01614,2026-01-22,20:30,NLB Women Preliminary phase,Day 16,Lausanne-Ville/Prilly Basket,Lionnes de Genève pwd by Grand-Saconnex,63,66,
+25-01612,2026-01-24,14:30,NLB Women Preliminary phase,Day 16,Villars Basket,Blonay Basket,57,56,
+25-01617,2026-01-24,16:00,NLB Women Preliminary phase,Day 16,Riva Basket,USY Bisons,70,36,https://www.youtube.com/watch?v=s1Uv9LJ5KWo
+25-01616,2026-01-24,17:00,NLB Women Preliminary phase,Day 16,Muraltese Basket,GC Zürich,58,77,
+25-01613,2026-01-24,17:30,NLB Women Preliminary phase,Day 16,BC Fémina Bern,BC Arlesheim,71,58,https://www.youtube.com/watch?v=1wT-jwZLvRc
+25-01611,2026-01-25,13:00,NLB Women Preliminary phase,Day 16,Elfic Fribourg Génération,Bellinzona,75,76,https://www.youtube.com/watch?v=Oq5s4aheAlI
+25-01568,2026-01-25,14:00,NLB Women Preliminary phase,Day 9,BC Arlesheim,Muraltese Basket,68,66,https://www.youtube.com/watch?v=5SRXK8AoLtk
+25-01615,2026-01-25,16:00,NLB Women Preliminary phase,Day 16,Sion Basket,BC Winterthur,67,64,
+25-01619,2026-01-28,20:30,NLB Women Preliminary phase,Day 17,Blonay Basket,Sion Basket,57,50,https://www.youtube.com/watch?v=q27ygaGROzc
+25-01618,2026-01-29,20:30,NLB Women Preliminary phase,Day 17,BC Fémina Bern,Elfic Fribourg Génération,66,64,https://www.youtube.com/watch?v=fHTB2XfwJ-8
+25-01622,2026-01-29,20:30,NLB Women Preliminary phase,Day 17,Muraltese Basket,Riva Basket,62,65,
+25-01621,2026-01-30,20:30,NLB Women Preliminary phase,Day 17,Lionnes de Genève pwd by Grand-Saconnex,Villars Basket,80,37,https://www.youtube.com/watch?v=xEb_mlwtqNE
+25-01623,2026-01-30,20:30,NLB Women Preliminary phase,Day 17,BC Arlesheim,BC Winterthur,76,80,https://www.youtube.com/watch?v=1Lat0lh-uVk
+25-01620,2026-01-30,20:45,NLB Women Preliminary phase,Day 17,USY Bisons,Lausanne-Ville/Prilly Basket,61,74,https://www.youtube.com/watch?v=YErIJMlkpO0
+25-01626,2026-02-07,16:00,NLB Women Preliminary phase,Day 18,Lausanne-Ville/Prilly Basket,Riva Basket,59,78,
+25-01627,2026-02-07,17:30,NLB Women Preliminary phase,Day 18,Lionnes de Genève pwd by Grand-Saconnex,GC Zürich,54,76,https://www.youtube.com/watch?v=6_m6YAVJtww
+25-01628,2026-02-07,17:30,NLB Women Preliminary phase,Day 18,Sion Basket,BC Fémina Bern,78,50,
+25-01629,2026-02-07,17:30,NLB Women Preliminary phase,Day 18,Bellinzona,Villars Basket,85,64,
+25-01625,2026-02-08,13:00,NLB Women Preliminary phase,Day 18,Elfic Fribourg Génération,Blonay Basket,76,53,https://www.youtube.com/watch?v=ePpymz8Gk-A
+25-01631,2026-02-08,13:00,NLB Women Preliminary phase,Day 18,BC Winterthur,Muraltese Basket,73,76,https://www.youtube.com/watch?v=e2B1lEBiNcc
+25-01634,2026-02-13,20:45,NLB Women Preliminary phase,Day 19,USY Bisons,Elfic Fribourg Génération,63,76,https://www.youtube.com/watch?v=smQ7pjzI3D0
+25-01633,2026-02-14,14:00,NLB Women Preliminary phase,Day 19,Blonay Basket,Lionnes de Genève pwd by Grand-Saconnex,59,67,https://www.youtube.com/watch?v=iTu_FFrx8CM
+25-01632,2026-02-14,14:30,NLB Women Preliminary phase,Day 19,Villars Basket,BC Arlesheim,37,75,
+25-01637,2026-02-14,16:00,NLB Women Preliminary phase,Day 19,Riva Basket,BC Winterthur,79,63,https://www.youtube.com/watch?v=9ih_mvRQHjg
+25-01635,2026-02-14,17:30,NLB Women Preliminary phase,Day 19,Sion Basket,Muraltese Basket,74,50,
+25-01636,2026-02-14,17:30,NLB Women Preliminary phase,Day 19,Bellinzona,BC Fémina Bern,79,51,
+25-01638,2026-02-15,16:00,NLB Women Preliminary phase,Day 19,GC Zürich,Lausanne-Ville/Prilly Basket,99,56,https://www.youtube.com/watch?v=AEYWIW6h0ck
+25-01639,2026-02-21,14:30,NLB Women Preliminary phase,Day 20,Elfic Fribourg Génération,Lionnes de Genève pwd by Grand-Saconnex,77,81,https://www.youtube.com/watch?v=lw0drRTDaDA
+25-01640,2026-02-21,14:30,NLB Women Preliminary phase,Day 20,Villars Basket,Riva Basket,58,68,
+25-01642,2026-02-21,14:30,NLB Women Preliminary phase,Day 20,USY Bisons,Bellinzona,77,88,https://www.youtube.com/watch?v=bgbh7YOYcsk
+25-01644,2026-02-21,15:00,NLB Women Preliminary phase,Day 20,BC Arlesheim,Sion Basket,66,55,https://www.youtube.com/watch?v=zCO90pTCRG8
+25-01643,2026-02-21,17:00,NLB Women Preliminary phase,Day 20,Muraltese Basket,Blonay Basket,76,61,
+25-01641,2026-02-21,17:30,NLB Women Preliminary phase,Day 20,BC Fémina Bern,GC Zürich,41,75,https://www.youtube.com/watch?v=3LuNpCpKimw
+25-01645,2026-02-22,13:00,NLB Women Preliminary phase,Day 20,BC Winterthur,Lausanne-Ville/Prilly Basket,76,65,https://www.youtube.com/watch?v=X6Q3yW9VCm4
+25-01603,2026-02-22,15:00,NLB Women Preliminary phase,Day 14,Bellinzona,BC Arlesheim,83,65,
+25-01647,2026-02-26,20:30,NLB Women Preliminary phase,Day 21,Lausanne-Ville/Prilly Basket,Elfic Fribourg Génération,55,87,
+25-01651,2026-02-28,14:30,NLB Women Preliminary phase,Day 21,GC Zürich,Sion Basket,67,49,https://www.youtube.com/watch?v=_5J0OplKPa0
+25-01652,2026-02-28,14:30,NLB Women Preliminary phase,Day 21,BC Winterthur,Blonay Basket,89,85,https://www.youtube.com/watch?v=42lUcgqDmbY
+25-01650,2026-02-28,16:00,NLB Women Preliminary phase,Day 21,Riva Basket,Bellinzona,63,56,https://www.youtube.com/watch?v=FY-wKkFusLY
+25-01648,2026-02-28,17:00,NLB Women Preliminary phase,Day 21,Lionnes de Genève pwd by Grand-Saconnex,USY Bisons,82,38,https://www.youtube.com/watch?v=mfQGBaSG2IA
+25-01649,2026-02-28,17:00,NLB Women Preliminary phase,Day 21,Muraltese Basket,BC Arlesheim,73,46,
+25-01646,2026-02-28,17:30,NLB Women Preliminary phase,Day 21,BC Fémina Bern,Villars Basket,51,52,https://www.youtube.com/watch?v=EiyVUR1RgnQ
+25-01653,2026-03-07,14:30,NLB Women Preliminary phase,Day 22,Elfic Fribourg Génération,Muraltese Basket,90,56,https://www.youtube.com/watch?v=Wd93KAFo3DY
+25-01656,2026-03-07,14:30,NLB Women Preliminary phase,Day 22,Lionnes de Genève pwd by Grand-Saconnex,BC Fémina Bern,78,61,https://www.youtube.com/watch?v=-K40nSfgLw4
+25-01658,2026-03-07,15:00,NLB Women Preliminary phase,Day 22,Bellinzona,BC Winterthur,82,56,
+25-01659,2026-03-07,15:00,NLB Women Preliminary phase,Day 22,BC Arlesheim,GC Zürich,61,87,https://www.youtube.com/watch?v=4pX8NClAT_U
+25-01655,2026-03-07,15:30,NLB Women Preliminary phase,Day 22,Blonay Basket,Riva Basket,75,65,https://www.youtube.com/watch?v=zjaPWEb1dEo
+25-01657,2026-03-07,17:30,NLB Women Preliminary phase,Day 22,Sion Basket,USY Bisons,72,37,
+25-01654,2026-03-08,13:00,NLB Women Preliminary phase,Day 22,Villars Basket,Lausanne-Ville/Prilly Basket,62,68,
+25-01624,2026-03-08,16:00,NLB Women Preliminary phase,Day 17,GC Zürich,Bellinzona,86,52,
+25-01660,2026-03-14,14:00,NLB Women Preliminary phase,Day 23,Blonay Basket,Bellinzona,76,74,https://www.youtube.com/watch?v=gSJ9cakyVB4
+25-01662,2026-03-14,14:30,NLB Women Preliminary phase,Day 23,USY Bisons,BC Fémina Bern,70,55,https://www.youtube.com/watch?v=hGcrRP0yNbk
+25-01666,2026-03-14,14:30,NLB Women Preliminary phase,Day 23,BC Winterthur,Lionnes de Genève pwd by Grand-Saconnex,70,89,https://www.youtube.com/watch?v=Zu_JL9dJ0B0
+25-01661,2026-03-14,16:00,NLB Women Preliminary phase,Day 23,Lausanne-Ville/Prilly Basket,BC Arlesheim,39,64,
+25-01664,2026-03-14,16:00,NLB Women Preliminary phase,Day 23,Riva Basket,Sion Basket,63,54,https://www.youtube.com/watch?v=BPsekHj7X4M
+25-01663,2026-03-14,17:00,NLB Women Preliminary phase,Day 23,Muraltese Basket,Villars Basket,72,50,
+25-01665,2026-03-14,17:30,NLB Women Preliminary phase,Day 23,GC Zürich,Elfic Fribourg Génération,79,57,
+25-01669,2026-03-21,14:30,NLB Women Preliminary phase,Day 24,USY Bisons,Blonay Basket,47,64,https://www.youtube.com/watch?v=Pa8Jl35-VWY
+25-01671,2026-03-21,15:30,NLB Women Preliminary phase,Day 24,Bellinzona,Lausanne-Ville/Prilly Basket,78,65,
+25-01672,2026-03-21,15:30,NLB Women Preliminary phase,Day 24,Riva Basket,Lionnes de Genève pwd by Grand-Saconnex,74,60,https://www.youtube.com/watch?v=JT78ngkqAE0
+25-01668,2026-03-21,17:30,NLB Women Preliminary phase,Day 24,BC Fémina Bern,Muraltese Basket,64,69,https://www.youtube.com/watch?v=_C80fE-MJww
+25-01670,2026-03-21,17:30,NLB Women Preliminary phase,Day 24,Sion Basket,Villars Basket,68,50,
+25-01667,2026-03-22,13:00,NLB Women Preliminary phase,Day 24,Elfic Fribourg Génération,BC Arlesheim,71,47,https://www.youtube.com/watch?v=PSSVWiSVHqY
+25-01673,2026-03-22,16:00,NLB Women Preliminary phase,Day 24,GC Zürich,BC Winterthur,74,52,
+25-01676,2026-03-26,20:30,NLB Women Preliminary phase,Day 25,Lausanne-Ville/Prilly Basket,Sion Basket,64,70,
+25-01680,2026-03-28,14:30,NLB Women Preliminary phase,Day 25,BC Winterthur,BC Fémina Bern,58,68,https://www.youtube.com/watch?v=d0FoFJdUwB8
+25-01679,2026-03-28,15:00,NLB Women Preliminary phase,Day 25,BC Arlesheim,Riva Basket,69,63,https://www.youtube.com/watch?v=mzmxF-Np3Q4
+25-01675,2026-03-28,16:30,NLB Women Preliminary phase,Day 25,Blonay Basket,GC Zürich,41,90,https://www.youtube.com/watch?v=rpOO8TiWH5Q
+25-01677,2026-03-28,16:30,NLB Women Preliminary phase,Day 25,Lionnes de Genève pwd by Grand-Saconnex,Bellinzona,69,58,https://www.youtube.com/watch?v=-hLOQ2bOnYU
+25-01579,2026-03-28,17:00,NLB Women Preliminary phase,Day 25,USY Bisons,Muraltese Basket,48,61,https://www.youtube.com/watch?v=uBmHW6E2R0Q
+25-01674,2026-03-29,16:00,NLB Women Preliminary phase,Day 25,Villars Basket,Elfic Fribourg Génération,40,77,
+25-01597,2026-04-09,20:30,NLB Women Preliminary phase,Day 14,Elfic Fribourg Génération,Sion Basket,83,43,
+25-01560,2026-04-10,20:30,NLB Women Preliminary phase,Day 8,USY Bisons,BC Arlesheim,55,87,https://www.youtube.com/watch?v=gIyYqLEsdeY
+25-01682,2026-04-12,13:00,NLB Women Preliminary phase,Day 26,Villars Basket,USY Bisons,72,62,
+25-01686,2026-04-12,14:00,NLB Women Preliminary phase,Day 26,BC Arlesheim,Blonay Basket,84,77,https://www.youtube.com/watch?v=0kazWO5D6Z8
+25-01681,2026-04-12,15:00,NLB Women Preliminary phase,Day 26,Elfic Fribourg Génération,BC Winterthur,75,63,https://www.youtube.com/watch?v=VaLZcnJkihg
+25-01683,2026-04-12,16:00,NLB Women Preliminary phase,Day 26,BC Fémina Bern,Lausanne-Ville/Prilly Basket,68,60,https://www.youtube.com/watch?v=AN3eSQREKEg
+25-01684,2026-04-12,16:00,NLB Women Preliminary phase,Day 26,Sion Basket,Lionnes de Genève pwd by Grand-Saconnex,66,60,
+25-01687,2026-04-12,16:00,NLB Women Preliminary phase,Day 26,GC Zürich,Riva Basket,74,54,
+25-01685,2026-04-12,16:30,NLB Women Preliminary phase,Day 26,Bellinzona,Muraltese Basket,64,44,
+25-28478,2026-04-18,16:00,NLB Women Playoffs for the title,Quarter of finals,Riva Basket,Lionnes de Genève pwd by Grand-Saconnex,83,61,https://www.youtube.com/watch?v=a3-w7YGZsmU
+25-28476,2026-04-18,17:00,NLB Women Playoffs for the title,Quarter of finals,Muraltese Basket,Elfic Fribourg Génération,64,39,
+25-28477,2026-04-18,17:00,NLB Women Playoffs for the title,Quarter of finals,Sion Basket,Bellinzona,67,67,
+25-28475,2026-04-19,14:00,NLB Women Playoffs for the title,Quarter of finals,BC Arlesheim,GC Zürich,38,67,https://www.youtube.com/watch?v=TL99nngIlw8
+25-28480,2026-04-25,16:00,NLB Women Playoffs for the title,Quarter of finals,Elfic Fribourg Génération,Muraltese Basket,78,55,https://www.youtube.com/watch?v=rSpLvirMzUA
+25-28481,2026-04-25,16:30,NLB Women Playoffs for the title,Quarter of finals,Bellinzona,Sion Basket,64,39,
+25-28482,2026-04-26,14:00,NLB Women Playoffs for the title,Quarter of finals,Lionnes de Genève pwd by Grand-Saconnex,Riva Basket,63,53,https://www.youtube.com/watch?v=q0DXRDOy0CQ
+25-28479,2026-04-26,16:00,NLB Women Playoffs for the title,Quarter of finals,GC Zürich,BC Arlesheim,79,51,https://www.youtube.com/watch?v=phoO7Y2DN8s
+25-28825,2026-05-09,14:00,NLB Women Playoffs for the title,Semi finals,GC Zürich,Muraltese Basket,95,49,https://www.youtube.com/watch?v=ieCGtiKVw7Y
+25-28826,2026-05-09,16:45,NLB Women Playoffs for the title,Semi finals,Bellinzona,Riva Basket,48,72,https://www.youtube.com/watch?v=EGWZNF7wO7w
+25-28827,2026-05-10,11:30,NLB Women Playoffs for the title,Final 3rd-4th place,Bellinzona,Muraltese Basket,65,57,https://www.youtube.com/watch?v=O5rpvBxOZbY
+25-28828,2026-05-10,14:30,NLB Women Playoffs for the title,Final 1st-2nd place,GC Zürich,Riva Basket,65,49,https://www.youtube.com/watch?v=JFCDDB2yhFk

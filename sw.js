@@ -1,16 +1,16 @@
 // Service worker of the NLB Women 2026-27 app.
-// - The page, the data files (dash.json, players.json) and the team calendars (cal/*.ics) are fetched from the network first, so the app always shows
+// - The page, the data files (dash.json, players.json, past seasons) and the team calendars (cal/*.ics) are fetched from the network first, so the app always shows
 //   the latest game day when online; the last copy seen is used offline.
 // - Everything else of the app (basemap, flags, logos, icons, D3, fonts) is served from the cache first.
 // When you change any of those cached-first files, raise SHELL_VERSION so every phone fetches them again.
-const SHELL_VERSION = 'v1';
+const SHELL_VERSION = 'v2';
 const SHELL = `nlb-shell-${SHELL_VERSION}`;
 const DATA = 'nlb-data';
 
 const SHELL_FILES = [
   'europe.json', 'flags.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png',
-  'logos/BCA.png', 'logos/BCF.png', 'logos/BCW.png', 'logos/BCZ.png', 'logos/BEL.png', 'logos/BLO.png', 'logos/ELF.png', 'logos/LDG.png', 'logos/LPB.png', 'logos/MAR.png', 'logos/MUR.png', 'logos/NBF.png', 'logos/RIV.png', 'logos/SIO.png', 'logos/USY.png', 'logos/VIL.png',
+  'logos/BCA.png', 'logos/BCF.png', 'logos/BCW.png', 'logos/BCZ.png', 'logos/BEL.png', 'logos/BLO.png', 'logos/ELF.png', 'logos/LDG.png', 'logos/LPB.png', 'logos/MAR.png', 'logos/MUR.png', 'logos/NBF.png', 'logos/RIV.png', 'logos/SIO.png', 'logos/USY.png', 'logos/VIL.png', 'logos/LAN.png', 'logos/GCW.png', 'logos/GCZ.png',
   'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js'
 ];
 const DATA_FILES = ['./', 'dash.json', 'players.json'];
@@ -60,7 +60,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const scope = new URL(self.registration.scope);
   if (url.origin === scope.origin && url.pathname.startsWith(scope.pathname)) {
-    if (req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname) || /\/(dash|players)\.json$/.test(url.pathname) || /\/cal\/\w+\.ics$/.test(url.pathname)) e.respondWith(networkFirst(req));
+    if (req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname) || /\/(dash|players|dash-players)\.json$/.test(url.pathname) || /\/cal\/\w+\.ics$/.test(url.pathname)) e.respondWith(networkFirst(req));
     else e.respondWith(cacheFirst(req));
   } else if (url.hostname === 'cdnjs.cloudflare.com' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(cacheFirst(req));
